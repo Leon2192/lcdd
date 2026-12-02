@@ -1,11 +1,18 @@
 import { Link } from 'react-router'
+import type { ReactNode } from 'react'
 import { Brand } from '@/components/brand/Brand'
 import { Container } from '@/components/ui/Container'
 import { Icon } from '@/components/ui/Icon'
 import { categories } from '@/config/categories'
 import { navigation } from '@/config/navigation'
 import { siteConfig } from '@/config/site'
-export function Footer({ onContact }: { onContact: () => void }) {
+export function Footer({
+  onContact,
+  children,
+}: {
+  onContact: () => void
+  children?: ReactNode
+}) {
   return (
     <footer className="site-footer">
       <Container>
@@ -67,6 +74,7 @@ export function Footer({ onContact }: { onContact: () => void }) {
         <p className="footer-meta">
           {siteConfig.name} · {siteConfig.domain}
         </p>
+        {children}
       </Container>
     </footer>
   )

@@ -46,6 +46,18 @@ Vite informa la dirección local de desarrollo. `npm run preview` sirve exclusiv
 
 Ejecutar `npm run check` para comprobar formato, lint, pruebas y build. El sandbox del agente rechaza sockets locales con `listen EPERM`. Fase 01 fue validada externamente; los cambios de Fase 06 y la validación completa requieren revisión manual en Chrome Windows. Chromium disponible no inicia por falta de libnspr4.so. Fase 06 no repitió intentos de servidor/Chromium; revisión externa de cambios según FINAL_QA_CHECKLIST.
 
+## Google Analytics 4
+
+El build de producción admite la etiqueta oficial `gtag.js` para `G-BYSWGEHJZ5` en los orígenes HTTPS con y sin `www` del dominio LCDD. Desarrollo local y vistas previas quedan excluidos. La sección «Privacidad y cookies de medición» del pie permite aceptar, rechazar y retirar el consentimiento. La etiqueta se carga tras la aceptación. El sitio guarda únicamente la elección en `lcdd:analytics-consent:v1`. Al rechazar una aceptación anterior, detiene GA y elimina las cookies de esa propiedad en el navegador.
+
+### Configuración de la propiedad antes de publicar
+
+1. En **Administrar → Flujos de datos**, abrir el flujo web `G-BYSWGEHJZ5` y desactivar **Medición mejorada**. React Router genera las vistas manualmente. La medición mejorada puede emitir vistas extra al cambiar el historial y leer enlaces completos de salida, incluidos enlaces de WhatsApp con el mensaje del pedido. [Documentación de vistas de GA4](https://developers.google.com/analytics/devguides/collection/ga4/views) y [eventos de Medición mejorada](https://support.google.com/analytics/answer/9216061).
+2. Confirmar que la etiqueta tenga desactivada la **recopilación de datos proporcionados por usuarios**, que no tenga otros destinos enlazados para esta medición y que el flujo tenga activada la ocultación de correos electrónicos. [Ajustes de la etiqueta](https://support.google.com/analytics/answer/12131703) y [ocultación de datos](https://support.google.com/analytics/answer/13544947).
+3. Una vez configurado el flujo, definir `VITE_GA4_ENABLED=true` en el entorno **Production** de Vercel e incluirlo en el próximo build. El interruptor evita habilitar la etiqueta mientras el flujo siga emitiendo eventos automáticos que pueden duplicar vistas o capturar enlaces de cotización.
+4. Tras publicar, abrir el dominio oficial en un navegador limpio y comprobar en Red que no se solicita `gtag.js` hasta aceptar. Con Tag Assistant o DebugView, comprobar un `page_view` al aceptar, otro al ir al catálogo y uno al usar Atrás. Cambiar el filtro de búsqueda en la misma pantalla no debe generar otra vista. Volver a rechazar y comprobar que la navegación deja de emitir eventos.
+5. Revisar en una vista de prueba los parámetros de cada evento. La aplicación usa rutas públicas con título de catálogo, origen del referrer externo y dos parámetros de adquisición con valores predefinidos. Conservar `utm_source` y `utm_medium` de ese conjunto permite atribuir entradas como `?utm_source=instagram&utm_medium=social`. La aplicación excluye textos libres de etiquetas UTM, parámetros de búsqueda, fragmentos, rutas desconocidas, contenido del carrito, mensajes de WhatsApp y datos de formularios. GA4 procesa el identificador de medición del navegador tras el consentimiento.
+
 ## Arquitectura y alcance
 
 Arquitectura Feature-Based, TypeScript estricto y alias `@/`. [Decisiones y estructura](docs/arquitectura.md). Los datos institucionales están centralizados en `src/config/site.ts`; navegación en `src/config/navigation.ts`.
