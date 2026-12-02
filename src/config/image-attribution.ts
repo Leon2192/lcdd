@@ -4,14 +4,14 @@ export const archivedIllustrativeMediaSources = new Set<string>([
   '/media/home/inspiration-1-v01.webp',
   '/media/home/inspiration-2-v01.webp',
   '/media/home/inspiration-3-v01.webp',
+  '/media/home/banner-detalles.webp',
+  '/media/home/banner-combos.webp',
   '/media/products/P-001/P-001_principal_01_v01.webp',
 ])
 
-export const illustrativeMediaSources = new Set([
-  ...archivedIllustrativeMediaSources,
-  '/media/home/banner-detalles.webp',
-  '/media/home/banner-combos.webp',
-])
+export const illustrativeMediaSources = new Set(
+  archivedIllustrativeMediaSources,
+)
 
 export function isDisplayImage<T extends { src: string }>(
   image: T | null | undefined,

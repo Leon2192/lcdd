@@ -7,8 +7,8 @@ export function HomeBanners() {
   const combosUrl = getValidatedWhatsAppUrl(
     '¡Hola! Me gustaría recibir información sobre los combos para eventos.',
   )
-  const detailsTitle = 'Los detalles hacen la diferencia'
-  const combosTitle = 'Combos para tu evento'
+  const detailsTitle = 'Tu evento, tu estilo.'
+  const combosTitle = 'Todo combina con tu gran día.'
   return (
     <CommercialSlider
       label="Banners comerciales"
@@ -17,7 +17,8 @@ export function HomeBanners() {
           id: 'details',
           title: detailsTitle,
           content: (
-            <div className="home-banner home-banner--details">
+            <div className="home-banner">
+              <h2 className="sr-only">{detailsTitle}</h2>
               <img
                 src={visualAssets.banners.details.src}
                 alt={visualAssets.banners.details.alt}
@@ -26,9 +27,7 @@ export function HomeBanners() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <div className="home-banner-copy">
-                <h2>{detailsTitle}</h2>
-                <p>Detalles personalizados para momentos inolvidables.</p>
+              <div className="home-banner-action">
                 <Link to="/catalogo" className="button button--primary">
                   Explorá el catálogo
                 </Link>
@@ -40,7 +39,8 @@ export function HomeBanners() {
           id: 'combos',
           title: combosTitle,
           content: (
-            <div className="home-banner home-banner--combos">
+            <div className="home-banner">
+              <h2 className="sr-only">{combosTitle}</h2>
               <img
                 src={visualAssets.banners.combos.src}
                 alt={visualAssets.banners.combos.alt}
@@ -49,20 +49,18 @@ export function HomeBanners() {
                 fetchPriority="low"
                 decoding="async"
               />
-              <div className="home-banner-copy">
-                <h2>{combosTitle}</h2>
-                <p>Combiná tus detalles favoritos y armá algo único.</p>
-                {combosUrl && (
+              {combosUrl && (
+                <div className="home-banner-action">
                   <a
                     className="button button--primary"
                     href={combosUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Consultanos por nuestros combos
+                    Consultanos por WhatsApp
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           ),
         },

@@ -74,7 +74,7 @@ describe('Home LCDD', () => {
         .getAllByRole('heading', { level: 2 })
         .map((node) => node.textContent),
     ).toEqual([
-      'Los detalles hacen la diferencia',
+      'Tu evento, tu estilo.',
       'Encontrá el detalle ideal para tu evento',
       'Productos destacados',
       '¿Organizás eventos? Trabajemos juntos',
@@ -205,10 +205,7 @@ describe('Home LCDD', () => {
       Array.from(banners.querySelectorAll('img'), (image) =>
         image.getAttribute('src'),
       ),
-    ).toEqual([
-      '/media/home/banner-detalles.webp',
-      '/media/home/banner-combos.webp',
-    ])
+    ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
     expect(main.queryByText('Sin imagen')).not.toBeInTheDocument()
     const categories = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
@@ -374,7 +371,7 @@ describe('Inicio comercial en mobile', () => {
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
     ).toEqual([
-      'Los detalles hacen la diferencia',
+      'Tu evento, tu estilo.',
       'Encontrá el detalle ideal para tu evento',
       'La Casa del Detalle',
       '¿Organizás eventos? Trabajemos juntos',
@@ -401,27 +398,32 @@ describe('Inicio comercial en mobile', () => {
       Array.from(banners.querySelectorAll('img'), (image) =>
         image.getAttribute('src'),
       ),
-    ).toEqual([
-      '/media/home/banner-detalles.webp',
-      '/media/home/banner-combos.webp',
-    ])
+    ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
     const slider = within(
       screen.getByRole('region', { name: 'Banners comerciales' }),
     )
     const details = slider.getByRole('button', {
-      name: 'Mostrar Los detalles hacen la diferencia',
+      name: 'Mostrar Tu evento, tu estilo.',
     })
     const combos = slider.getByRole('button', {
-      name: 'Mostrar Combos para tu evento',
+      name: 'Mostrar Todo combina con tu gran día.',
     })
     expect(details).toHaveAttribute('aria-current', 'true')
+    expect(slider.getAllByRole('link')).toHaveLength(1)
+    expect(slider.getByRole('img')).toHaveAccessibleName(
+      /detalles personalizados que hacen única tu celebración/,
+    )
     expect(
       slider.getByRole('link', { name: 'Explorá el catálogo' }),
     ).toHaveAttribute('href', '/catalogo')
     act(() => vi.advanceTimersByTime(6_000))
     expect(combos).toHaveAttribute('aria-current', 'true')
+    expect(slider.getAllByRole('link')).toHaveLength(1)
+    expect(slider.getByRole('img')).toHaveAccessibleName(
+      /creá una propuesta personalizada para tu evento/,
+    )
     const whatsApp = slider.getByRole('link', {
-      name: 'Consultanos por nuestros combos',
+      name: 'Consultanos por WhatsApp',
     })
     const url = new URL(whatsApp.getAttribute('href') ?? '')
     expect(url.pathname).toBe('/5491135939460')
@@ -434,7 +436,7 @@ describe('Inicio comercial en mobile', () => {
     expect(combos).toHaveAttribute('aria-current', 'true')
     fireEvent.click(details)
     const stage = slider.getByRole('group', {
-      name: 'Los detalles hacen la diferencia',
+      name: 'Tu evento, tu estilo.',
     }).parentElement
     if (!stage) throw new Error('Falta la pista del slider')
     fireEvent.touchStart(stage, { touches: [{ clientX: 230, clientY: 55 }] })
@@ -455,14 +457,16 @@ describe('Inicio comercial en mobile', () => {
       screen.getByRole('region', { name: 'Banners comerciales' }),
     )
     expect(
-      slider.getByRole('button', { name: /Mostrar Los detalles/ }),
+      slider.getByRole('button', { name: /Mostrar Tu evento/ }),
     ).toHaveAttribute('aria-current', 'true')
     expect(
       slider.queryByRole('button', { name: 'Pausar banners' }),
     ).not.toBeInTheDocument()
-    fireEvent.click(slider.getByRole('button', { name: /Mostrar Combos/ }))
+    fireEvent.click(
+      slider.getByRole('button', { name: /Mostrar Todo combina/ }),
+    )
     expect(
-      slider.getByRole('heading', { name: 'Combos para tu evento' }),
+      slider.getByRole('heading', { name: 'Todo combina con tu gran día.' }),
     ).toBeVisible()
   })
 })

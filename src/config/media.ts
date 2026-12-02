@@ -37,17 +37,17 @@ export const visualAssets: {
 } = {
   banners: {
     details: {
-      src: '/media/home/banner-detalles.webp',
-      alt: '',
-      width: 1050,
-      height: 1400,
+      src: '/media/home/banner1.png',
+      alt: 'Descubrí detalles personalizados que hacen única tu celebración. Vasos, abanicos y kits antiresaca personalizados.',
+      width: 1448,
+      height: 1086,
       origin: 'lcdd-supplied',
     },
     combos: {
-      src: '/media/home/banner-combos.webp',
-      alt: '',
-      width: 1050,
-      height: 1400,
+      src: '/media/home/banner2.png',
+      alt: 'Combiná nuestros productos y creá una propuesta personalizada para tu evento.',
+      width: 1448,
+      height: 1086,
       origin: 'lcdd-supplied',
     },
   },
