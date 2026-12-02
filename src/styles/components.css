@@ -576,27 +576,6 @@
     border-top: 1px solid rgb(255 255 255 / 40%);
     font-size: var(--lcdd-text-sm);
   }
-  .footer-analytics {
-    margin-top: var(--lcdd-space-3);
-    font-size: var(--lcdd-text-sm);
-  }
-  .footer-analytics summary {
-    align-content: center;
-    min-height: var(--lcdd-touch);
-    width: fit-content;
-    cursor: pointer;
-  }
-  .footer-analytics p {
-    max-width: 65ch;
-  }
-  .site-footer .footer-analytics a:not(.button) {
-    text-decoration: underline;
-  }
-  .footer-analytics-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--lcdd-space-2);
-  }
   .skip-link {
     position: absolute;
     top: 0.5rem;

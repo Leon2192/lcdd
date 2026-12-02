@@ -10,7 +10,6 @@ import { Header } from '@/components/layout/Header'
 import { Modal } from '@/components/ui/Modal'
 import type { LayoutContext } from '@/layouts/layout-context'
 import { siteConfig } from '@/config/site'
-import { AnalyticsPreferences } from '@/features/analytics/AnalyticsPreferences'
 export function RootLayout() {
   const [contactOpen, setContactOpen] = useState(false)
   const orderCount = useOrder((state) => state.lines.length)
@@ -27,9 +26,7 @@ export function RootLayout() {
       <main id="contenido" tabIndex={-1} className="site-main">
         <Outlet context={context} />
       </main>
-      <Footer onContact={() => setContactOpen(true)}>
-        <AnalyticsPreferences />
-      </Footer>
+      <Footer onContact={() => setContactOpen(true)} />
       <div className="site-floating-actions">
         <OrderToast />
         <FloatingWhatsApp />
