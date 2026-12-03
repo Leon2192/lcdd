@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
-import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import { QuantitySelector } from '@/components/ui/QuantitySelector'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -14,10 +13,10 @@ import {
   getProductMedia,
 } from '@/data/catalog/catalog'
 import { ProductRail } from '@/components/ui/ProductRail'
-import { getOrderLineKey, quantitySchema } from './persistence'
+import { getOrderLineKey } from './persistence'
 import { useOrder } from './use-order'
 import { selectOrderProducts, selectSuggestions } from './selectors'
-import { getLineLabel, orderQuantityRange } from './rules'
+import { getLineLabel, getOrderQuantityRange } from './rules'
 import { OrderSummary } from './components/OrderSummary'
 import { OrderQuotation } from '@/features/quotation/OrderQuotation'
 import { QuotationSession } from '@/features/quotation/QuotationSession'
@@ -152,38 +151,12 @@ export function OrderPage() {
                           </Select>
                         ) : null}
                         {line.kind === 'quantity' && line.quantity !== null ? (
-                          product.commercialId ? (
-                            <QuantitySelector
-                              label={quantityLabel}
-                              value={line.quantity}
-                              {...orderQuantityRange}
-                              onChange={updateLineQuantity}
-                            />
-                          ) : (
-                            <Input
-                              label={quantityLabel}
-                              type="number"
-                              min={1}
-                              step={1}
-                              inputMode="numeric"
-                              defaultValue={line.quantity}
-                              onChange={(event) => {
-                                const quantity = quantitySchema.safeParse(
-                                  event.target.valueAsNumber,
-                                )
-                                if (quantity.success)
-                                  updateLineQuantity(quantity.data)
-                              }}
-                              onBlur={(event) => {
-                                if (
-                                  !quantitySchema.safeParse(
-                                    event.target.valueAsNumber,
-                                  ).success
-                                )
-                                  event.target.value = String(line.quantity)
-                              }}
-                            />
-                          )
+                          <QuantitySelector
+                            label={quantityLabel}
+                            value={line.quantity}
+                            {...getOrderQuantityRange(product)}
+                            onChange={updateLineQuantity}
+                          />
                         ) : null}
                         <p className="field-hint">
                           {getLineLabel(

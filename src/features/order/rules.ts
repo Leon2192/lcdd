@@ -1,6 +1,23 @@
 import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import type { Product } from '@/data/catalog/types'
-export const orderQuantityRange = { min: 10, max: 200 } as const
+export function getOrderQuantityRange(product: Pick<Product, 'categoryId'>) {
+  return product.categoryId === 'CAT-03'
+    ? { min: 1, max: 10 }
+    : { min: 10, max: 200 }
+}
+
+export function isOrderQuantity(
+  product: Pick<Product, 'categoryId'>,
+  quantity: number | null,
+): quantity is number {
+  const { min, max } = getOrderQuantityRange(product)
+  return (
+    quantity !== null &&
+    Number.isInteger(quantity) &&
+    quantity >= min &&
+    quantity <= max
+  )
+}
 
 export type OrderRule =
   { kind: 'quantity' | 'service'; label: string } | { kind: 'consultation' }

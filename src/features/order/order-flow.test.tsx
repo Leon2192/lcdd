@@ -180,28 +180,35 @@ describe('Recorrido de pedido y cotización', () => {
     expect(message).toHaveFocus()
     expect(orderStore.getState().lines).toHaveLength(0)
   })
-  it('cotiza productos nuevos con cantidades positivas y datos del evento en la misma pantalla', async () => {
-    const router = visit('/catalogo/producto/conos')
-    const field = screen.getByRole('spinbutton', {
-      name: 'Cantidad de unidades',
-    })
+  it('usa el selector de 1 a 10 para Cartelería y cotiza con datos opcionales del evento', async () => {
+    const router = visit('/catalogo/producto/carteles-de-bienvenida')
+    const field = screen.getByRole('combobox', { name: 'Cantidad de unidades' })
     const add = screen.getByRole('button', { name: 'Agregar a mi pedido' })
-    for (const value of ['0', '1.5']) {
-      fireEvent.change(field, { target: { value } })
-      fireEvent.click(add)
-      expect(
-        screen.getByText('Ingresá una cantidad entera mayor que cero.'),
-      ).toBeVisible()
-    }
+    const quantities = Array.from({ length: 10 }, (_, index) =>
+      String(index + 1),
+    )
+    expect(
+      within(field)
+        .getAllByRole('option')
+        .slice(1)
+        .map((option) => option.textContent),
+    ).toEqual(quantities)
+    fireEvent.click(add)
+    expect(screen.getByText('Elegí una cantidad del 1 al 10.')).toBeVisible()
     fireEvent.change(field, { target: { value: '1' } })
     fireEvent.click(add)
     expect(orderStore.getState().add('album-qr', null)).toBe('added')
     await act(() => router.navigate('/arma-tu-pedido'))
-    const quantity = screen.getByRole('spinbutton', {
-      name: 'Cantidad para Conos',
+    const quantity = screen.getByRole('combobox', {
+      name: 'Cantidad para Carteles de bienvenida',
     })
-    expect(quantity).toHaveValue(1)
-    fireEvent.change(quantity, { target: { value: '250' } })
+    expect(quantity).toHaveValue('1')
+    expect(
+      within(quantity)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(quantities)
+    fireEvent.change(quantity, { target: { value: '10' } })
     fireEvent.click(screen.getByText('Agregar datos del evento (opcional)'))
     fireEvent.change(screen.getByLabelText('Tu nombre (opcional)'), {
       target: { value: 'Alex' },
@@ -213,7 +220,9 @@ describe('Recorrido de pedido y cotización', () => {
     const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
       'text',
     )
-    expect(message).toContain('Conos — Cantidad de unidades: 250')
+    expect(message).toContain(
+      'Carteles de bienvenida — Cantidad de unidades: 10',
+    )
     expect(message).toContain('Álbum QR — Servicio digital')
     expect(message).toContain('Nombre: Alex')
     expect(message).toContain('Localidad: Córdoba')

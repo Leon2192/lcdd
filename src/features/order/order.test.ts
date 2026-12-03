@@ -95,6 +95,41 @@ describe('Selección y reglas comerciales', () => {
       'invalid',
     )
   })
+  it.each([
+    ['carteles-de-bienvenida', 1, 10],
+    ['seating-plan', 1, 10],
+    ['carteles-colgantes', 1, 10],
+    ['carteles-de-cortejo', 1, 10],
+    ['carteles-de-tragos', 1, 10],
+    ['conos', 10, 200],
+    ['P-003', 10, 200],
+  ])(
+    'valida los límites del selector para %s al agregar y editar',
+    (id, min, max) => {
+      const store = createOrderStore(storage)
+      const order = store.getState()
+      expect(order.add(id, min - 1)).toBe('invalid')
+      expect(order.add(id, max + 1)).toBe('invalid')
+      expect(order.add(id, min)).toBe('added')
+      expect(order.updateQuantity(id, min - 1)).toBe(false)
+      expect(order.updateQuantity(id, max + 1)).toBe(false)
+      expect(order.updateQuantity(id, max)).toBe(true)
+      expect(store.getState().lines[0]?.quantity).toBe(max)
+    },
+  )
+
+  it('conserva una cantidad guardada fuera del rango hasta que el usuario la reemplace', () => {
+    const line = {
+      productId: 'conos',
+      kind: 'quantity',
+      quantity: 250,
+    } as const
+    storage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderEnvelope([line])))
+    const store = createOrderStore(storage)
+    expect(store.getState().lines).toEqual([line])
+    expect(store.getState().updateQuantity('conos', 200)).toBe(true)
+    expect(store.getState().lines[0]?.quantity).toBe(200)
+  })
 })
 describe('Persistencia validada', () => {
   it('recupera selección tras crear una nueva sesión y no guarda información personal', () => {

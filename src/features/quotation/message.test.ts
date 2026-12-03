@@ -25,8 +25,7 @@ it('permite cotizar los 53 productos y servicios del mapa oficial', () => {
     const variant = product.variants.required
       ? product.variants.options?.[0]?.id
       : undefined
-    const quantity =
-      product.type === 'digital' ? null : product.commercialId ? 10 : 1
+    const quantity = product.type === 'digital' ? null : 10
     expect(
       store.getState().add(product.id, quantity, variant),
       product.name,

@@ -236,14 +236,14 @@ describe('Fichas oficiales', () => {
 
       const rule = getOrderRule(product)
       if (rule.kind === 'quantity') {
-        if (product.commercialId)
-          expect(
-            screen.getByRole('combobox', { name: rule.label }),
-          ).toHaveValue('')
-        else
-          expect(
-            screen.getByRole('spinbutton', { name: rule.label }),
-          ).toHaveValue(null)
+        const selector = screen.getByRole('combobox', { name: rule.label })
+        expect(selector).toHaveValue('')
+        if (!(selector instanceof HTMLSelectElement))
+          throw new Error('Falta el selector de cantidades')
+        const options = Array.from(selector.options)
+        const carteleria = product.categoryId === 'CAT-03'
+        expect(options[1]).toHaveTextContent(carteleria ? /^1$/ : /^10$/)
+        expect(options.at(-1)).toHaveTextContent(carteleria ? /^10$/ : /^200$/)
       } else {
         expect(screen.getByText('Servicio digital')).toBeVisible()
         expect(screen.queryByRole('spinbutton')).toBeNull()

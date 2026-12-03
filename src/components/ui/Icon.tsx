@@ -18,6 +18,11 @@ type IconName =
   | 'truck'
   | 'award'
   | 'gift'
+  | 'envelope'
+  | 'signpost'
+  | 'paper'
+  | 'candy'
+  | 'package'
   | 'monitor'
   | 'calendar'
   | 'users'
@@ -38,6 +43,12 @@ const paths: Record<Exclude<IconName, 'whatsapp'>, string> = {
     'M3 6h12v11H3V6Zm12 5h4l3 4v2h-7M7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
   award: 'M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM8 12 6 22l6-3 6 3-2-10',
   gift: 'M3 8h18v4H3V8Zm2 4v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z',
+  envelope: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  signpost: 'M12 3v2m0 12v4M4 5h14l3 3-3 3H4zM20 12H6l-3 3 3 3h14z',
+  paper: 'M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h6',
+  candy:
+    'M9 8a3 3 0 0 1 4 0l3 3a3 3 0 0 1 0 4l-1 1a3 3 0 0 1-4 0l-3-3a3 3 0 0 1 0-4zM9 8 5 3l-2 6 5 1m8 5 5 2-4 4-3-4M10 10l4 4',
+  package: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10M7.5 5l9 4v4',
   monitor: 'M3 3h18v13H3V3Zm9 13v5M7 21h10',
   calendar: 'M3 5h18v16H3V5Zm0 5h18M7 3v4M17 3v4',
   users:

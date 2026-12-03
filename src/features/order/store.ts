@@ -1,6 +1,6 @@
 import { createStore } from 'zustand/vanilla'
 import { getProduct, getProductVariant } from '@/data/catalog/catalog'
-import { getOrderRule } from './rules'
+import { getOrderRule, isOrderQuantity } from './rules'
 import {
   browserOrderStorage,
   readOrder,
@@ -51,7 +51,9 @@ export function createOrderStore(
       })
       if (
         !result.success ||
-        (rule.kind === 'service' ? quantity !== null : quantity === null)
+        (rule.kind === 'service'
+          ? quantity !== null
+          : !isOrderQuantity(product, quantity))
       )
         return 'invalid'
       const key = getOrderLineKey(result.data)
@@ -64,11 +66,13 @@ export function createOrderStore(
       return 'added'
     },
     updateQuantity: (id, quantity, variantId) => {
+      const product = getProduct(id)
+      if (!product || !isOrderQuantity(product, quantity)) return false
       const key = getOrderLineKey({ productId: id, variantId })
       const line = get().lines.find((item) => getOrderLineKey(item) === key)
       if (!line || line.kind !== 'quantity') return false
       const result = orderLineSchema.safeParse({ ...line, quantity })
-      if (!result.success || quantity === null) return false
+      if (!result.success) return false
       set({
         lines: get().lines.map((item) =>
           getOrderLineKey(item) === key ? result.data : item,

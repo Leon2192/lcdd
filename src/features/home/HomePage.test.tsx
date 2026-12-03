@@ -148,16 +148,26 @@ describe('Home LCDD', () => {
       expect(svg).toHaveAttribute('focusable', 'false')
     }
   })
-  it('mantiene las siete categorías oficiales y permite navegar a cada una', () => {
+  it('muestra las siete categorías oficiales con iconos y enlaces accesibles', () => {
     renderHome()
     const section = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
     })
     const links = within(section).getAllByRole('link')
     expect(links).toHaveLength(7)
+    const icons = new Set(
+      links.map((link) => {
+        const icon = link.querySelector('svg')
+        expect(icon).toHaveAttribute('aria-hidden', 'true')
+        return icon?.querySelector('path')?.getAttribute('d')
+      }),
+    )
+    expect(icons.size).toBe(7)
+    expect(within(section).queryByRole('img')).not.toBeInTheDocument()
+    expect(within(section).queryByText('Sin imagen')).not.toBeInTheDocument()
     for (const category of officialCatalog.categories) {
       expect(
-        within(section).getByRole('link', { name: new RegExp(category.name) }),
+        within(section).getByRole('link', { name: category.name }),
       ).toHaveAttribute('href', `/catalogo/categoria/${category.slug}`)
     }
   })
@@ -198,7 +208,7 @@ describe('Home LCDD', () => {
       within(carousel).queryByRole('button', { name: /Agregar/ }),
     ).not.toBeInTheDocument()
   })
-  it('mantiene los banners y destacados y muestra placeholders solo en categorías sin imagen', () => {
+  it('mantiene las imágenes de los banners y destacados', () => {
     renderHome()
     const main = within(screen.getByRole('main'))
     const banners = main.getByRole('region', { name: 'Banners comerciales' })
@@ -207,21 +217,6 @@ describe('Home LCDD', () => {
         image.getAttribute('src'),
       ),
     ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
-    const categories = screen.getByRole('region', {
-      name: 'Encontrá el detalle ideal para tu evento',
-    })
-    expect(within(categories).getAllByText('Sin imagen')).toHaveLength(2)
-    expect(
-      within(categories)
-        .getAllByRole('img')
-        .map((image) => image.getAttribute('src')),
-    ).toEqual([
-      '/media/products/save-the-date.webp',
-      '/media/categories/experiencias-y-detalles.webp',
-      '/media/categories/papeleria-eventos.webp',
-      '/media/categories/souvenirs-personalizados.webp',
-      '/media/categories/kits.webp',
-    ])
     const featured = screen.getByRole('region', {
       name: 'Productos destacados',
     })

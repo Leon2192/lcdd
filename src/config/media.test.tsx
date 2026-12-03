@@ -47,7 +47,7 @@ describe('Integración local de recursos aprobados', () => {
     expect(image).toHaveAttribute('loading', 'eager')
     expect(image).toHaveAttribute('fetchpriority', 'high')
   })
-  it('conecta categorías y logo a registros locales', () => {
+  it('usa el recurso local del logo y presenta las categorías de Inicio con iconos', () => {
     visualAssets.logo = fixture
     visualAssets.categories = { 'CAT-07': fixture }
     render(
@@ -56,7 +56,7 @@ describe('Integración local de recursos aprobados', () => {
         <HomeCategories />
       </MemoryRouter>,
     )
-    expect(screen.getAllByRole('img')).toHaveLength(2)
+    expect(screen.getAllByRole('img')).toHaveLength(1)
     expect(
       screen.getByRole('link', { name: 'La Casa del Detalle, inicio' }),
     ).toBeVisible()

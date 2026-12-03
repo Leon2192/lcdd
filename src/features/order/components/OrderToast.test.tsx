@@ -32,13 +32,13 @@ it('anuncia únicamente altas exitosas y desaparece a los cinco segundos', () =>
   expect(action()).not.toBeInTheDocument()
 
   act(() => {
-    orderStore.getState().add('P-003', 2)
+    orderStore.getState().add('P-003', 20)
   })
   expect(live).toHaveTextContent('Producto agregado al carrito')
   expect(action()).toHaveAttribute('href', '/arma-tu-pedido')
   act(() => vi.advanceTimersByTime(4_999))
   act(() => {
-    orderStore.getState().add('P-003', 4)
+    orderStore.getState().add('P-003', 40)
   })
   expect(action()).toBeVisible()
   act(() => vi.advanceTimersByTime(1))
@@ -52,7 +52,7 @@ it('permite cerrar, recupera el foco y reinicia el plazo con una nueva alta', ()
   const trigger = screen.getByRole('button', { name: 'Agregar producto' })
   trigger.focus()
   act(() => {
-    orderStore.getState().add('P-003', 2)
+    orderStore.getState().add('P-003', 20)
   })
   act(() => vi.advanceTimersByTime(4_000))
   act(() => {
