@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
+import { Input } from '@/components/ui/Input'
+import { Select } from '@/components/ui/Select'
 import { QuantitySelector } from '@/components/ui/QuantitySelector'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Modal } from '@/components/ui/Modal'
@@ -12,16 +14,18 @@ import {
   getProductMedia,
 } from '@/data/catalog/catalog'
 import { ProductRail } from '@/components/ui/ProductRail'
+import { getOrderLineKey, quantitySchema } from './persistence'
 import { useOrder } from './use-order'
 import { selectOrderProducts, selectSuggestions } from './selectors'
 import { getLineLabel, orderQuantityRange } from './rules'
 import { OrderSummary } from './components/OrderSummary'
-import { Icon } from '@/components/ui/Icon'
-import { getOrderQuotationUrl } from '@/features/quotation/message'
+import { OrderQuotation } from '@/features/quotation/OrderQuotation'
+import { QuotationSession } from '@/features/quotation/QuotationSession'
 export function OrderPage() {
   const lines = useOrder((state) => state.lines)
   const notice = useOrder((state) => state.notice)
   const update = useOrder((state) => state.updateQuantity)
+  const updateVariant = useOrder((state) => state.updateVariant)
   const remove = useOrder((state) => state.remove)
   const clear = useOrder((state) => state.clear)
   const [clearOpen, setClearOpen] = useState(false)
@@ -31,7 +35,6 @@ export function OrderPage() {
   const reference = referenceId ? getProduct(referenceId) : undefined
   const products = selectOrderProducts(lines)
   const suggestions = selectSuggestions(lines)
-  const quotationUrl = getOrderQuotationUrl(lines)
   return (
     <div className="container-lcdd order-page">
       <Breadcrumbs
@@ -74,9 +77,27 @@ export function OrderPage() {
               <p>{lines.length} productos seleccionados</p>
               <div className="order-items">
                 {products.map(({ line, product }) => {
-                  const image = getProductMedia(product)[0]
+                  const image = getProductMedia(product, line.variantId)[0]
+                  const variants =
+                    product.variants.status === 'confirmed'
+                      ? product.variants.options
+                      : null
+                  const variantLabel = variants?.find(
+                    ({ id }) => id === line.variantId,
+                  )?.label
+                  const selectionLabel = variantLabel
+                    ? `${product.name} · ${variantLabel}`
+                    : product.name
+                  const quantityLabel = `Cantidad para ${selectionLabel}`
+                  const productPath =
+                    getProductPath(product) +
+                    (line.variantId ? `?presentacion=${line.variantId}` : '')
+                  function updateLineQuantity(value: number) {
+                    if (update(product.id, value, line.variantId))
+                      setStatus(`Cantidad de ${selectionLabel} actualizada.`)
+                  }
                   return (
-                    <article className="order-item" key={product.id}>
+                    <article className="order-item" key={getOrderLineKey(line)}>
                       <div className="order-item-media">
                         {image ? (
                           <>
@@ -95,33 +116,89 @@ export function OrderPage() {
                       </div>
                       <div className="order-item-copy">
                         <h3>
-                          <Link to={getProductPath(product)}>
-                            {product.name}
-                          </Link>
+                          <Link to={productPath}>{selectionLabel}</Link>
                         </h3>
-                        {line.kind === 'quantity' && line.quantity !== null ? (
-                          <QuantitySelector
-                            label={`Cantidad para ${product.name}`}
-                            value={line.quantity}
-                            {...orderQuantityRange}
-                            onChange={(value) => {
-                              if (update(product.id, value))
+                        {variants?.length ? (
+                          <Select
+                            label={`Presentación de ${selectionLabel}`}
+                            value={line.variantId ?? ''}
+                            onChange={(event) => {
+                              if (
+                                updateVariant(
+                                  product.id,
+                                  line.variantId,
+                                  event.target.value,
+                                )
+                              )
                                 setStatus(
-                                  `Cantidad de ${product.name} actualizada.`,
+                                  `Presentación de ${product.name} actualizada.`,
+                                )
+                              else
+                                setStatus(
+                                  'Esa presentación ya está en tu pedido. Podés ajustar su cantidad desde allí.',
                                 )
                             }}
-                          />
+                          >
+                            {!line.variantId && (
+                              <option value="" disabled>
+                                Presentación a definir
+                              </option>
+                            )}
+                            {variants.map(({ id, label }) => (
+                              <option key={id} value={id}>
+                                {label}
+                              </option>
+                            ))}
+                          </Select>
+                        ) : null}
+                        {line.kind === 'quantity' && line.quantity !== null ? (
+                          product.commercialId ? (
+                            <QuantitySelector
+                              label={quantityLabel}
+                              value={line.quantity}
+                              {...orderQuantityRange}
+                              onChange={updateLineQuantity}
+                            />
+                          ) : (
+                            <Input
+                              label={quantityLabel}
+                              type="number"
+                              min={1}
+                              step={1}
+                              inputMode="numeric"
+                              defaultValue={line.quantity}
+                              onChange={(event) => {
+                                const quantity = quantitySchema.safeParse(
+                                  event.target.valueAsNumber,
+                                )
+                                if (quantity.success)
+                                  updateLineQuantity(quantity.data)
+                              }}
+                              onBlur={(event) => {
+                                if (
+                                  !quantitySchema.safeParse(
+                                    event.target.valueAsNumber,
+                                  ).success
+                                )
+                                  event.target.value = String(line.quantity)
+                              }}
+                            />
+                          )
                         ) : null}
                         <p className="field-hint">
-                          {getLineLabel(product.id, line.quantity)}
+                          {getLineLabel(
+                            product.id,
+                            line.quantity,
+                            line.variantId,
+                          )}
                         </p>
                         <Button
                           variant="ghost"
                           onClick={() => {
-                            remove(product.id)
-                            setStatus(`${product.name} se quitó del pedido.`)
+                            remove(product.id, line.variantId)
+                            setStatus(`${selectionLabel} se quitó del pedido.`)
                           }}
-                          aria-label={`Quitar ${product.name}`}
+                          aria-label={`Quitar ${selectionLabel}`}
                         >
                           Quitar
                         </Button>
@@ -141,15 +218,9 @@ export function OrderPage() {
             </section>
             <aside className="order-review">
               <OrderSummary lines={lines} />
-              {quotationUrl ? (
-                <a className="button button--primary" href={quotationUrl}>
-                  <Icon name="whatsapp" /> Cotizar mi pedido
-                </a>
-              ) : (
-                <p role="alert">
-                  No pudimos preparar la cotización. Revisá tu selección.
-                </p>
-              )}
+              <QuotationSession>
+                <OrderQuotation lines={lines} />
+              </QuotationSession>
               <p>La solicitud no implica una compra confirmada.</p>
             </aside>
           </div>

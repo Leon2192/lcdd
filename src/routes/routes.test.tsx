@@ -55,6 +55,33 @@ describe('Rutas y estructura pública', () => {
     expect(screen.getByRole('heading', { name: title })).toBeVisible()
   })
 
+  it.each([
+    [
+      'detalles-de-mesa',
+      '/catalogo/categoria/papeleria-y-detalles-de-mesa',
+      'Papelería y detalles de mesa',
+    ],
+    [
+      'invitaciones-digitales',
+      '/catalogo/categoria/invitaciones',
+      'Invitaciones',
+    ],
+    [
+      'experiencias-y-detalles-para-eventos',
+      '/catalogo',
+      'Todos nuestros productos',
+    ],
+  ])(
+    'redirige la categoría anterior %s a su destino compatible',
+    async (slug, path, name) => {
+      const router = renderRoute(`/catalogo/categoria/${slug}`)
+      expect(
+        await screen.findByRole('heading', { name, level: 1 }),
+      ).toBeVisible()
+      expect(router.state.location.pathname).toBe(path)
+    },
+  )
+
   it('permite navegar desde inicio al catálogo', async () => {
     const user = userEvent.setup()
     const router = renderRoute()

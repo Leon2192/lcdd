@@ -9,13 +9,23 @@ import {
   catalog,
   getCategoryPath,
   getCategoryProducts,
+  resolveCategory,
+  retiredCategorySlug,
 } from '@/data/catalog/catalog'
 export function CatalogPage() {
   const categoryFilterId = useId()
   const [params, setParams] = useSearchParams()
-  const selected = params.getAll('categoria')
+  const selected = [
+    ...new Set(
+      params.getAll('categoria').flatMap((value) => {
+        return value === retiredCategorySlug
+          ? []
+          : [resolveCategory(value)?.slug ?? value]
+      }),
+    ),
+  ]
   const visible = catalog.categories.filter(
-    (category) => !selected.length || selected.includes(category.id),
+    (category) => !selected.length || selected.includes(category.slug),
   )
   function toggle(id: string) {
     const next = new URLSearchParams(params)
@@ -44,8 +54,8 @@ export function CatalogPage() {
                 <Checkbox
                   key={category.id}
                   label={category.name}
-                  checked={selected.includes(category.id)}
-                  onChange={() => toggle(category.id)}
+                  checked={selected.includes(category.slug)}
+                  onChange={() => toggle(category.slug)}
                 />
               ))}
             </fieldset>

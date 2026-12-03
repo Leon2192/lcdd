@@ -281,7 +281,7 @@ export function DesignSystemPage() {
               <CategoryCard
                 key={category.id}
                 name={category.name}
-                to={`/catalogo/categoria/${category.id}`}
+                to={`/catalogo/categoria/${category.slug}`}
               />
             ))}
           </div>

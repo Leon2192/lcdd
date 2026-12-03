@@ -1,9 +1,10 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { format, resolveConfig } from 'prettier'
+import { visualAssets } from '../src/config/media.ts'
 
-const sourcePath = 'docs/catalog/PY01_catalogo_operativo_v1.2.json'
+const sourcePath = 'docs/catalog/PY01_catalogo_operativo_v2.0.json'
 const source = new URL(`../${sourcePath}`, import.meta.url)
 const target = new URL(
   '../src/data/catalog/catalog.generated.ts',
@@ -11,39 +12,112 @@ const target = new URL(
 )
 const text = await readFile(source, 'utf8')
 const data = JSON.parse(text)
-assert.equal(
-  data.schemaVersion,
-  '1.0',
-  'Revisar el modelo al cambiar schemaVersion',
+assert.equal(data.schemaVersion, '2.0', 'Versión del modelo de catálogo')
+assert.equal(data.products.length, 53, 'Cantidad de productos autorizados')
+assert.equal(data.categories.length, 7, 'Cantidad de categorías autorizadas')
+for (const list of [data.categories, data.products]) {
+  for (const key of ['id', 'slug', 'name']) {
+    assert.equal(
+      new Set(list.map((item) => item[key])).size,
+      list.length,
+      `Valores duplicados: ${key}`,
+    )
+  }
+  assert(
+    list.every(({ slug }) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)),
+    'Slugs de URL inválidos',
+  )
+}
+const ids = new Set(data.products.map(({ id }) => id))
+const categories = new Set(data.categories.map(({ id }) => id))
+assert.deepEqual(
+  [...categories],
+  ['CAT-01', 'CAT-02', 'CAT-03', 'CAT-04', 'CAT-05', 'CAT-06', 'CAT-07'],
 )
-assert.equal(data.products.length, 16, 'El alcance autorizado son 16 productos')
-assert.equal(
-  data.categories.length,
-  5,
-  'El alcance autorizado son cinco categorías',
+assert.deepEqual(
+  [...categories].map((id) =>
+    ['physical', 'digital'].map(
+      (type) =>
+        data.products.filter(
+          (product) => product.categoryId === id && product.type === type,
+        ).length,
+    ),
+  ),
+  [
+    [1, 3],
+    [6, 0],
+    [5, 0],
+    [9, 1],
+    [18, 0],
+    [8, 0],
+    [2, 0],
+  ],
+  'Distribución oficial de físicos y digitales',
 )
-const ids = new Set(data.products.map((product) => product.id))
-const categories = new Set(data.categories.map((category) => category.id))
-assert.equal(ids.size, 16, 'IDs duplicados')
-assert.equal(categories.size, 5, 'Categorías duplicadas')
-assert.equal(
-  data.categories.find(({ id }) => id === 'kits-para-eventos')?.name,
-  'Kits',
-  'La categoría Kits debe conservar su identificador',
+const commercialIds = Array.from(
+  { length: 14 },
+  (_, index) => `P-${String(index + 1).padStart(3, '0')}`,
 )
 assert.deepEqual(
   data.products
-    .filter(({ categoryId }) => categoryId === 'kits-para-eventos')
-    .map(({ id }) => id)
+    .flatMap(({ commercialId }) => (commercialId ? [commercialId] : []))
     .sort(),
-  ['P-001', 'P-002', 'P-015', 'P-016'],
-  'Kits debe incluir el kit de baño y los tres formatos antiresaca',
+  commercialIds,
 )
+assert.deepEqual(data.commercialGroupings, [
+  {
+    id: 'papeleria-completa',
+    name: 'Papelería completa',
+    categoryId: 'CAT-04',
+  },
+])
+assert(!ids.has('papeleria-completa'))
+// Huella del mapa oficial de identidades V2.0 en orden de presentación.
+const identityMap = [
+  data.categories.map(({ id, name, slug }) => [id, name, slug]),
+  data.products.map(({ id, name, slug, categoryId, type, commercialId }) => [
+    id,
+    name,
+    slug,
+    categoryId,
+    type,
+    commercialId ?? null,
+  ]),
+]
+assert.equal(
+  createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
+  '2034823e3d24b98fa68faf92dbbb167c0f321595dce93c58b7e085b64396c366',
+  'Las identidades del catálogo deben coincidir con el mapa oficial V2.0',
+)
+const approvedVariants = new Map([
+  ['P-001', ['bolsa', 'pillow', 'craft']],
+  ['P-004', ['madera', 'papel']],
+  ['cajitas-o-bolsitas-con-dulces', ['bolsitas-con-gomitas']],
+])
 for (const product of data.products) {
   assert(
     categories.has(product.categoryId),
     `Categoría inválida: ${product.id}`,
   )
+  assert.equal(product.identityStatus, 'confirmed')
+  assert.equal(
+    product.type === 'digital',
+    product.selection.mode === 'service',
+    `Selección incompatible: ${product.id}`,
+  )
+  if (product.type === 'digital')
+    assert.equal(product.selection.minimumQuantity, null)
+  assert.equal(
+    product.commercialId,
+    commercialIds.includes(product.id) ? product.id : undefined,
+  )
+  const variants = product.variants.options ?? []
+  assert.deepEqual(
+    variants.map(({ id }) => id),
+    approvedVariants.get(product.id) ?? [],
+  )
+  if (variants.length) assert.equal(product.variants.status, 'confirmed')
+  if (product.id === 'P-001') assert.equal(product.variants.required, true)
   for (const related of product.relatedProducts.ids)
     assert(
       ids.has(related) && related !== product.id,
@@ -57,6 +131,39 @@ for (const note of data.pendingNotes)
   assert(ids.has(note.productId), 'Nota sin producto')
 for (const id of data.featuredProducts.ids ?? [])
   assert(ids.has(id), 'Destacado inválido')
+const registeredImages = []
+for (const [id, image] of Object.entries(visualAssets.categories)) {
+  assert(categories.has(id), `Imagen de categoría sin referencia: ${id}`)
+  registeredImages.push(image)
+}
+for (const [id, images] of Object.entries(visualAssets.products)) {
+  assert(ids.has(id), `Galería de producto sin referencia: ${id}`)
+  registeredImages.push(...images)
+}
+for (const [id, images] of Object.entries(visualAssets.variantImages)) {
+  const variants = approvedVariants.get(id)
+  for (const [variant, image] of Object.entries(images)) {
+    assert(
+      variants?.includes(variant),
+      `Imagen de presentación sin referencia: ${id}/${variant}`,
+    )
+    registeredImages.push(image)
+  }
+}
+for (const { src, alt, width, height } of registeredImages) {
+  assert(
+    /^\/media\/[a-zA-Z0-9/_-]+\.(webp|png|jpe?g|avif)$/.test(src),
+    `Ruta de imagen inválida: ${src}`,
+  )
+  assert(
+    alt.trim() && width > 0 && height > 0,
+    `Metadatos de imagen incompletos: ${src}`,
+  )
+  const file = await stat(new URL(`../public${src}`, import.meta.url)).catch(
+    () => null,
+  )
+  assert(file?.isFile() && file.size > 0, `Falta el archivo de imagen: ${src}`)
+}
 const sha = createHash('sha256').update(text).digest('hex')
 const output = await format(
   `// Generado por npm run catalog:sync. No editar manualmente.
@@ -75,7 +182,7 @@ if (process.argv.includes('--check')) {
     'Catálogo derivado desactualizado: ejecutar npm run catalog:sync y revisar cambios',
   )
   console.log(
-    'Catálogo sincronizado: 16 productos, cinco categorías y cuatro productos en Kits.',
+    'Catálogo sincronizado: siete categorías, 49 productos físicos y cuatro servicios digitales.',
   )
 } else {
   await writeFile(target, output)

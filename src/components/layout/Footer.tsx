@@ -18,7 +18,7 @@ export function Footer({ onContact }: { onContact: () => void }) {
             <ul>
               {categories.map((category) => (
                 <li key={category.id}>
-                  <Link to={`/catalogo/categoria/${category.id}`}>
+                  <Link to={`/catalogo/categoria/${category.slug}`}>
                     {category.name}
                   </Link>
                 </li>

@@ -1,26 +1,27 @@
-import { Icon } from '@/components/ui/Icon'
+import { Link, Navigate, useLocation, useParams } from 'react-router'
 import { ProductGrid } from '@/components/ui/ProductGrid'
-import { useParams, useSearchParams } from 'react-router'
-import { Input } from '@/components/ui/Input'
-import { Button } from '@/components/ui/Button'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { getCategory, getCategoryProducts } from '@/data/catalog/catalog'
+import {
+  catalog,
+  getCategoryPath,
+  getCategoryProducts,
+  resolveCategory,
+  retiredCategorySlug,
+} from '@/data/catalog/catalog'
+import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 import { CatalogMissing } from './components/CatalogShared'
-const normalize = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
+
 export function CategoryPage() {
   const { categorySlug = '' } = useParams()
-  const [params, setParams] = useSearchParams()
-  const category = getCategory(categorySlug)
+  const { search } = useLocation()
+  if (categorySlug === retiredCategorySlug)
+    return <Navigate to="/catalogo" replace />
+  const category = resolveCategory(categorySlug)
   if (!category) return <CatalogMissing kind="Categoría" />
-  const query = params.get('q') ?? ''
-  const products = getCategoryProducts(category.id).filter((product) =>
-    normalize(product.name).includes(normalize(query.trim())),
-  )
+  if (category.slug !== categorySlug)
+    return <Navigate to={getCategoryPath(category.id) + search} replace />
+  const products = getCategoryProducts(category.id)
+
   return (
     <div className="container-lcdd catalog-page">
       <Breadcrumbs
@@ -36,40 +37,46 @@ export function CategoryPage() {
       </header>
       <section className="catalog-results" aria-labelledby="category-products">
         <h2 id="category-products">Productos de esta categoría</h2>
-        <div className="catalog-search">
-          <span className="catalog-search-icon">
-            <Icon name="search" />
-          </span>
-          <Input
-            type="search"
-            label="Buscar en esta categoría"
-            placeholder="Buscá un producto por su nombre"
-            value={query}
-            onChange={(event) => {
-              const next = new URLSearchParams(params)
-              if (event.target.value) next.set('q', event.target.value)
-              else next.delete('q')
-              setParams(next, { replace: true })
-            }}
-          />
+        <div
+          className={
+            products.length <= 2 ? 'catalog-small-selection' : undefined
+          }
+        >
+          <ProductGrid products={products} />
         </div>
-        {products.length ? (
-          <div
-            className={products.length <= 2 ? 'catalog-small-selection' : ''}
-          >
-            <ProductGrid products={products} />
-          </div>
-        ) : (
-          <EmptyState
-            headingAs="h3"
-            title="No encontramos productos"
-            description="Probá con otro nombre."
-            action={
-              <Button onClick={() => setParams({})}>Limpiar búsqueda</Button>
-            }
-          />
-        )}
       </section>
+      {catalog.commercialGroupings
+        .filter((group) => group.categoryId === category.id)
+        .map((group) => {
+          const url = getValidatedWhatsAppUrl(
+            `Hola, quisiera consultar por una combinación personalizada de ${group.name.toLowerCase()} para mi evento.`,
+          )
+          return (
+            <section
+              key={group.id}
+              className="catalog-commercial-group"
+              aria-labelledby={group.id}
+            >
+              <h2 id={group.id}>{group.name}</h2>
+              <p>
+                Elegí los detalles de papelería que te gusten y consultanos por
+                una combinación para tu evento.
+              </p>
+              {url ? (
+                <a
+                  className="button button--primary"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar por Papelería completa
+                </a>
+              ) : (
+                <Link to="/arma-tu-pedido">Armá tu pedido</Link>
+              )}
+            </section>
+          )
+        })}
     </div>
   )
 }

@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { catalog } from '@/data/catalog/catalog'
+import { createOrderStore } from '@/features/order/store'
 import { emptyQuotation, quotationSchema, isCalendarDate } from './schema'
 import {
   generateQuotationMessage,
@@ -11,6 +13,34 @@ const lines: OrderLine[] = [
   { productId: 'P-003', kind: 'quantity', quantity: 25 },
   { productId: 'P-013', kind: 'service', quantity: null },
 ]
+
+it('permite cotizar los 53 productos y servicios del mapa oficial', () => {
+  const storage = {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: () => {},
+  }
+  const store = createOrderStore(storage)
+  for (const product of catalog.products) {
+    const variant = product.variants.required
+      ? product.variants.options?.[0]?.id
+      : undefined
+    const quantity =
+      product.type === 'digital' ? null : product.commercialId ? 10 : 1
+    expect(
+      store.getState().add(product.id, quantity, variant),
+      product.name,
+    ).toBe('added')
+  }
+  const selection = store.getState().lines
+  const message = generateQuotationMessage(selection, emptyQuotation)
+  expect(selection).toHaveLength(53)
+  expect(message.match(/^- /gm)).toHaveLength(53)
+  for (const product of catalog.products)
+    expect(message).toContain(`- ${product.name} —`)
+  expect(message.match(/— Servicio digital/g)).toHaveLength(4)
+  expect(message).not.toMatch(/\bP-\d{3}\b|Papelería completa/)
+})
 describe('Formulario candidato', () => {
   it('limita tipos de evento a la lista aprobada y permite no elegir', () => {
     for (const eventType of [
@@ -74,7 +104,7 @@ describe('Mensaje y WhatsApp', () => {
     expect(message).toContain(
       '- Vasos personalizados — Cantidad de unidades: 25',
     )
-    expect(message).toContain('- Invitaciones digitales — Servicio digital')
+    expect(message).toContain('- Invitaciones digitales web — Servicio digital')
     expect(message).toContain('Nombre: María & José')
     expect(message).toContain('Fecha del evento: 15/01/2027')
     expect(message).toContain('Localidad: Lanús')

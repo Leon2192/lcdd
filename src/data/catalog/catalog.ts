@@ -5,7 +5,7 @@ import type { Catalog, Product, CatalogImage } from './types'
 export const catalog: Catalog = officialCatalog
 export const categories = officialCatalog.categories
 export const productIdentities = officialCatalog.products.map(
-  ({ id, name, categoryId }) => ({ id, name, categoryId }),
+  ({ id, name, slug, categoryId }) => ({ id, name, slug, categoryId }),
 )
 export type ProductId = (typeof officialCatalog.products)[number]['id']
 export const getProduct = (id: string) =>
@@ -14,22 +14,34 @@ export const getCategory = (id: string) =>
   catalog.categories.find((category) => category.id === id)
 export const getCategoryProducts = (id: string) =>
   catalog.products.filter((product) => product.categoryId === id)
-const slug = (value: string) =>
-  value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-export const getProductPath = (product: Pick<Product, 'id' | 'name'>) =>
-  `/catalogo/producto/${slug(product.id)}-${slug(product.name)}`
-export const getCategoryPath = (id: string) => `/catalogo/categoria/${id}`
+export const getProductPath = (product: Pick<Product, 'slug'>) =>
+  `/catalogo/producto/${product.slug}`
+export const getCategoryPath = (id: string) => {
+  const category = getCategory(id)
+  return category ? `/catalogo/categoria/${category.slug}` : '/catalogo'
+}
+const legacyCategoryIds = new Map([
+  ['detalles-de-mesa', 'CAT-04'],
+  ['invitaciones-digitales', 'CAT-01'],
+])
+export const retiredCategorySlug = 'experiencias-y-detalles-para-eventos'
+export function resolveCategory(value: string) {
+  return catalog.categories.find(
+    (category) =>
+      category.slug === value ||
+      category.id === value ||
+      category.id === legacyCategoryIds.get(value),
+  )
+}
 export function resolveProduct(value: string) {
   return catalog.products.find(
-    (product) =>
-      product.id === value ||
-      getProductPath(product).split('/').at(-1) === value,
+    (product) => product.id === value || product.slug === value,
   )
+}
+export function getProductVariant(product: Product, id: string | undefined) {
+  return product.variants.status === 'confirmed'
+    ? product.variants.options?.find((variant) => variant.id === id)
+    : undefined
 }
 export const getRelatedProducts = (product: Product) =>
   product.relatedProducts.ids.flatMap((id) => {
@@ -37,9 +49,18 @@ export const getRelatedProducts = (product: Product) =>
     return item ? [item] : []
   })
 // Registrar una fotografía no cambia el estado comercial ni publicationReady del original.
-export function getProductMedia(product: Product): readonly CatalogImage[] {
+export function getProductMedia(
+  product: Product,
+  variantId?: string,
+): readonly CatalogImage[] {
   const identity = productIdentities.find((item) => item.id === product.id)
-  return identity
-    ? (visualAssets.products[identity.id]?.filter(isDisplayImage) ?? [])
-    : []
+  if (!identity) return []
+  const images = visualAssets.products[identity.id] ?? []
+  const variants = visualAssets.variantImages[identity.id]
+  if (!variants) return images.filter(isDisplayImage)
+  if (variantId) {
+    const image = variants[variantId]
+    return isDisplayImage(image) ? [image] : []
+  }
+  return [...images, ...Object.values(variants)].filter(isDisplayImage)
 }

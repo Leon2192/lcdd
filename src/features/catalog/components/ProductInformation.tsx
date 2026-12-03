@@ -1,7 +1,15 @@
 import { OrderSelection } from '@/features/order'
 import { DirectConsultation } from '@/features/quotation'
 import type { Product } from '@/data/catalog/types'
-export function ProductInformation({ product }: { product: Product }) {
+export function ProductInformation({
+  product,
+  variantId,
+  onVariantChange,
+}: {
+  product: Product
+  variantId: string
+  onVariantChange: (value: string) => void
+}) {
   const sections = [
     {
       title: 'Características',
@@ -12,11 +20,6 @@ export function ProductInformation({ product }: { product: Product }) {
       title: 'Personalización',
       status: product.personalization.status,
       values: product.personalization.options,
-    },
-    {
-      title: 'Variantes',
-      status: product.variants.status,
-      values: product.variants.options,
     },
   ].filter(
     (section) => section.status === 'confirmed' && section.values?.length,
@@ -45,7 +48,11 @@ export function ProductInformation({ product }: { product: Product }) {
         </section>
       )}
       <div className="catalog-request">
-        <OrderSelection key={product.id} product={product} />
+        <OrderSelection
+          product={product}
+          variantId={variantId}
+          onVariantChange={onVariantChange}
+        />
         <DirectConsultation
           key={`consult-${product.id}`}
           productId={product.id}

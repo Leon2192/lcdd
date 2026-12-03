@@ -11,13 +11,22 @@ export type CatalogImage = {
 }
 export type Category = {
   readonly id: string
+  readonly slug: string
   readonly name: string
   readonly status: ValidationStatus
 }
+export type ProductVariant = {
+  readonly id: string
+  readonly label: string
+  readonly description?: string
+}
 export type Product = {
   readonly id: string
+  readonly commercialId?: string
+  readonly slug: string
   readonly name: string
   readonly categoryId: string
+  readonly type: 'physical' | 'digital'
   readonly identityStatus: ValidationStatus
   readonly description: {
     readonly value: string | null
@@ -29,7 +38,8 @@ export type Product = {
     readonly status: ValidationStatus
   }
   readonly variants: {
-    readonly options: readonly string[] | null
+    readonly options: readonly ProductVariant[] | null
+    readonly required?: boolean
     readonly fieldsToValidate: string
     readonly status: ValidationStatus
   }
@@ -71,6 +81,11 @@ export type Catalog = {
   readonly publicationReady: boolean
   readonly categories: readonly Category[]
   readonly products: readonly Product[]
+  readonly commercialGroupings: readonly {
+    readonly id: string
+    readonly name: string
+    readonly categoryId: string
+  }[]
   readonly collections: readonly {
     readonly id: string
     readonly name: string

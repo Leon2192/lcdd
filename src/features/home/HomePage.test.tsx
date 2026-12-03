@@ -10,7 +10,7 @@ import {
   featuredSelection,
 } from '@/features/home/home-content'
 import { Carousel } from '@/components/ui/Carousel'
-import officialCatalog from '../../../docs/catalog/PY01_catalogo_operativo_v1.2.json'
+import officialCatalog from '../../../docs/catalog/PY01_catalogo_operativo_v2.0.json'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -148,24 +148,25 @@ describe('Home LCDD', () => {
       expect(svg).toHaveAttribute('focusable', 'false')
     }
   })
-  it('mantiene las cinco categorías oficiales y permite navegar a cada una', () => {
+  it('mantiene las siete categorías oficiales y permite navegar a cada una', () => {
     renderHome()
     const section = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
     })
     const links = within(section).getAllByRole('link')
-    expect(links).toHaveLength(5)
+    expect(links).toHaveLength(7)
     for (const category of officialCatalog.categories) {
       expect(
         within(section).getByRole('link', { name: new RegExp(category.name) }),
-      ).toHaveAttribute('href', `/catalogo/categoria/${category.id}`)
+      ).toHaveAttribute('href', `/catalogo/categoria/${category.slug}`)
     }
   })
   it('deriva identidades y destacados exclusivamente del catálogo oficial, sin cambiarlo', () => {
     expect(productIdentities).toEqual(
-      officialCatalog.products.map(({ id, name, categoryId }) => ({
+      officialCatalog.products.map(({ id, name, slug, categoryId }) => ({
         id,
         name,
+        slug,
         categoryId,
       })),
     )
@@ -197,7 +198,7 @@ describe('Home LCDD', () => {
       within(carousel).queryByRole('button', { name: /Agregar/ }),
     ).not.toBeInTheDocument()
   })
-  it('muestra los banners, categorías y destacados sin espacios sin imagen en escritorio', () => {
+  it('mantiene los banners y destacados y muestra placeholders solo en categorías sin imagen', () => {
     renderHome()
     const main = within(screen.getByRole('main'))
     const banners = main.getByRole('region', { name: 'Banners comerciales' })
@@ -206,21 +207,20 @@ describe('Home LCDD', () => {
         image.getAttribute('src'),
       ),
     ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
-    expect(main.queryByText('Sin imagen')).not.toBeInTheDocument()
     const categories = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
     })
-    expect(within(categories).queryByText('Sin imagen')).not.toBeInTheDocument()
+    expect(within(categories).getAllByText('Sin imagen')).toHaveLength(2)
     expect(
       within(categories)
         .getAllByRole('img')
         .map((image) => image.getAttribute('src')),
     ).toEqual([
-      '/media/categories/kits.webp',
-      '/media/categories/souvenirs-personalizados.webp',
+      '/media/products/save-the-date.webp',
       '/media/categories/experiencias-y-detalles.webp',
       '/media/categories/papeleria-eventos.webp',
-      '/media/products/save-the-date.webp',
+      '/media/categories/souvenirs-personalizados.webp',
+      '/media/categories/kits.webp',
     ])
     const featured = screen.getByRole('region', {
       name: 'Productos destacados',

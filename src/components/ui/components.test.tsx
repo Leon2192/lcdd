@@ -18,7 +18,7 @@ import { Modal } from '@/components/ui/Modal'
 import { Drawer } from '@/components/ui/Drawer'
 import { Header } from '@/components/layout/Header'
 import { categories } from '@/config/categories'
-import officialCatalog from '../../../docs/catalog/PY01_catalogo_operativo_v1.2.json'
+import officialCatalog from '../../../docs/catalog/PY01_catalogo_operativo_v2.0.json'
 
 describe('Acciones y controles', () => {
   it('activa un botón por teclado sin enviar formularios por defecto', async () => {
@@ -298,11 +298,15 @@ describe('Diálogos y navegación', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
-  it('preserva las cinco identidades de categoría del catálogo oficial', () => {
+  it('preserva las siete identidades de categoría del catálogo oficial', () => {
     expect(categories).toEqual(
-      officialCatalog.categories.map(({ id, name }) => ({ id, name })),
+      officialCatalog.categories.map(({ id, slug, name }) => ({
+        id,
+        slug,
+        name,
+      })),
     )
-    expect(officialCatalog.products).toHaveLength(16)
+    expect(officialCatalog.products).toHaveLength(53)
     expect(
       officialCatalog.products.find((product) => product.id === 'P-011')
         ?.selection.label,

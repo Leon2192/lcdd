@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -87,15 +87,18 @@ describe('Recorrido de pedido y cotización', () => {
       { timeout: 4_000 },
     )
     expect(orderStore.getState().lines).toHaveLength(2)
-    expect(screen.getAllByRole('combobox')).toHaveLength(1)
+    const selection = within(
+      screen.getByRole('region', { name: 'Tu selección' }),
+    )
+    expect(selection.getAllByRole('combobox')).toHaveLength(1)
     await user.click(
       screen.getByRole('button', {
         name: 'Aumentar cantidad para vasos personalizados',
       }),
     )
-    expect(screen.getByRole('combobox')).toHaveValue('21')
+    expect(selection.getByRole('combobox')).toHaveValue('21')
     await user.click(
-      screen.getByRole('button', { name: 'Quitar Invitaciones digitales' }),
+      screen.getByRole('button', { name: 'Quitar Invitaciones digitales web' }),
     )
     expect(orderStore.getState().lines).toHaveLength(1)
     await user.click(
@@ -132,13 +135,15 @@ describe('Recorrido de pedido y cotización', () => {
     expect(
       clear.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
-    expect(summary.nextElementSibling).toBe(quote)
+    expect(summary.nextElementSibling).toContainElement(quote)
     expect(
       screen.queryByRole('navigation', { name: 'Etapas de la solicitud' }),
     ).not.toBeInTheDocument()
     expect(
-      screen.queryByRole('textbox', { name: 'Tu nombre (opcional)' }),
-    ).not.toBeInTheDocument()
+      screen
+        .getByText('Agregar datos del evento (opcional)')
+        .closest('details'),
+    ).not.toHaveAttribute('open')
     await user.click(
       screen.getByRole('button', {
         name: 'Aumentar cantidad para vasos personalizados',
@@ -175,8 +180,49 @@ describe('Recorrido de pedido y cotización', () => {
     expect(message).toHaveFocus()
     expect(orderStore.getState().lines).toHaveLength(0)
   })
+  it('cotiza productos nuevos con cantidades positivas y datos del evento en la misma pantalla', async () => {
+    const router = visit('/catalogo/producto/conos')
+    const field = screen.getByRole('spinbutton', {
+      name: 'Cantidad de unidades',
+    })
+    const add = screen.getByRole('button', { name: 'Agregar a mi pedido' })
+    for (const value of ['0', '1.5']) {
+      fireEvent.change(field, { target: { value } })
+      fireEvent.click(add)
+      expect(
+        screen.getByText('Ingresá una cantidad entera mayor que cero.'),
+      ).toBeVisible()
+    }
+    fireEvent.change(field, { target: { value: '1' } })
+    fireEvent.click(add)
+    expect(orderStore.getState().add('album-qr', null)).toBe('added')
+    await act(() => router.navigate('/arma-tu-pedido'))
+    const quantity = screen.getByRole('spinbutton', {
+      name: 'Cantidad para Conos',
+    })
+    expect(quantity).toHaveValue(1)
+    fireEvent.change(quantity, { target: { value: '250' } })
+    fireEvent.click(screen.getByText('Agregar datos del evento (opcional)'))
+    fireEvent.change(screen.getByLabelText('Tu nombre (opcional)'), {
+      target: { value: 'Alex' },
+    })
+    fireEvent.change(screen.getByLabelText('Localidad (opcional)'), {
+      target: { value: 'Córdoba' },
+    })
+    const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
+    const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
+      'text',
+    )
+    expect(message).toContain('Conos — Cantidad de unidades: 250')
+    expect(message).toContain('Álbum QR — Servicio digital')
+    expect(message).toContain('Nombre: Alex')
+    expect(message).toContain('Localidad: Córdoba')
+    const stored = localStorage.getItem(ORDER_STORAGE_KEY)
+    expect(stored).not.toMatch(/Alex|Córdoba/)
+    expect(router.state.location.pathname).toBe('/arma-tu-pedido')
+  })
   it.each([
-    ['p-011-carpa-qr', 'Carpa QR', 'Cantidad de tarjetas'],
+    ['p-011-carpa-qr', 'Tarjetas QR / Carpa QR', 'Cantidad de tarjetas'],
     ['p-008-capitan-de-mesa', 'Capitán de mesa', 'Cantidad'],
     ['p-012-numeros-de-mesa', 'Números de mesa', 'Cantidad'],
   ])(

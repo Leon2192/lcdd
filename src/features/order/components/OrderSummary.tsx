@@ -1,5 +1,6 @@
 import { getLineLabel } from '../rules'
 import { selectOrderProducts } from '../selectors'
+import { getOrderLineKey } from '../persistence'
 import type { OrderLine } from '../persistence'
 export function OrderSummary({ lines }: { lines: readonly OrderLine[] }) {
   return (
@@ -8,9 +9,11 @@ export function OrderSummary({ lines }: { lines: readonly OrderLine[] }) {
       <p>{lines.length} productos seleccionados</p>
       <ul>
         {selectOrderProducts(lines).map(({ line, product }) => (
-          <li key={product.id}>
+          <li key={getOrderLineKey(line)}>
             <strong>{product.name}</strong>
-            <span>{getLineLabel(product.id, line.quantity)}</span>
+            <span>
+              {getLineLabel(product.id, line.quantity, line.variantId)}
+            </span>
           </li>
         ))}
       </ul>

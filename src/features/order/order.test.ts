@@ -60,16 +60,18 @@ describe('Selección y reglas comerciales', () => {
       { productId: 'P-013', kind: 'service', quantity: null },
     ])
   })
-  it.each(['P-013', 'P-014'])(
-    'selecciona %s como servicio sin unidades',
-    (id) => {
-      const store = createOrderStore(storage)
-      expect(store.getState().add(id, 1)).toBe('invalid')
-      expect(store.getState().add(id, null)).toBe('added')
-      expect(store.getState().add(id, null)).toBe('exists')
-      expect(store.getState().lines[0]?.quantity).toBeNull()
-    },
-  )
+  it.each([
+    'P-013',
+    'P-014',
+    'invitaciones-digitales-en-formato-imagen',
+    'album-qr',
+  ])('selecciona %s como servicio sin unidades', (id) => {
+    const store = createOrderStore(storage)
+    expect(store.getState().add(id, 1)).toBe('invalid')
+    expect(store.getState().add(id, null)).toBe('added')
+    expect(store.getState().add(id, null)).toBe('exists')
+    expect(store.getState().lines[0]?.quantity).toBeNull()
+  })
   it.each([
     ['P-008', 'Cantidad'],
     ['P-011', 'Cantidad de tarjetas'],
@@ -132,15 +134,17 @@ describe('Persistencia validada', () => {
     )
     expect(storage.getItem(ORDER_STORAGE_KEY)).toBeNull()
   })
-  it('obliga a revisar selección si el catálogo cambió', () => {
+  it('valida y conserva selecciones compatibles cuando cambia la revisión del catálogo', () => {
     const result = reconcileOrder({
       ...orderEnvelope([
         { productId: 'P-003', kind: 'quantity', quantity: 20 },
       ]),
       catalogRevision: 'anterior',
     })
-    expect(result.lines).toEqual([])
-    expect(result.notice).toMatch(/catálogo cambió/)
+    expect(result.lines).toEqual([
+      { productId: 'P-003', kind: 'quantity', quantity: 20 },
+    ])
+    expect(result.notice).toMatch(/catálogo actualizado/)
   })
   it('descarta productos eliminados, repetidos, incompatibles y cantidades corruptas', () => {
     const result = reconcileOrder(

@@ -65,7 +65,7 @@ export function Header({
                       {categories.map((category) => (
                         <li key={category.id}>
                           <Link
-                            to={`/catalogo/categoria/${category.id}`}
+                            to={`/catalogo/categoria/${category.slug}`}
                             onClick={(event) =>
                               event.currentTarget
                                 .closest('details')
@@ -133,7 +133,7 @@ export function Header({
               {categories.map((category) => (
                 <li key={category.id}>
                   <Link
-                    to={`/catalogo/categoria/${category.id}`}
+                    to={`/catalogo/categoria/${category.slug}`}
                     onClick={() => setMenuOpen(false)}
                   >
                     {category.name}

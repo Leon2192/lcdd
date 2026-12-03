@@ -24,7 +24,7 @@ export function generateQuotationMessage(
     .map((line) => {
       const product = getProduct(line.productId)
       if (!product) throw new Error('Producto inexistente')
-      return `- ${product.name} — ${getLineLabel(product.id, line.quantity)}`
+      return `- ${product.name} — ${getLineLabel(product.id, line.quantity, line.variantId)}`
     })
     .join('\n')
   const fields = [
@@ -44,12 +44,11 @@ export function generateQuotationMessage(
 }
 export function getOrderQuotationUrl(
   lines: readonly OrderLine[],
+  data: QuotationData = emptyQuotation,
 ): string | null {
   if (!lines.length) return null
   try {
-    return getValidatedWhatsAppUrl(
-      generateQuotationMessage(lines, emptyQuotation),
-    )
+    return getValidatedWhatsAppUrl(generateQuotationMessage(lines, data))
   } catch {
     return null
   }

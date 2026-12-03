@@ -197,6 +197,21 @@
     border: 1px solid var(--lcdd-border);
     border-radius: var(--lcdd-radius-panel);
   }
+  .order-quotation {
+    padding: 0;
+    border: 0;
+    gap: 12px;
+  }
+  .order-quotation summary {
+    min-height: var(--lcdd-touch);
+    align-content: center;
+    cursor: pointer;
+  }
+  .order-quotation-fields {
+    display: grid;
+    gap: 16px;
+    margin-block: 8px;
+  }
   .quotation-form p {
     font-size: 0.875rem;
   }

@@ -1,12 +1,16 @@
-import { getProduct } from '@/data/catalog/catalog'
+import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import type { Product } from '@/data/catalog/types'
 export const orderQuantityRange = { min: 10, max: 200 } as const
 
 export type OrderRule =
   { kind: 'quantity' | 'service'; label: string } | { kind: 'consultation' }
 export function getOrderRule(product: Product): OrderRule {
-  if (product.identityStatus !== 'confirmed') return { kind: 'consultation' }
-  if (product.selection.mode === 'service')
+  if (
+    product.identityStatus !== 'confirmed' ||
+    (product.type === 'digital') !== (product.selection.mode === 'service')
+  )
+    return { kind: 'consultation' }
+  if (product.type === 'digital')
     return { kind: 'service', label: 'Servicio digital' }
   return {
     kind: 'quantity',
@@ -19,13 +23,16 @@ export function getOrderRule(product: Product): OrderRule {
 export function getLineLabel(
   productId: string,
   quantity: number | null,
+  variantId?: string,
 ): string {
   const product = getProduct(productId)
   if (!product) return 'Producto no disponible'
   const rule = getOrderRule(product)
-  return rule.kind === 'service'
-    ? 'Servicio digital'
-    : rule.kind === 'quantity' && quantity !== null
-      ? `${rule.label}: ${quantity}`
-      : 'Consultá por este producto'
+  if (rule.kind === 'service') return 'Servicio digital'
+  if (rule.kind !== 'quantity' || quantity === null)
+    return 'Consultá por este producto'
+  const presentation = getProductVariant(product, variantId)?.label
+  const label = `${rule.label}: ${quantity}`
+  if (presentation) return `${label} · Presentación: ${presentation}`
+  return product.variants.required ? `${label} · Presentación a definir` : label
 }

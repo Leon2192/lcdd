@@ -1,10 +1,13 @@
 import { ProductRail } from '@/components/ui/ProductRail'
-import { Navigate, useParams } from 'react-router'
+import { useState } from 'react'
+import { Navigate, useParams, useSearchParams } from 'react-router'
+import type { Product } from '@/data/catalog/types'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import {
   resolveProduct,
   getCategory,
   getCategoryPath,
+  getProductVariant,
   getProductPath,
   getRelatedProducts,
   getProductMedia,
@@ -12,16 +15,50 @@ import {
 import { CatalogMissing } from './components/CatalogShared'
 import { ProductGallery } from './components/ProductGallery'
 import { ProductInformation } from './components/ProductInformation'
+const legacyKitPresentations = new Map([
+  ['p-001-kit-antiresaca-bolsa', 'bolsa'],
+  ['p-015-kit-antiresaca-pillow', 'pillow'],
+  ['p-016-kit-antiresaca-craft', 'craft'],
+  ['P-015', 'pillow'],
+  ['P-016', 'craft'],
+])
+
 export function ProductDetailPage() {
   const { productSlug = '' } = useParams()
-  // Este enlace anterior describía el kit genérico, así que permite elegir formato.
-  if (productSlug === 'p-001-kits-antiresaca')
-    return <Navigate to={getCategoryPath('kits-para-eventos')} replace />
-  const product = resolveProduct(productSlug)
+  const [params] = useSearchParams()
+  const legacyVariant = legacyKitPresentations.get(productSlug)
+  const product = resolveProduct(legacyVariant ? 'P-001' : productSlug)
   if (!product) return <CatalogMissing kind="Producto" />
-  const canonical = getProductPath(product)
-  if (productSlug !== canonical.split('/').at(-1))
-    return <Navigate to={canonical} replace />
+  if (productSlug !== product.slug) {
+    const search = new URLSearchParams(params)
+    if (legacyVariant) search.set('presentacion', legacyVariant)
+    return (
+      <Navigate
+        to={{ pathname: getProductPath(product), search: search.toString() }}
+        replace
+      />
+    )
+  }
+  const initialVariant =
+    getProductVariant(product, params.get('presentacion') ?? undefined)?.id ??
+    ''
+  return (
+    <ProductDetail
+      key={`${product.id}:${initialVariant}`}
+      product={product}
+      initialVariant={initialVariant}
+    />
+  )
+}
+
+function ProductDetail({
+  product,
+  initialVariant,
+}: {
+  product: Product
+  initialVariant: string
+}) {
+  const [variantId, setVariantId] = useState(initialVariant)
   const category = getCategory(product.categoryId)
   const related = getRelatedProducts(product)
   return (
@@ -42,12 +79,16 @@ export function ProductDetailPage() {
       </header>
       <div className="catalog-detail">
         <ProductGallery
-          key={product.id}
+          key={variantId}
           name={product.name}
-          images={getProductMedia(product)}
+          images={getProductMedia(product, variantId || undefined)}
         />
         <div className="catalog-product-copy">
-          <ProductInformation product={product} />
+          <ProductInformation
+            product={product}
+            variantId={variantId}
+            onVariantChange={setVariantId}
+          />
         </div>
       </div>
       {related.length > 0 && (

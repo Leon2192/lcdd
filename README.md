@@ -14,6 +14,8 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V1.4 — Imágenes de categorías.** Las cinco categorías de Inicio muestran los WebP entregados por LCDD. Invitaciones digitales y Save the date comparten el mismo archivo. Las ilustraciones anteriores se preservan como recursos de trabajo fuera del build público. Inicio de escritorio reutiliza los dos banners en el hero y omite los bloques de presentación que esperan recursos gráficos.
 
+**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Los tres formatos antiresaca se eligen dentro de P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
+
 ## Entorno
 
 Windows + WSL2, Ubuntu 24.04, Node 24, npm 11 y VS Code. Trabajar desde `~/projects/lcdd-web` en Ubuntu. `engines` exige Node 24/npm 11.
@@ -64,7 +66,7 @@ La variable de producción se aplica cuando la integración vuelve a montarse. L
 
 Arquitectura Feature-Based, TypeScript estricto y alias `@/`. [Decisiones y estructura](docs/arquitectura.md). Los datos institucionales están centralizados en `src/config/site.ts`; navegación en `src/config/navigation.ts`.
 
-Hay Home completa en `/`, catálogo funcional, cinco categorías y 14 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. No hay contenido comercial inventado ni imágenes de productos.
+Hay Home completa en `/`, catálogo funcional, siete categorías y 53 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. Las imágenes sin recurso aprobado usan el placeholder «Sin imagen».
 
 React Router, Tailwind, Vitest, Testing Library y Prettier están instalados y configurados. La base de Fase 02 aporta 18 componentes UI y tokens. Fase 03 agrega Home modular, carrusel horizontal y pruebas de estructura y comportamiento. Fase 05 agrega Zustand, LocalStorage, React Hook Form y Zod: pedido, formulario candidato y mensaje revisable. TypeScript y npm run check satisfactorios, 220 pruebas; ver informe de Fase 06.
 
@@ -86,21 +88,21 @@ Cormorant Garamond Variable y DM Sans Variable 5.3.0 se distribuyen localmente c
 
 ## Home y revisión manual
 
-La Home reproduce la estructura de UI-01 con Hero, propuesta de valor, cinco categorías oficiales, destacados de demostración, inspiración, Nosotros, Profesionales, cómo funciona, eventos mobile, CTAs, contacto y footer. Las imágenes actuales se sirven desde recursos locales y sus orígenes se registran en `src/config/image-attribution.ts`. Los espacios sin recurso muestran «Sin imagen».
+La Home reproduce la estructura de UI-01 con Hero, propuesta de valor, siete categorías oficiales, destacados, inspiración, Nosotros, Profesionales, cómo funciona, eventos mobile, CTAs, contacto y footer. Las imágenes actuales se sirven desde recursos locales y sus orígenes se registran en `src/config/image-attribution.ts`. Los espacios sin recurso muestran «Sin imagen».
 
-La selección de demostración está centralizada en `src/features/home/home-content.ts`. Las identidades proceden de Productos y se verifican contra su JSON oficial. Sin precios, cantidades mínimas ni cambios en Carpa QR. Los enlaces de productos y categorías llegan al catálogo funcional de Fase 04. Los CTA de pedido llevan a la selección funcional de Fase 05.
+La selección de demostración está centralizada en `src/features/home/home-content.ts`. Las identidades proceden de Productos y se verifican contra su JSON oficial. Tarjetas QR y Carpa QR corresponden a P-011. Álbum QR se cotiza como servicio independiente. Los enlaces de productos y categorías llegan al catálogo funcional de Fase 04. Los CTA de pedido llevan a la selección funcional de Fase 05.
 
 Para revisar, ejecutar Vite localmente y abrir `/` en Chrome de Windows a 320, 360, 390, 768, 1024, 1280, 1440 y 1920 px. No se ha certificado fidelidad visual desde el sandbox. El procedimiento y los resultados reales están en HOME_VISUAL_VALIDATION.md y PHASE_03_REPORT.md. No dedicar más tiempo a restricciones de Chromium que no afectan la aplicación.
 
 ## Actualización del catálogo oficial
 
-`npm run catalog:sync` genera la fuente de ejecución desde `docs/catalog/PY01_catalogo_operativo_v1.2.json`. Los documentos originales de `docs/handoff/` se conservan como referencia histórica. `npm run catalog:check` verifica sincronización y se ejecuta en typecheck/build/check. Catálogo: `/catalogo`; categorías: `/catalogo/categoria/:categorySlug`; fichas: `/catalogo/producto/:productSlug`. Los ID anteriores redirigen a slugs legibles. Todos los datos comerciales pendientes conservan su estado; la vista local no aprueba publicación. Pedido, formulario y copia del mensaje están implementados; la apertura de WhatsApp está activa con el número internacional autorizado.
+`npm run catalog:sync` genera la fuente de ejecución desde `docs/catalog/PY01_catalogo_operativo_v2.0.json`. Los documentos originales de `docs/handoff/` se conservan como referencia histórica. `npm run catalog:check` verifica sincronización y se ejecuta en typecheck/build/check. Catálogo: `/catalogo`; categorías: `/catalogo/categoria/:categorySlug`; fichas: `/catalogo/producto/:productSlug`. Los ID anteriores redirigen a slugs legibles. Todos los datos comerciales pendientes conservan su estado; la vista local no aprueba publicación. Pedido, formulario y copia del mensaje están implementados; la apertura de WhatsApp está activa con el número internacional autorizado.
 
 ## Pedido y cotización local
 
-Desde una ficha elegible, elegí una cantidad o un servicio digital. `/arma-tu-pedido` permite editar cantidades, quitar y vaciar. **Cotizar mi pedido** abre la conversación con la selección actual y sus cantidades. La ruta anterior `/cotizacion` lleva al pedido.
+Desde una ficha, elegí una cantidad para los productos físicos o agregá un servicio digital. `/arma-tu-pedido` permite editar cantidades y presentaciones confirmadas, quitar líneas y vaciar. **Cotizar mi pedido** abre la conversación con la selección actual. Los datos del evento se pueden completar en el mismo pedido y son opcionales. La ruta anterior `/cotizacion` lleva al pedido.
 
-Solo se persisten IDs/cantidades y metadatos en lcdd:order. Capitán de mesa (P-008), Carpa QR (P-011) y Números de mesa (P-012) se agregan con una cantidad explícita y conservan la consulta directa. Repetir un producto no suma cantidades. Nuevas bibliotecas: Zustand 5.1.0, React Hook Form 7.92.0 y Zod 4.6.7, instaladas por el usuario y verificadas con el lockfile.
+Solo se persisten IDs, cantidades, presentaciones y metadatos de versión en `lcdd:order`. La migración V2 convierte las antiguas líneas Bolsa, Pillow y Craft a P-001 con su presentación y cantidad. Un kit genérico conserva la cantidad con presentación a definir. Los datos del evento quedan en memoria mientras se usa el formulario. Capitán de mesa (P-008), Carpa QR (P-011) y Números de mesa (P-012) se agregan con una cantidad explícita y conservan la consulta directa. Repetir un producto no suma cantidades. Nuevas bibliotecas: Zustand 5.1.0, React Hook Form 7.92.0 y Zod 4.6.7, instaladas por el usuario y verificadas con el lockfile.
 
 ## Optimización 05.1
 

@@ -1,31 +1,19 @@
-import { siteConfig } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
 import { openWhatsApp } from '@/lib/whatsapp'
 import { useState } from 'react'
-import type { ChangeEvent } from 'react'
 import { Link } from 'react-router'
-import { useFormContext, useWatch } from 'react-hook-form'
-import { Input } from '@/components/ui/Input'
-import { EventTypeField } from './EventTypeField'
-import { Textarea } from '@/components/ui/Textarea'
-import { Checkbox } from '@/components/ui/Checkbox'
+import { useFormContext } from 'react-hook-form'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { useOrder, OrderSummary, OrderSteps } from '@/features/order'
 import { generateQuotationMessage } from './message'
 import type { QuotationData } from './schema'
+import { QuotationFields } from './QuotationFields'
 export function QuotationPage() {
   const lines = useOrder((state) => state.lines)
   const notice = useOrder((state) => state.notice)
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    control,
-    formState: { errors },
-  } = useFormContext<QuotationData>()
-  const dateUnknown = useWatch({ control, name: 'dateUnknown' })
+  const { handleSubmit } = useFormContext<QuotationData>()
   const [error, setError] = useState('')
   function submit(values: QuotationData) {
     setError('')
@@ -87,43 +75,7 @@ export function QuotationPage() {
           noValidate
           onSubmit={handleSubmit(submit)}
         >
-          <Input
-            label="Tu nombre (opcional)"
-            autoComplete="name"
-            {...register('name')}
-          />
-          <EventTypeField />
-          <Input
-            label="Fecha del evento (opcional)"
-            type="date"
-            lang={siteConfig.locale}
-            hint="En la solicitud se mostrará como DD/MM/AAAA."
-            disabled={dateUnknown}
-            {...register('eventDate')}
-            {...(errors.eventDate?.message
-              ? { error: errors.eventDate.message }
-              : {})}
-          />
-          <Checkbox
-            label="Fecha por definir"
-            {...register('dateUnknown', {
-              onChange: (event: ChangeEvent<HTMLInputElement>) => {
-                if (event.target.checked)
-                  setValue('eventDate', '', { shouldValidate: true })
-              },
-            })}
-          />
-          <Input
-            label="Localidad (opcional)"
-            autoComplete="address-level2"
-            {...register('location')}
-          />
-          <Textarea
-            label="Comentarios adicionales (opcional)"
-            placeholder="¿Hay algo más que quieras contarnos?"
-            {...register('comments')}
-          />
-
+          <QuotationFields />
           <Button type="submit">
             <Icon name="whatsapp" /> Cotizar por WhatsApp
           </Button>

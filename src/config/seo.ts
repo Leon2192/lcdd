@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/site'
-import { getCategory, resolveProduct } from '@/data/catalog/catalog'
+import { resolveCategory, resolveProduct } from '@/data/catalog/catalog'
 export type PageMetadata = {
   title: string
   description: string
@@ -25,7 +25,7 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   if (pathname === '/catalogo')
     return page(
       'Catálogo',
-      'Explorá las cinco categorías de productos y servicios de LCDD para preparar tu solicitud de cotización.',
+      'Explorá las siete categorías de productos y servicios de LCDD para preparar tu solicitud de cotización.',
     )
   if (pathname === '/arma-tu-pedido')
     return page(
@@ -60,7 +60,7 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   if (editorial) return page(editorial.title, editorial.description)
   const categoryPrefix = '/catalogo/categoria/'
   if (pathname.startsWith(categoryPrefix)) {
-    const category = getCategory(pathname.slice(categoryPrefix.length))
+    const category = resolveCategory(pathname.slice(categoryPrefix.length))
     return category
       ? page(
           category.name,

@@ -159,7 +159,7 @@ export function EditorialPage({ kind }: EditorialPageProps) {
                   <p>
                     {kind === 'about'
                       ? [
-                          'Recorré las cinco categorías del catálogo.',
+                          'Recorré las categorías del catálogo.',
                           'Reuní productos y servicios en tu pedido.',
                           'Prepará una consulta personalizada por WhatsApp.',
                         ][index]

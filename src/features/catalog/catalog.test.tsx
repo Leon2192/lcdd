@@ -16,10 +16,11 @@ beforeEach(() => {
   localStorage.clear()
 })
 import original from '../../../docs/handoff/productos/PY01_catalogo_publico_v1.0.json'
-import operative from '../../../docs/catalog/PY01_catalogo_operativo_v1.2.json'
+import operative from '../../../docs/catalog/PY01_catalogo_operativo_v2.0.json'
 import {
   catalog,
   getCategoryProducts,
+  getCategoryPath,
   getProduct,
   getProductPath,
   getRelatedProducts,
@@ -27,7 +28,6 @@ import {
 } from '@/data/catalog/catalog'
 import { routes } from '@/routes/routes'
 import { ProductGallery } from './components/ProductGallery'
-const productsWithoutImage = new Set(['P-001'])
 
 function visit(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -35,66 +35,100 @@ function visit(path: string) {
   return router
 }
 describe('Integridad oficial', () => {
-  it('refleja los 16 productos operativos y conserva los estados de publicación', () => {
+  it('refleja el mapa oficial y conserva los estados de publicación', () => {
     expect(catalog).toEqual(operative)
     expect(original.products).toHaveLength(14)
-    expect(catalog.products).toHaveLength(16)
-    expect(catalog.categories).toHaveLength(5)
-    expect(new Set(catalog.products.map((p) => p.id)).size).toBe(16)
-    expect(catalog.publicationReady).toBe(false)
-    expect(catalog.products.every((p) => !p.publicationReady)).toBe(true)
-    expect('visibility' in catalog).toBe(false)
-  })
-  it('preserva datos comerciales previos y separa los formatos en Kits', () => {
+    expect(catalog.products).toHaveLength(53)
+    expect(catalog.categories).toHaveLength(7)
+    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(53)
+    expect(new Set(catalog.products.map((product) => product.slug)).size).toBe(
+      53,
+    )
     expect(
-      getCategoryProducts('kits-para-eventos').map(({ id, name }) => [
-        id,
-        name,
-      ]),
+      catalog.products
+        .flatMap(({ commercialId }) => (commercialId ? [commercialId] : []))
+        .sort(),
+    ).toEqual(original.products.map(({ id }) => id).sort())
+    expect(
+      catalog.products.filter(({ type }) => type === 'physical'),
+    ).toHaveLength(49)
+    expect(catalog.publicationReady).toBe(false)
+    expect(catalog.products.every((product) => !product.publicationReady)).toBe(
+      true,
+    )
+  })
+  it('consolida las presentaciones y conserva los datos previos aplicables', () => {
+    expect(
+      getCategoryProducts('CAT-07').map(({ id, name }) => [id, name]),
     ).toEqual([
+      ['P-001', 'Kits antiresaca'],
       ['P-002', 'Kits de baño'],
-      ['P-001', 'Kit antiresaca Bolsa'],
-      ['P-015', 'Kit antiresaca Pillow'],
-      ['P-016', 'Kit antiresaca Craft'],
     ])
-    for (const product of original.products.filter(
+    expect(getProduct('P-001')?.variants.options?.map(({ id }) => id)).toEqual([
+      'bolsa',
+      'pillow',
+      'craft',
+    ])
+    expect(
+      getProduct('P-004')?.variants.options?.map(({ label }) => label),
+    ).toEqual(['Madera', 'Papel'])
+    expect(
+      getProduct('cajitas-o-bolsitas-con-dulces')?.variants.options?.map(
+        ({ label }) => label,
+      ),
+    ).toEqual(['Bolsitas con gomitas'])
+    for (const previous of original.products.filter(
       ({ id }) => id !== 'P-001',
     )) {
-      expect(getProduct(product.id)).toEqual(product)
+      const { name, categoryId, variants, ...retained } = previous
+      expect(getProduct(previous.id), `${name} · ${categoryId}`).toMatchObject(
+        retained,
+      )
+      if (previous.id !== 'P-004')
+        expect(getProduct(previous.id)?.variants).toEqual(variants)
     }
   })
   it('preserva referencias, colecciones y modalidades', () => {
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([4, 5, 3, 2, 2])
-    for (const p of catalog.products) {
-      expect(getRelatedProducts(p).map((r) => r.id)).toEqual(
-        p.relatedProducts.ids,
+    ).toEqual([4, 6, 5, 10, 18, 8, 2])
+    for (const product of catalog.products) {
+      expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
+        product.relatedProducts.ids,
       )
-      expect(getProductMedia(p)).toHaveLength(
-        productsWithoutImage.has(p.id) ? 0 : 1,
+      expect(getProductMedia(product)).toHaveLength(
+        product.id === 'P-001' ? 2 : product.commercialId ? 1 : 0,
+      )
+      expect(getOrderRule(product).kind).toBe(
+        product.type === 'digital' ? 'service' : 'quantity',
       )
     }
-    for (const c of catalog.collections)
-      for (const id of c.productIds)
-        expect(catalog.products.some((p) => p.id === id)).toBe(true)
+    for (const collection of catalog.collections)
+      for (const id of collection.productIds)
+        expect(getProduct(id)).toBeDefined()
     expect(
       catalog.products
-        .filter((p) => p.selection.mode === 'service')
-        .map((p) => p.id),
-    ).toEqual(['P-013', 'P-014'])
+        .filter(({ type }) => type === 'digital')
+        .map(({ id }) => id),
+    ).toEqual([
+      'P-014',
+      'invitaciones-digitales-en-formato-imagen',
+      'P-013',
+      'album-qr',
+    ])
     expect(
       catalog.products
-        .filter((p) => p.selection.mode === 'tables_or_units')
-        .map((p) => p.id),
-    ).toEqual(['P-008', 'P-012'])
+        .filter(({ selection }) => selection.mode === 'tables_or_units')
+        .map(({ id }) => id),
+    ).toEqual(['P-012', 'P-008'])
+    expect(getProduct('papeleria-completa')).toBeUndefined()
   })
 })
 describe('Catálogo y categorías', () => {
   it('filtra por categorías, conserva la URL y permite limpiar', async () => {
     const user = userEvent.setup()
     const router = visit('/catalogo')
-    expect(screen.getAllByRole('article')).toHaveLength(16)
+    expect(screen.getAllByRole('article')).toHaveLength(53)
     const filter = within(screen.getByRole('group', { name: 'Categorías' }))
     expect(
       within(screen.getByRole('main')).getAllByText('Categorías'),
@@ -103,10 +137,10 @@ describe('Catálogo y categorías', () => {
       screen.queryByText(/Filtrar por categoría|Filtrar categorías/),
     ).not.toBeInTheDocument()
     await user.click(filter.getByRole('checkbox', { name: 'Kits' }))
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    expect(screen.getAllByRole('article')).toHaveLength(2)
     expect(router.state.location.search).toContain('kits-para-eventos')
     await user.click(screen.getByRole('button', { name: 'Limpiar filtros' }))
-    expect(screen.getAllByRole('article')).toHaveLength(16)
+    expect(screen.getAllByRole('article')).toHaveLength(53)
   })
   it('presenta un estado vacío para filtros desconocidos', () => {
     visit('/catalogo?categoria=inexistente')
@@ -116,7 +150,7 @@ describe('Catálogo y categorías', () => {
     expect(screen.queryByRole('article')).toBeNull()
   })
   it.each(catalog.categories)('resuelve la categoría $name', (category) => {
-    visit(`/catalogo/categoria/${category.id}`)
+    visit(getCategoryPath(category.id))
     expect(
       screen.getByRole('heading', { level: 1, name: category.name }),
     ).toBeVisible()
@@ -146,20 +180,26 @@ describe('Catálogo y categorías', () => {
     expect(
       main.queryByRole('link', { name: 'Souvenirs personalizados' }),
     ).not.toBeInTheDocument()
-    expect(main.getByRole('searchbox')).toBeVisible()
-    expect(main.getAllByRole('article')).toHaveLength(4)
+    expect(main.queryByRole('searchbox')).not.toBeInTheDocument()
+    expect(main.getAllByRole('article')).toHaveLength(2)
   })
-  it('busca por nombre sin depender de tildes y recupera el estado vacío', async () => {
-    const user = userEvent.setup()
-    visit('/catalogo/categoria/souvenirs-personalizados')
-    const search = screen.getByRole('searchbox')
-    await user.type(search, 'abanicos')
-    expect(screen.getAllByRole('article')).toHaveLength(1)
-    await user.clear(search)
-    await user.type(search, 'inexistente')
-    expect(screen.getByText('No encontramos productos')).toBeVisible()
-    await user.click(screen.getByRole('button', { name: 'Limpiar búsqueda' }))
-    expect(screen.getAllByRole('article')).toHaveLength(5)
+  it('muestra el listado completo de souvenirs aunque llegue un parámetro de búsqueda anterior', () => {
+    visit('/catalogo/categoria/souvenirs-personalizados?q=abanicos')
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('article')).toHaveLength(18)
+  })
+  it('ofrece Papelería completa como consulta personalizada sin agregar productos al pedido', () => {
+    visit('/catalogo/categoria/papeleria-y-detalles-de-mesa')
+    expect(screen.getAllByRole('article')).toHaveLength(10)
+    const link = screen.getByRole('link', {
+      name: 'Consultar por Papelería completa',
+    })
+    const url = new URL(link.getAttribute('href') ?? '')
+    expect(url.host).toBe('wa.me')
+    expect(url.searchParams.get('text')).toContain(
+      'combinación personalizada de papelería completa',
+    )
+    expect(orderStore.getState().lines).toEqual([])
   })
 })
 describe('Fichas oficiales', () => {
@@ -170,32 +210,45 @@ describe('Fichas oficiales', () => {
       expect(
         screen.getByRole('heading', { level: 1, name: product.name }),
       ).toBeVisible()
-      const related = screen.getByRole('heading', {
+      const related = screen.queryByRole('heading', {
         name: 'Productos relacionados',
-      }).parentElement
-      if (!related) throw new Error('Falta la sección relacionada')
-      expect(within(related).getAllByRole('article')).toHaveLength(
-        product.relatedProducts.ids.length,
-      )
+      })?.parentElement
+      if (product.relatedProducts.ids.length) {
+        if (!related) throw new Error('Falta la sección relacionada')
+        expect(within(related).getAllByRole('article')).toHaveLength(
+          product.relatedProducts.ids.length,
+        )
+      } else expect(related).toBeUndefined()
       expect(screen.getByRole('heading', { name: 'Descripción' })).toBeVisible()
       const gallery = within(
         screen.getByRole('region', { name: `Galería de ${product.name}` }),
       )
       const media = getProductMedia(product)[0]
-      if (productsWithoutImage.has(product.id)) {
+      if (!media) {
         expect(gallery.getByText('Sin imagen')).toBeVisible()
         expect(gallery.queryByRole('img')).not.toBeInTheDocument()
       } else {
-        if (!media) throw new Error('Falta el recurso entregado por LCDD')
         expect(gallery.getByRole('img', { name: media.alt })).toHaveAttribute(
           'src',
           media.src,
         )
       }
 
-      if (getOrderRule(product).kind === 'quantity')
-        expect(screen.getByRole('combobox')).toHaveValue('')
-      else expect(screen.queryByRole('combobox')).toBeNull()
+      const rule = getOrderRule(product)
+      if (rule.kind === 'quantity') {
+        if (product.commercialId)
+          expect(
+            screen.getByRole('combobox', { name: rule.label }),
+          ).toHaveValue('')
+        else
+          expect(
+            screen.getByRole('spinbutton', { name: rule.label }),
+          ).toHaveValue(null)
+      } else {
+        expect(screen.getByText('Servicio digital')).toBeVisible()
+        expect(screen.queryByRole('spinbutton')).toBeNull()
+        expect(screen.queryByRole('combobox')).toBeNull()
+      }
       expect(document.body.textContent).not.toMatch(
         /\$|ARS|comprar ahora|checkout|preliminar|pendiente de validación|\bP-\d{3}\b/i,
       )
@@ -213,25 +266,40 @@ describe('Fichas oficiales', () => {
     ).toBeVisible()
     expect(router.state.location.pathname).toBe(getProductPath(product))
   })
-  it('lleva el enlace del kit antiresaca genérico a la categoría para elegir formato', async () => {
-    const router = visit('/catalogo/producto/p-001-kits-antiresaca')
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Kits' }),
-    ).toBeVisible()
-    expect(router.state.location.pathname).toBe(
-      '/catalogo/categoria/kits-para-eventos',
-    )
-  })
-  it.each(['P-013', 'P-014'])(
-    'mantiene %s como servicio digital sin selector físico',
-    (id) => {
-      const product = catalog.products.find((p) => p.id === id)
-      if (!product) throw new Error('Sin producto')
-      visit(getProductPath(product))
-      expect(screen.getByText('Servicio digital')).toBeVisible()
-      expect(screen.queryByRole('combobox')).toBeNull()
+  it.each([
+    ['p-001-kit-antiresaca-bolsa', 'bolsa'],
+    ['p-015-kit-antiresaca-pillow', 'pillow'],
+    ['p-016-kit-antiresaca-craft', 'craft'],
+  ])(
+    'recupera la ruta %s con su presentación preseleccionada',
+    async (slug, variant) => {
+      const router = visit(`/catalogo/producto/${slug}`)
+      expect(
+        await screen.findByRole('heading', {
+          level: 1,
+          name: 'Kits antiresaca',
+        }),
+      ).toBeVisible()
+      expect(router.state.location.pathname).toBe(
+        '/catalogo/producto/p-001-kits-antiresaca',
+      )
+      expect(
+        screen.getByRole('combobox', { name: 'Presentación' }),
+      ).toHaveValue(variant)
     },
   )
+  it.each([
+    'P-013',
+    'P-014',
+    'invitaciones-digitales-en-formato-imagen',
+    'album-qr',
+  ])('mantiene %s como servicio digital sin selector físico', (id) => {
+    const product = catalog.products.find((p) => p.id === id)
+    if (!product) throw new Error('Sin producto')
+    visit(getProductPath(product))
+    expect(screen.getByText('Servicio digital')).toBeVisible()
+    expect(screen.queryByRole('combobox')).toBeNull()
+  })
   it('reutiliza el mismo archivo de Save the date en catálogo, ficha y carrito', async () => {
     const product = getProduct('P-014')
     if (!product) throw new Error('Falta Save the date')
@@ -239,7 +307,7 @@ describe('Fichas oficiales', () => {
     const source = '/media/products/save-the-date.webp'
     const router = visit('/catalogo?categoria=invitaciones-digitales')
     const category = within(
-      screen.getByRole('region', { name: 'Invitaciones digitales' }),
+      screen.getByRole('region', { name: 'Invitaciones' }),
     )
     const card = category.getByRole('link', { name: /Save the date/ })
     expect(within(card).getByRole('img')).toHaveAttribute('src', source)
@@ -259,7 +327,7 @@ describe('Fichas oficiales', () => {
     )
     expect(selection.getByRole('img')).toHaveAttribute('src', source)
   }, 15_000)
-  it('ofrece cantidad de tarjetas y conserva la nota sobre el servicio digital de Carpa QR', () => {
+  it('ofrece cantidad de tarjetas físicas y conserva el Álbum QR como servicio independiente', () => {
     visit('/catalogo/producto/p-011-carpa-qr')
     expect(
       screen.getByRole('combobox', { name: 'Cantidad de tarjetas' }),
@@ -268,15 +336,17 @@ describe('Fichas oficiales', () => {
       screen.getByRole('button', { name: 'Agregar a mi pedido' }),
     ).toBeVisible()
     expect(
-      catalog.pendingNotes.some((note) => note.productId === 'P-011'),
-    ).toBe(true)
+      screen.getByRole('heading', { level: 1, name: 'Tarjetas QR / Carpa QR' }),
+    ).toBeVisible()
+    expect(getProduct('P-011')?.type).toBe('physical')
+    expect(getProduct('album-qr')?.type).toBe('digital')
   })
   it('abre la ficha desde el encabezado sin desplazar la página al enfocar el título', async () => {
     visit('/catalogo?categoria=kits-para-eventos')
     const scrollTo = vi.spyOn(window, 'scrollTo')
-    fireEvent.click(screen.getByRole('link', { name: /Kit antiresaca Pillow/ }))
+    fireEvent.click(screen.getByRole('link', { name: /Kits antiresaca/ }))
     const title = screen.getByRole('heading', {
-      name: 'Kit antiresaca Pillow',
+      name: 'Kits antiresaca',
       level: 1,
     })
     const scrollToTitle = vi.fn()
@@ -293,7 +363,7 @@ describe('Fichas oficiales', () => {
       add.compareDocumentPosition(consult) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     const gallery = screen.getByRole('region', {
-      name: 'Galería de Kit antiresaca Pillow',
+      name: 'Galería de Kits antiresaca',
     })
     expect(
       title.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -303,10 +373,9 @@ describe('Fichas oficiales', () => {
         screen.getByRole('heading', { name: 'Descripción' }),
       ) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
-    expect(within(gallery).getByRole('img')).toHaveAttribute(
-      'src',
-      '/media/products/kit-antiresaca-pillow.webp',
-    )
+    expect(
+      within(gallery).getByRole('img', { name: /formato Pillow/ }),
+    ).toHaveAttribute('src', '/media/products/kit-antiresaca-pillow.webp')
   })
   it('agrega desde la ficha y permite revisar una selección real', async () => {
     const user = userEvent.setup()
@@ -321,7 +390,11 @@ describe('Fichas oficiales', () => {
     await user.click(screen.getByRole('link', { name: 'Ver mi pedido' }))
     await screen.findByRole('heading', { level: 1, name: 'Armá tu pedido' })
     expect(screen.getByRole('heading', { name: 'Tu selección' })).toBeVisible()
-    expect(screen.getByRole('combobox')).toHaveValue('25')
+    expect(
+      screen.getByRole('combobox', {
+        name: 'Cantidad para Vasos personalizados',
+      }),
+    ).toHaveValue('25')
     expect(
       JSON.parse(localStorage.getItem('lcdd:order') ?? '{}').lines,
     ).toHaveLength(1)
@@ -369,22 +442,19 @@ describe('Fichas oficiales', () => {
   })
 })
 
-it('cotiza los tres formatos por separado y permite modificar y quitar una línea', async () => {
-  const kits = getCategoryProducts('kits-para-eventos').filter(
-    ({ id }) => id !== 'P-002',
-  )
-  const first = kits[0]
-  if (!first) throw new Error('Faltan formatos de kits')
-  const router = visit(getProductPath(first))
-
-  for (const [index, kit] of kits.entries()) {
-    await act(() => router.navigate(getProductPath(kit)))
-    expect(
-      screen.getByRole('heading', { name: kit.name, level: 1 }),
-    ).toBeVisible()
-    fireEvent.change(screen.getByRole('combobox'), {
-      target: { value: String(index + 12) },
+it('cotiza las tres presentaciones del mismo producto y permite editar y quitar una línea', async () => {
+  const router = visit('/catalogo/producto/p-001-kits-antiresaca')
+  fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
+  expect(screen.getByText('Elegí una presentación.')).toBeVisible()
+  const variants = ['bolsa', 'pillow', 'craft']
+  for (const [index, value] of variants.entries()) {
+    fireEvent.change(screen.getByRole('combobox', { name: 'Presentación' }), {
+      target: { value },
     })
+    fireEvent.change(
+      screen.getByRole('combobox', { name: 'Cantidad de kits' }),
+      { target: { value: String(index + 12) } },
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
   }
   expect(
@@ -392,58 +462,55 @@ it('cotiza los tres formatos por separado y permite modificar y quitar una líne
       name: 'Armá tu pedido, 3 productos seleccionados',
     }),
   ).toBeVisible()
-  expect(JSON.parse(localStorage.getItem('lcdd:order') ?? '{}').lines).toEqual([
-    { productId: 'P-001', kind: 'quantity', quantity: 12 },
-    { productId: 'P-015', kind: 'quantity', quantity: 13 },
-    { productId: 'P-016', kind: 'quantity', quantity: 14 },
-  ])
+  expect(JSON.parse(localStorage.getItem('lcdd:order') ?? '{}').lines).toEqual(
+    variants.map((variantId, index) => ({
+      productId: 'P-001',
+      variantId,
+      kind: 'quantity',
+      quantity: index + 12,
+    })),
+  )
   await act(() => router.navigate('/arma-tu-pedido'))
   fireEvent.click(
     screen.getByRole('button', {
-      name: 'Aumentar cantidad para kit antiresaca pillow',
+      name: 'Aumentar cantidad para kits antiresaca · pillow',
     }),
   )
   expect(
     screen.getByRole('combobox', {
-      name: 'Cantidad para Kit antiresaca Pillow',
+      name: 'Cantidad para Kits antiresaca · Pillow',
     }),
   ).toHaveValue('14')
-  for (const kit of kits) {
-    const media = getProductMedia(kit)[0]
-    const selection = within(
-      screen.getByRole('region', { name: 'Tu selección' }),
-    )
-    const item = selection
-      .getByRole('heading', { name: kit.name })
+  for (const label of ['Bolsa', 'Pillow', 'Craft']) {
+    const item = screen
+      .getByRole('heading', { name: `Kits antiresaca · ${label}` })
       .closest('article')
     if (!item) throw new Error('Falta el producto en el pedido')
-    if (kit.id === 'P-001') {
+    if (label === 'Bolsa')
       expect(within(item).getByText('Sin imagen')).toBeVisible()
-    } else {
-      if (!media) throw new Error('Falta la imagen del formato seleccionado')
-      const file =
-        kit.id === 'P-015'
-          ? 'kit-antiresaca-pillow.webp'
-          : 'kit-antiresaca-craft.webp'
-      expect(
-        within(item).getByRole('img', { name: media.alt }),
-      ).toHaveAttribute('src', `/media/products/${file}`)
-    }
+    else
+      expect(within(item).getByRole('img')).toHaveAttribute(
+        'src',
+        `/media/products/kit-antiresaca-${label.toLowerCase()}.webp`,
+      )
   }
-
   const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
   const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
     'text',
   )
-  expect(message).toContain('Kit antiresaca Bolsa — Cantidad de kits: 12')
-  expect(message).toContain('Kit antiresaca Pillow — Cantidad de kits: 14')
-  expect(message).toContain('Kit antiresaca Craft — Cantidad de kits: 14')
-
+  for (const [label, quantity] of [
+    ['Bolsa', 12],
+    ['Pillow', 14],
+    ['Craft', 14],
+  ])
+    expect(message).toContain(
+      `Kits antiresaca — Cantidad de kits: ${quantity} · Presentación: ${label}`,
+    )
   fireEvent.click(
-    screen.getByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
+    screen.getByRole('button', { name: 'Quitar Kits antiresaca · Craft' }),
   )
   expect(
-    screen.queryByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
+    screen.queryByRole('button', { name: 'Quitar Kits antiresaca · Craft' }),
   ).not.toBeInTheDocument()
   expect(
     screen.getByRole('link', {

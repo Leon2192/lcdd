@@ -33,6 +33,9 @@ export const visualAssets: {
   home: Partial<Record<HomeMediaSlot, LocalImage>>
   categories: Partial<Record<CategoryId, LocalImage>>
   products: Partial<Record<ProductId, readonly LocalImage[]>>
+  variantImages: Partial<
+    Record<ProductId, Readonly<Record<string, LocalImage>>>
+  >
   collections: Partial<Record<CollectionId, LocalImage>>
 } = {
   banners: {
@@ -91,15 +94,15 @@ export const visualAssets: {
     },
   },
   categories: {
-    'experiencias-y-detalles-para-eventos': {
+    'CAT-03': {
       src: '/media/categories/experiencias-y-detalles.webp',
-      alt: 'Exhibidor de detalles para invitados decorado con flores y un cartel de agradecimiento',
+      alt: 'Cartel de bienvenida y agradecimiento junto a una mesa de detalles para invitados',
       width: 736,
       height: 1307,
       origin: 'lcdd-supplied',
       fit: 'contain',
     },
-    'kits-para-eventos': {
+    'CAT-07': {
       src: '/media/categories/kits.webp',
       alt: 'Kit de baño con artículos etiquetados dispuestos en una bandeja',
       width: 736,
@@ -107,7 +110,7 @@ export const visualAssets: {
       origin: 'lcdd-supplied',
       objectPosition: '50% 60%',
     },
-    'souvenirs-personalizados': {
+    'CAT-05': {
       src: '/media/categories/souvenirs-personalizados.webp',
       alt: 'Frascos de recuerdo con etiquetas florales personalizadas',
       width: 736,
@@ -115,7 +118,7 @@ export const visualAssets: {
       origin: 'lcdd-supplied',
       objectPosition: '50% 58%',
     },
-    'detalles-de-mesa': {
+    'CAT-04': {
       src: '/media/categories/papeleria-eventos.webp',
       alt: 'Tarjeta de número de mesa con el retrato de una pareja sobre un soporte dorado',
       width: 736,
@@ -123,11 +126,12 @@ export const visualAssets: {
       origin: 'lcdd-supplied',
       objectPosition: '50% 48%',
     },
-    'invitaciones-digitales': saveTheDate,
+    'CAT-01': saveTheDate,
   },
-  products: {
-    'P-015': [
-      {
+  variantImages: {
+    'P-001': {
+      bolsa: antiresacaIllustration,
+      pillow: {
         src: '/media/products/kit-antiresaca-pillow.webp',
         alt: 'Cajas blancas con formato Pillow, ilustraciones y nombres personalizados',
         width: 1220,
@@ -135,9 +139,7 @@ export const visualAssets: {
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
-    ],
-    'P-016': [
-      {
+      craft: {
         src: '/media/products/kit-antiresaca-craft.webp',
         alt: 'Envoltorios de papel kraft con mensajes impresos de kit antiresaca',
         width: 1168,
@@ -145,7 +147,9 @@ export const visualAssets: {
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
-    ],
+    },
+  },
+  products: {
     'P-008': [
       {
         src: '/media/products/capitan-de-mesa.webp',
@@ -167,7 +171,6 @@ export const visualAssets: {
       },
     ],
     'P-014': [saveTheDate],
-    'P-001': [antiresacaIllustration],
     'P-002': [
       {
         src: '/media/products/kit-de-bano.webp',

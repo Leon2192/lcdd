@@ -14,17 +14,20 @@ const fixture: LocalImage = {
   width: 1200,
   height: 900,
 }
+
 beforeEach(() => {
   visualAssets.logo = null
   visualAssets.home = {}
   visualAssets.categories = {}
   visualAssets.products = {}
+  visualAssets.variantImages = {}
   visualAssets.collections = {}
 })
 afterEach(() => {
   visualAssets.logo = initial.logo
   visualAssets.home = initial.home
   visualAssets.products = initial.products
+  visualAssets.variantImages = initial.variantImages
   visualAssets.collections = initial.collections
   visualAssets.categories = initial.categories
 })
@@ -46,7 +49,7 @@ describe('Integración local de recursos aprobados', () => {
   })
   it('conecta categorías y logo a registros locales', () => {
     visualAssets.logo = fixture
-    visualAssets.categories = { 'kits-para-eventos': fixture }
+    visualAssets.categories = { 'CAT-07': fixture }
     render(
       <MemoryRouter>
         <Brand />

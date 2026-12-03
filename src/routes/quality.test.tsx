@@ -14,7 +14,7 @@ const cases = [
   { path: '/arma-tu-pedido', label: 'Armá tu pedido' },
   { path: '/cotizacion', label: 'Armá tu pedido' },
   ...catalog.categories.map((category) => ({
-    path: `/catalogo/categoria/${category.id}`,
+    path: `/catalogo/categoria/${category.slug}`,
     label: category.name,
   })),
   ...catalog.products.map((product) => ({
@@ -111,7 +111,7 @@ describe('Rutas, metadatos y enlaces', () => {
       localRobots,
     )
   })
-  it('actualiza título y foco al navegar y conserva foco durante búsqueda', async () => {
+  it('actualiza el título y el foco al entrar a una categoría', async () => {
     const user = userEvent.setup()
     visit('/')
     await user.click(screen.getByRole('link', { name: 'Explorá el catálogo' }))
@@ -120,14 +120,16 @@ describe('Rutas, metadatos y enlaces', () => {
       level: 1,
     })
     await waitFor(() => expect(heading).toHaveFocus())
-    await user.click(
-      screen.getAllByRole('link', { name: 'Ver categoría' })[1] ??
-        screen.getAllByRole('link', { name: 'Ver categoría' })[0] ??
-        heading,
+    const souvenirs = within(
+      screen.getByRole('region', { name: 'Souvenirs personalizados' }),
     )
-    const search = await screen.findByRole('searchbox')
-    await user.type(search, 'abanicos')
-    expect(search).toHaveFocus()
+    await user.click(souvenirs.getByRole('link', { name: 'Ver categoría' }))
+    const category = await screen.findByRole('heading', {
+      name: 'Souvenirs personalizados',
+      level: 1,
+    })
+    await waitFor(() => expect(category).toHaveFocus())
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
     expect(document.title).toContain('Souvenirs personalizados')
   })
   it('no roba foco al usuario que ya está editando una cantidad en el pedido', async () => {
@@ -174,7 +176,7 @@ describe('Rutas, metadatos y enlaces', () => {
       localRobots,
     )
   })
-  it('utiliza H2 en vacíos de página y H3 dentro de categoría', async () => {
+  it('utiliza H2 para un pedido vacío y en el listado completo de una categoría', async () => {
     const router = visit('/arma-tu-pedido')
     expect(
       await screen.findByRole('heading', {
@@ -187,8 +189,8 @@ describe('Rutas, metadatos y enlaces', () => {
     )
     expect(
       screen.getByRole('heading', {
-        name: 'No encontramos productos',
-        level: 3,
+        name: 'Productos de esta categoría',
+        level: 2,
       }),
     ).toBeVisible()
     expect(

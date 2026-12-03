@@ -1,14 +1,17 @@
 import { z } from 'zod'
-import { catalog } from '@/data/catalog/catalog'
+import { catalog, getProductVariant } from '@/data/catalog/catalog'
 import { catalogSourceSha256 } from '@/data/catalog/catalog.generated'
 import type { Product } from '@/data/catalog/types'
 import { getOrderRule } from './rules'
 export const ORDER_STORAGE_KEY = 'lcdd:order'
-export const ORDER_VERSION = 1
-// Única revisión anterior compatible. Su P-001 identificaba un kit sin formato.
-const legacyCatalogRevision =
-  '5207b6431d612f46412d96396b8ea88368ab0a3b2fd4144b8ebf90f746ee6a6f'
-const splitKitIds = new Set(['P-001', 'P-015', 'P-016'])
+export const ORDER_VERSION = 2
+const splitKitRevision =
+  '838d3fe0d6aba6ad5882f7e346a86d807139d80eb63c91cbbe9e5d1b1514b7e2'
+const splitKitVariants = new Map([
+  ['P-001', 'bolsa'],
+  ['P-015', 'pillow'],
+  ['P-016', 'craft'],
+])
 export const quantitySchema = z
   .number()
   .int()
@@ -17,15 +20,21 @@ export const quantitySchema = z
 export const orderLineSchema = z
   .object({
     productId: z.string(),
+    variantId: z.string().optional(),
     kind: z.enum(['quantity', 'service']),
     quantity: quantitySchema.nullable(),
   })
   .strict()
 export type OrderLine = z.infer<typeof orderLineSchema>
+export const getOrderLineKey = ({
+  productId,
+  variantId,
+}: Pick<OrderLine, 'productId' | 'variantId'>) =>
+  `${productId}:${variantId ?? ''}`
 export type OrderStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 const envelopeSchema = z
   .object({
-    version: z.literal(ORDER_VERSION),
+    version: z.union([z.literal(1), z.literal(ORDER_VERSION)]),
     catalogRevision: z.string(),
     lines: z.array(z.unknown()),
   })
@@ -43,46 +52,61 @@ export function reconcileOrder(
       notice:
         'No pudimos recuperar el pedido guardado. Podés iniciar una nueva selección.',
     }
-  const legacyOrder = parsed.data.catalogRevision === legacyCatalogRevision
-  if (!legacyOrder && parsed.data.catalogRevision !== revision)
-    return {
-      lines: [],
-      notice:
-        'El catálogo cambió. Volvé a seleccionar los productos y sus cantidades.',
-    }
+  const legacyOrder = parsed.data.version === 1
   const lines: OrderLine[] = []
-  let chooseKitFormat = false
+  const keys = new Set<string>()
+  let unresolvedKit = false
   for (const candidate of parsed.data.lines) {
     const result = orderLineSchema.safeParse(candidate)
     if (!result.success) continue
-    const line = result.data
-    if (legacyOrder && splitKitIds.has(line.productId)) {
-      if (line.productId === 'P-001') chooseKitFormat = true
-      continue
+    let line = result.data
+    if (legacyOrder && splitKitVariants.has(line.productId)) {
+      if (line.variantId) continue
+      const variantId =
+        line.productId !== 'P-001' ||
+        parsed.data.catalogRevision === splitKitRevision
+          ? splitKitVariants.get(line.productId)
+          : undefined
+      if (variantId) line = { ...line, productId: 'P-001', variantId }
+      else if (line.productId !== 'P-001') continue
     }
     const product = products.find((item) => item.id === line.productId)
-    if (!product || lines.some((item) => item.productId === line.productId))
-      continue
+    if (!product) continue
+    const key = getOrderLineKey(line)
+    if (keys.has(key)) continue
     const rule = getOrderRule(product)
     if (
       rule.kind === 'consultation' ||
       rule.kind !== line.kind ||
       (line.kind === 'service'
         ? line.quantity !== null
-        : line.quantity === null)
+        : line.quantity === null) ||
+      (line.variantId !== undefined &&
+        !getProductVariant(product, line.variantId))
     )
       continue
+    if (legacyOrder && product.variants.required && !line.variantId)
+      unresolvedKit = true
+    keys.add(key)
     lines.push(line)
   }
   return {
     lines,
-    notice: chooseKitFormat
-      ? 'El kit antiresaca ahora tiene tres formatos. Volvé a elegir el tuyo en la categoría Kits antes de solicitar la cotización.'
-      : lines.length !== parsed.data.lines.length
+    notice: [
+      lines.length !== parsed.data.lines.length
         ? 'Recuperamos parte de tu pedido. Revisá tu selección antes de continuar.'
-        : legacyOrder
-          ? 'Recuperamos tu pedido con el catálogo actualizado.'
-          : '',
+        : '',
+      unresolvedKit
+        ? 'Conservamos la cantidad de tu kit antiresaca. Elegí su presentación en el pedido si ya sabés cuál querés.'
+        : '',
+      lines.length === parsed.data.lines.length &&
+      !unresolvedKit &&
+      (legacyOrder || parsed.data.catalogRevision !== revision)
+        ? 'Recuperamos tu pedido con el catálogo actualizado.'
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
   }
 }
 export function orderEnvelope(lines: readonly OrderLine[]) {

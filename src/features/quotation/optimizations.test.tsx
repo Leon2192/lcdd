@@ -95,7 +95,7 @@ describe('Activación de WhatsApp 05.1', () => {
     ).toHaveAttribute('href', 'https://wa.me/5491135939460')
   })
   it.each([
-    ['p-011-carpa-qr', 'Carpa QR'],
+    ['p-011-carpa-qr', 'Tarjetas QR / Carpa QR'],
     ['p-008-capitan-de-mesa', 'Capitán de mesa'],
     ['p-012-numeros-de-mesa', 'Números de mesa'],
   ])(
@@ -219,7 +219,11 @@ describe('Formulario de evento en pausa y pistas de producto', () => {
         name: 'Aumentar cantidad para vasos personalizados',
       }),
     )
-    expect(screen.getByRole('combobox')).toHaveValue('21')
+    expect(
+      screen.getByRole('combobox', {
+        name: 'Cantidad para Vasos personalizados',
+      }),
+    ).toHaveValue('21')
     expect(
       screen.getByRole('button', { name: 'Quitar Vasos personalizados' }),
     ).toBeVisible()

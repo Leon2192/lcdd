@@ -27,7 +27,7 @@ export function HomeCategories() {
                 key={category.id}
                 {...(isDisplayImage(image) ? { image } : {})}
                 name={category.name}
-                to={`/catalogo/categoria/${category.id}`}
+                to={`/catalogo/categoria/${category.slug}`}
               />
             )
           })}

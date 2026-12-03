@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla'
-import { getProduct } from '@/data/catalog/catalog'
+import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import { getOrderRule } from './rules'
 import {
   browserOrderStorage,
@@ -7,6 +7,7 @@ import {
   orderEnvelope,
   ORDER_STORAGE_KEY,
   orderLineSchema,
+  getOrderLineKey,
 } from './persistence'
 import type { OrderLine, OrderStorage } from './persistence'
 export type AddResult = 'added' | 'exists' | 'invalid' | 'consultation'
@@ -14,9 +15,14 @@ export type OrderState = {
   lines: OrderLine[]
   notice: string
   additionCount: number
-  add: (id: string, quantity: number | null) => AddResult
-  updateQuantity: (id: string, quantity: number) => boolean
-  remove: (id: string) => void
+  add: (id: string, quantity: number | null, variantId?: string) => AddResult
+  updateQuantity: (id: string, quantity: number, variantId?: string) => boolean
+  updateVariant: (
+    id: string,
+    current: string | undefined,
+    next: string,
+  ) => boolean
+  remove: (id: string, variantId?: string) => void
   clear: () => void
 }
 export function createOrderStore(
@@ -26,42 +32,74 @@ export function createOrderStore(
   const store = createStore<OrderState>()((set, get) => ({
     ...recovered,
     additionCount: 0,
-    add: (id, quantity) => {
+    add: (id, quantity, variantId) => {
       const product = getProduct(id)
       if (!product) return 'invalid'
       const rule = getOrderRule(product)
       if (rule.kind === 'consultation') return 'consultation'
+      if (
+        variantId !== undefined
+          ? !getProductVariant(product, variantId)
+          : product.variants.required
+      )
+        return 'invalid'
       const result = orderLineSchema.safeParse({
         productId: id,
         kind: rule.kind,
         quantity,
+        ...(variantId ? { variantId } : {}),
       })
       if (
         !result.success ||
         (rule.kind === 'service' ? quantity !== null : quantity === null)
       )
         return 'invalid'
-      if (get().lines.some((line) => line.productId === id)) return 'exists'
+      const key = getOrderLineKey(result.data)
+      if (get().lines.some((line) => getOrderLineKey(line) === key))
+        return 'exists'
       set((state) => ({
         lines: [...state.lines, result.data],
         additionCount: state.additionCount + 1,
       }))
       return 'added'
     },
-    updateQuantity: (id, quantity) => {
-      const line = get().lines.find((item) => item.productId === id)
+    updateQuantity: (id, quantity, variantId) => {
+      const key = getOrderLineKey({ productId: id, variantId })
+      const line = get().lines.find((item) => getOrderLineKey(item) === key)
       if (!line || line.kind !== 'quantity') return false
       const result = orderLineSchema.safeParse({ ...line, quantity })
       if (!result.success || quantity === null) return false
       set({
         lines: get().lines.map((item) =>
-          item.productId === id ? result.data : item,
+          getOrderLineKey(item) === key ? result.data : item,
         ),
       })
       return true
     },
-    remove: (id) =>
-      set({ lines: get().lines.filter((line) => line.productId !== id) }),
+    updateVariant: (id, current, next) => {
+      const product = getProduct(id)
+      if (!product || !getProductVariant(product, next)) return false
+      const key = getOrderLineKey({ productId: id, variantId: current })
+      const nextKey = getOrderLineKey({ productId: id, variantId: next })
+      const lines = get().lines
+      if (
+        !lines.some((line) => getOrderLineKey(line) === key) ||
+        lines.some((line) => getOrderLineKey(line) === nextKey)
+      )
+        return false
+      set({
+        lines: lines.map((line) =>
+          getOrderLineKey(line) === key ? { ...line, variantId: next } : line,
+        ),
+      })
+      return true
+    },
+    remove: (id, variantId) => {
+      const key = getOrderLineKey({ productId: id, variantId })
+      set({
+        lines: get().lines.filter((line) => getOrderLineKey(line) !== key),
+      })
+    },
     clear: () => {
       set({ lines: [], notice: '' })
       try {
