@@ -29,6 +29,19 @@
   .catalog-heading h1 {
     margin-bottom: 16px;
   }
+  .catalog-category-back {
+    margin-bottom: var(--lcdd-space-3);
+    padding-inline: 0.75rem;
+    font-size: var(--lcdd-text-sm);
+  }
+  .catalog-other-categories {
+    margin-top: var(--lcdd-space-7);
+    text-align: center;
+  }
+  .catalog-other-categories h2 {
+    margin-bottom: var(--lcdd-space-4);
+    font-style: italic;
+  }
   .catalog-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

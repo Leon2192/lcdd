@@ -1,6 +1,15 @@
-import { Link, Navigate, useLocation, useParams } from 'react-router'
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router'
 import { ProductGrid } from '@/components/ui/ProductGrid'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { Button } from '@/components/ui/Button'
+import { CategoryIconGrid } from '@/components/ui/CategoryIconGrid'
+import { Icon } from '@/components/ui/Icon'
 import {
   catalog,
   getCategoryPath,
@@ -14,6 +23,7 @@ import { CatalogMissing } from './components/CatalogShared'
 export function CategoryPage() {
   const { categorySlug = '' } = useParams()
   const { search } = useLocation()
+  const navigate = useNavigate()
   if (categorySlug === retiredCategorySlug)
     return <Navigate to="/catalogo" replace />
   const category = resolveCategory(categorySlug)
@@ -21,6 +31,9 @@ export function CategoryPage() {
   if (category.slug !== categorySlug)
     return <Navigate to={getCategoryPath(category.id) + search} replace />
   const products = getCategoryProducts(category.id)
+  // BrowserRouter inicia su historial en cero al entrar desde fuera del sitio.
+  const index = window.history.state?.idx
+  const canGoBack = typeof index === 'number' && index > 0
 
   return (
     <div className="container-lcdd catalog-page">
@@ -32,19 +45,31 @@ export function CategoryPage() {
         ]}
       />
       <header className="catalog-heading">
+        {canGoBack ? (
+          <Button
+            className="catalog-category-back"
+            variant="outline"
+            onClick={() => navigate(-1)}
+          >
+            <Icon name="previous" /> Volver
+          </Button>
+        ) : (
+          <Link
+            className="button button--outline catalog-category-back"
+            to="/catalogo"
+            replace
+          >
+            <Icon name="previous" /> Volver al catálogo
+          </Link>
+        )}
         <p className="eyebrow">Nuestro catálogo</p>
         <h1>{category.name}</h1>
       </header>
-      <section className="catalog-results" aria-labelledby="category-products">
-        <h2 id="category-products">Productos de esta categoría</h2>
-        <div
-          className={
-            products.length <= 2 ? 'catalog-small-selection' : undefined
-          }
-        >
-          <ProductGrid products={products} />
-        </div>
-      </section>
+      <div
+        className={products.length <= 2 ? 'catalog-small-selection' : undefined}
+      >
+        <ProductGrid products={products} />
+      </div>
       {catalog.commercialGroupings
         .filter((group) => group.categoryId === category.id)
         .map((group) => {
@@ -77,6 +102,13 @@ export function CategoryPage() {
             </section>
           )
         })}
+      <nav
+        className="catalog-other-categories"
+        aria-labelledby="catalog-other-categories-title"
+      >
+        <h2 id="catalog-other-categories-title">Explorá otras categorías</h2>
+        <CategoryIconGrid excludeId={category.id} />
+      </nav>
     </div>
   )
 }

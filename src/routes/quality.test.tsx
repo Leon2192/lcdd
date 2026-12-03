@@ -176,7 +176,7 @@ describe('Rutas, metadatos y enlaces', () => {
       localRobots,
     )
   })
-  it('utiliza H2 para un pedido vacío y en el listado completo de una categoría', async () => {
+  it('utiliza H2 para un pedido vacío y para las otras categorías', async () => {
     const router = visit('/arma-tu-pedido')
     expect(
       await screen.findByRole('heading', {
@@ -189,7 +189,7 @@ describe('Rutas, metadatos y enlaces', () => {
     )
     expect(
       screen.getByRole('heading', {
-        name: 'Productos de esta categoría',
+        name: 'Explorá otras categorías',
         level: 2,
       }),
     ).toBeVisible()

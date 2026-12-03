@@ -9,8 +9,8 @@ export function EventTypes() {
         <h2 id="home-events-title">Eventos para cada momento</h2>
         <ul>
           {homeContent.events.map((event) => (
-            <li className="home-icon-item" key={event}>
-              <span className="home-icon-circle" aria-hidden="true">
+            <li className="icon-label-item" key={event}>
+              <span className="icon-label-circle" aria-hidden="true">
                 <Icon name="calendar" />
               </span>
               {event}

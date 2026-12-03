@@ -163,7 +163,7 @@ describe('Catálogo y categorías', () => {
       }),
     ).not.toBeInTheDocument()
   })
-  it('abre desde Inicio solo la categoría seleccionada y sus productos', () => {
+  it('muestra los productos de la categoría abierta y enlaza las otras seis al final', () => {
     const router = visit('/')
     const categories = within(
       screen.getByRole('region', {
@@ -178,10 +178,67 @@ describe('Catálogo y categorías', () => {
     expect(main.getByText('Nuestro catálogo')).toBeVisible()
     expect(main.getByRole('heading', { name: 'Kits', level: 1 })).toBeVisible()
     expect(
-      main.queryByRole('link', { name: 'Souvenirs personalizados' }),
+      main.queryByText('Productos de esta categoría'),
     ).not.toBeInTheDocument()
     expect(main.queryByRole('searchbox')).not.toBeInTheDocument()
-    expect(main.getAllByRole('article')).toHaveLength(2)
+    const products = main.getAllByRole('article')
+    expect(products).toHaveLength(2)
+    const otherCategories = main.getByRole('navigation', {
+      name: 'Explorá otras categorías',
+    })
+    expect(products.at(-1)?.compareDocumentPosition(otherCategories)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+    const otherLinks = within(otherCategories).getAllByRole('link')
+    expect(otherLinks.map((link) => link.textContent)).toEqual(
+      catalog.categories
+        .filter(({ name }) => name !== 'Kits')
+        .map(({ name }) => name),
+    )
+    for (const link of otherLinks) {
+      expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    }
+    fireEvent.click(
+      within(otherCategories).getByRole('link', { name: 'Cartelería' }),
+    )
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/categoria/carteleria',
+    )
+    expect(
+      main.getByRole('heading', { name: 'Cartelería', level: 1 }),
+    ).toBeVisible()
+    expect(main.getAllByRole('article')).toHaveLength(5)
+    expect(
+      within(otherCategories).queryByRole('link', { name: 'Cartelería' }),
+    ).not.toBeInTheDocument()
+    expect(
+      within(otherCategories).getByRole('link', { name: 'Kits' }),
+    ).toBeVisible()
+  })
+  it('regresa al Inicio al usar Volver después de abrir una categoría', async () => {
+    vi.spyOn(window.history, 'state', 'get').mockReturnValue({ idx: 1 })
+    const router = visit('/')
+    const categories = within(
+      screen.getByRole('region', {
+        name: 'Encontrá el detalle ideal para tu evento',
+      }),
+    )
+    fireEvent.click(categories.getByRole('link', { name: 'Kits' }))
+    const back = screen.getByRole('button', { name: 'Volver' })
+    expect(back.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    await act(() => fireEvent.click(back))
+    expect(router.state.location.pathname).toBe('/')
+    expect(
+      screen.getByRole('region', {
+        name: 'Encontrá el detalle ideal para tu evento',
+      }),
+    ).toBeVisible()
+  })
+  it('ofrece volver al catálogo al abrir directamente una categoría', () => {
+    visit('/catalogo/categoria/carteleria')
+    const back = screen.getByRole('link', { name: 'Volver al catálogo' })
+    expect(back).toHaveAttribute('href', '/catalogo')
+    expect(back.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })
   it('muestra el listado completo de souvenirs aunque llegue un parámetro de búsqueda anterior', () => {
     visit('/catalogo/categoria/souvenirs-personalizados?q=abanicos')
