@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import type { CatalogImage } from '@/data/catalog/types'
-import { Icon } from '@/components/ui/Icon'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
 type ProductCardProps = {
   name: string
@@ -28,9 +27,6 @@ export function ProductCard({ name, to, image, note }: ProductCardProps) {
         )}
         <div className="card-copy">
           <h3>{name}</h3>
-          <span className="card-arrow">
-            <Icon name="arrow" />
-          </span>
           {note && <p className="text-muted">{note}</p>}
         </div>
       </Link>

@@ -380,6 +380,10 @@
     padding: var(--lcdd-space-4);
     padding-right: 3.5rem;
   }
+  .product-card .card-copy {
+    padding-inline: var(--lcdd-space-3);
+    text-align: center;
+  }
   .card-copy h3 {
     font-size: var(--lcdd-h3);
   }

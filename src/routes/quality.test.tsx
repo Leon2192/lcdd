@@ -1,4 +1,11 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
@@ -134,6 +141,21 @@ describe('Rutas, metadatos y enlaces', () => {
     await waitFor(() => expect(category).toHaveFocus())
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
     expect(document.title).toContain('Souvenirs personalizados')
+  })
+  it('enfoca Nuestro catálogo al entrar desde Inicio sin desplazar el encabezado', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+    visit('/')
+    scrollTo.mockClear()
+    fireEvent.click(screen.getByRole('link', { name: 'Explorá el catálogo' }))
+    const heading = screen.getByRole('heading', {
+      name: 'Nuestro catálogo',
+      level: 1,
+    })
+    const scrollToHeading = vi.fn()
+    heading.scrollIntoView = scrollToHeading
+    await waitFor(() => expect(heading).toHaveFocus())
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(scrollToHeading).not.toHaveBeenCalled()
   })
   it('no roba foco al usuario que ya está editando una cantidad en el pedido', async () => {
     const frames: FrameRequestCallback[] = []

@@ -5,6 +5,7 @@ import { Checkbox } from '@/components/ui/Checkbox'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { Modal } from '@/components/ui/Modal'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import {
   catalog,
@@ -36,18 +37,14 @@ export function CatalogPage() {
     ? selectedCategories.flatMap(({ id }) => getCategoryProducts(id))
     : catalog.products
 
-  function closeFilters() {
-    setDraft(null)
-    filterButton.current?.focus()
-  }
-
   function applyFilters(values: readonly string[]) {
     const next = new URLSearchParams(params)
     next.delete('categoria')
     values.forEach((slug) => next.append('categoria', slug))
     if (next.toString() !== params.toString())
       setParams(next, { preventScrollReset: true })
-    closeFilters()
+    if (draft === null) filterButton.current?.focus({ preventScroll: true })
+    else setDraft(null)
   }
 
   return (
@@ -64,12 +61,12 @@ export function CatalogPage() {
           className="catalog-filter-trigger"
           ref={filterButton}
           variant="outline"
+          aria-haspopup="dialog"
           aria-expanded={draft !== null}
           aria-controls={filterPanelId}
-          onClick={() => {
-            if (draft === null)
-              setDraft(selectedCategories.map(({ slug }) => slug))
-            else closeFilters()
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true })
+            setDraft(selectedCategories.map(({ slug }) => slug))
           }}
         >
           <Icon name="filter" />
@@ -79,16 +76,20 @@ export function CatalogPage() {
           )}
         </Button>
       </header>
-      <div id={filterPanelId} hidden={draft === null}>
+      <Modal
+        id={filterPanelId}
+        title="Filtrar catálogo"
+        open={draft !== null}
+        onOpenChange={(open) => {
+          if (!open) setDraft(null)
+        }}
+      >
         {draft !== null && (
           <form
             className="catalog-filter-panel"
             onSubmit={(event) => {
               event.preventDefault()
               applyFilters(draft)
-            }}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') closeFilters()
             }}
           >
             <fieldset>
@@ -110,7 +111,7 @@ export function CatalogPage() {
                 ))}
               </div>
             </fieldset>
-            <div className="cluster">
+            <div className="cluster catalog-filter-actions">
               <Button type="submit">Aplicar filtros</Button>
               {selected.length > 0 && (
                 <Button variant="ghost" onClick={() => applyFilters([])}>
@@ -120,7 +121,7 @@ export function CatalogPage() {
             </div>
           </form>
         )}
-      </div>
+      </Modal>
       <div className="catalog-results" aria-live="polite">
         {products.length ? (
           <ProductGrid products={products} />
