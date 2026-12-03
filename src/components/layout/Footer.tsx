@@ -11,7 +11,7 @@ export function Footer({ onContact }: { onContact: () => void }) {
       <Container>
         <div className="footer-grid">
           <div>
-            <Brand />
+            <Brand variant="text" />
           </div>
           <nav aria-label="Categorías del catálogo">
             <h2>Productos</h2>

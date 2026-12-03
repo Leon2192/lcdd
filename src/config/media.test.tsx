@@ -7,6 +7,7 @@ import { HomeMedia } from '@/features/home/components/HomeMedia'
 import { HomeCategories } from '@/features/home/components/HomeCategories'
 import { catalog, getProductMedia } from '@/data/catalog/catalog'
 import { Brand } from '@/components/brand/Brand'
+import { Header } from '@/components/layout/Header'
 const initial = { ...visualAssets }
 const fixture: LocalImage = {
   src: '/media/test-only.webp',
@@ -60,6 +61,22 @@ describe('Integración local de recursos aprobados', () => {
     expect(
       screen.getByRole('link', { name: 'La Casa del Detalle, inicio' }),
     ).toBeVisible()
+  })
+
+  it('muestra el logo y el nombre como un solo enlace al inicio en el encabezado', () => {
+    visualAssets.logo = fixture
+    render(
+      <MemoryRouter>
+        <Header onContact={() => {}} />
+      </MemoryRouter>,
+    )
+    const brand = screen.getByRole('link', {
+      name: 'La Casa del Detalle, inicio',
+    })
+    expect(brand).toHaveAttribute('href', '/')
+    expect(brand.querySelector('img')).toHaveAttribute('src', fixture.src)
+    expect(brand.querySelector('img')).toHaveAttribute('alt', '')
+    expect(screen.getByText('La Casa del Detalle')).toBeVisible()
   })
 })
 

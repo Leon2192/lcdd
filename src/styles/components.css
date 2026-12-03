@@ -513,6 +513,8 @@
   .header-brand {
     justify-self: center;
     text-align: center;
+    flex-direction: column;
+    padding-block: 0.25rem;
   }
   .header-brand .brand-name {
     display: block;
@@ -764,6 +766,10 @@
     height: auto;
     max-height: 3rem;
     object-fit: contain;
+  }
+  .header-brand .brand-image {
+    width: 6.75rem;
+    max-height: none;
   }
 }
 

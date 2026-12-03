@@ -35,7 +35,7 @@ export function Header({
         >
           <Icon name="menu" />
         </IconButton>
-        <Brand className="header-brand" />
+        <Brand className="header-brand" variant="stacked" />
         <nav
           className="site-nav header-desktop"
           aria-label="Navegación principal"

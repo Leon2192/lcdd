@@ -54,7 +54,13 @@ export const visualAssets: {
       origin: 'lcdd-supplied',
     },
   },
-  logo: null,
+  logo: {
+    src: '/media/brand/lcdd-logo-transparente.webp',
+    alt: 'Logo de La Casa del Detalle',
+    width: 448,
+    height: 224,
+    origin: 'lcdd-supplied',
+  },
   home: {
     hero: {
       src: '/media/home/hero-v01.webp',
