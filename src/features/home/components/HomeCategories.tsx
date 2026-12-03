@@ -33,10 +33,10 @@ export function HomeCategories() {
           {categories.map(({ id, name, slug }) => (
             <li key={id}>
               <Link
-                className="home-category-link"
+                className="home-category-link home-icon-item"
                 to={`/catalogo/categoria/${slug}`}
               >
-                <span className="home-category-icon">
+                <span className="home-icon-circle" aria-hidden="true">
                   <Icon name={categoryIcons[id]} />
                 </span>
                 <span className="home-category-label">{name}</span>
