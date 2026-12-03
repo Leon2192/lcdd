@@ -51,7 +51,7 @@ export function CatalogPage() {
   }
 
   return (
-    <div className="container-lcdd catalog-page catalog-overview">
+    <div className="container-lcdd catalog-page catalog-list-page">
       <Breadcrumbs
         items={[{ label: 'Inicio', to: '/' }, { label: 'Catálogo' }]}
       />

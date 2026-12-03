@@ -36,7 +36,7 @@ export function CategoryPage() {
   const canGoBack = typeof index === 'number' && index > 0
 
   return (
-    <div className="container-lcdd catalog-page">
+    <div className="container-lcdd catalog-page catalog-list-page">
       <Breadcrumbs
         items={[
           { label: 'Inicio', to: '/' },
@@ -65,11 +65,7 @@ export function CategoryPage() {
         <p className="eyebrow">Nuestro catálogo</p>
         <h1>{category.name}</h1>
       </header>
-      <div
-        className={products.length <= 2 ? 'catalog-small-selection' : undefined}
-      >
-        <ProductGrid products={products} />
-      </div>
+      <ProductGrid products={products} />
       {catalog.commercialGroupings
         .filter((group) => group.categoryId === category.id)
         .map((group) => {
