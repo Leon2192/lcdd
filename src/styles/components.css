@@ -57,16 +57,6 @@
   .category-icon-link:is(:hover, :focus-visible) .category-icon-label {
     text-decoration: underline;
   }
-  button.category-icon-link {
-    cursor: pointer;
-  }
-  .category-icon-link[aria-pressed='true'] .icon-label-circle {
-    background: var(--lcdd-primary);
-    color: var(--lcdd-white);
-  }
-  .category-icon-link[aria-pressed='true'] .category-icon-label {
-    font-weight: var(--lcdd-weight-strong);
-  }
   .category-icon-label {
     max-width: 100%;
     overflow-wrap: anywhere;
@@ -88,15 +78,6 @@
     }
     .category-icon-grid > li:nth-child(5):nth-last-child(2) {
       grid-column: 3 / span 4;
-    }
-  }
-  @media (width >= 48rem) {
-    .category-icon-grid--wide {
-      max-width: 56rem;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-    }
-    .category-icon-grid.category-icon-grid--wide > li {
-      grid-column: auto;
     }
   }
   .stack {

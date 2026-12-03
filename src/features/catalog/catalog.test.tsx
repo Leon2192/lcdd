@@ -125,34 +125,40 @@ describe('Integridad oficial', () => {
   })
 })
 describe('Catálogo y categorías', () => {
-  it('filtra con siete iconos, conserva la selección múltiple en la URL y permite limpiar', () => {
+  it('abre los filtros, aplica las categorías elegidas y permite limpiarlas', () => {
     const router = visit('/catalogo')
-    expect(screen.getAllByRole('article')).toHaveLength(53)
-    const filter = within(screen.getByRole('group', { name: 'Categorías' }))
+    const main = within(screen.getByRole('main'))
     expect(
-      within(screen.getByRole('main')).getAllByText('Categorías'),
-    ).toHaveLength(1)
+      main.getByRole('heading', { name: 'Nuestro catálogo', level: 1 }),
+    ).toBeVisible()
+    expect(main.getAllByRole('article')).toHaveLength(53)
     expect(
-      screen.queryByText(/Filtrar por categoría|Filtrar categorías/),
+      main.queryByRole('link', { name: 'Ver categoría' }),
     ).not.toBeInTheDocument()
-    expect(filter.getAllByRole('button', { pressed: false })).toHaveLength(7)
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-    const kits = filter.getByRole('button', { name: 'Kits' })
-    expect(kits.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
-    fireEvent.click(kits)
-    expect(screen.getAllByRole('article')).toHaveLength(2)
-    expect(router.state.location.search).toContain('kits-para-eventos')
-    expect(kits).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.click(filter.getByRole('button', { name: 'Ceremonia' }))
-    expect(screen.getAllByRole('article')).toHaveLength(8)
+    expect(main.queryByRole('checkbox')).not.toBeInTheDocument()
+    const trigger = main.getByRole('button', { name: 'Filtrar' })
+    expect(trigger.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    fireEvent.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    const filter = within(main.getByRole('group', { name: 'Categorías' }))
+    expect(filter.getAllByRole('checkbox')).toHaveLength(7)
+    fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
+    fireEvent.click(filter.getByRole('checkbox', { name: 'Ceremonia' }))
+    expect(main.getAllByRole('article')).toHaveLength(53)
+    expect(router.state.location.search).toBe('')
+    fireEvent.click(main.getByRole('button', { name: 'Aplicar filtros' }))
+    expect(main.getAllByRole('article')).toHaveLength(8)
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(trigger).toHaveFocus()
     expect(
       new URLSearchParams(router.state.location.search).getAll('categoria'),
     ).toEqual(['kits-para-eventos', 'ceremonia'])
-    fireEvent.click(kits)
-    expect(screen.getAllByRole('article')).toHaveLength(6)
-    fireEvent.click(screen.getByRole('button', { name: 'Limpiar filtros' }))
-    expect(screen.getAllByRole('article')).toHaveLength(53)
-    expect(filter.getAllByRole('button', { pressed: false })).toHaveLength(7)
+    fireEvent.click(trigger)
+    expect(main.getByRole('checkbox', { name: 'Kits' })).toBeChecked()
+    expect(main.getByRole('checkbox', { name: 'Ceremonia' })).toBeChecked()
+    fireEvent.click(main.getByRole('button', { name: 'Limpiar filtros' }))
+    expect(main.getAllByRole('article')).toHaveLength(53)
+    expect(router.state.location.search).toBe('')
   })
   it('presenta un estado vacío para filtros desconocidos', () => {
     visit('/catalogo?categoria=inexistente')

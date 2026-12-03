@@ -12,54 +12,24 @@ const categoryIcons = {
   'CAT-07': 'package',
 } as const
 
-type CategoryIconGridProps = {
-  excludeId?: string
-  filter?: {
-    selected: readonly string[]
-    onToggle: (slug: string) => void
-  }
-}
-
-export function CategoryIconGrid({ excludeId, filter }: CategoryIconGridProps) {
-  const className = 'category-icon-link icon-label-item'
+export function CategoryIconGrid({ excludeId }: { excludeId?: string }) {
   return (
-    <ul
-      className={
-        filter
-          ? 'category-icon-grid category-icon-grid--wide'
-          : 'category-icon-grid'
-      }
-    >
+    <ul className="category-icon-grid">
       {categories
         .filter(({ id }) => id !== excludeId)
-        .map(({ id, name, slug }) => {
-          const content = (
-            <>
+        .map(({ id, name, slug }) => (
+          <li key={id}>
+            <Link
+              className="category-icon-link icon-label-item"
+              to={`/catalogo/categoria/${slug}`}
+            >
               <span className="icon-label-circle" aria-hidden="true">
                 <Icon name={categoryIcons[id]} />
               </span>
               <span className="category-icon-label">{name}</span>
-            </>
-          )
-          return (
-            <li key={id}>
-              {filter ? (
-                <button
-                  type="button"
-                  className={className}
-                  aria-pressed={filter.selected.includes(slug)}
-                  onClick={() => filter.onToggle(slug)}
-                >
-                  {content}
-                </button>
-              ) : (
-                <Link className={className} to={`/catalogo/categoria/${slug}`}>
-                  {content}
-                </Link>
-              )}
-            </li>
-          )
-        })}
+            </Link>
+          </li>
+        ))}
     </ul>
   )
 }

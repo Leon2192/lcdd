@@ -116,14 +116,17 @@ describe('Rutas, metadatos y enlaces', () => {
     visit('/')
     await user.click(screen.getByRole('link', { name: 'Explorá el catálogo' }))
     const heading = await screen.findByRole('heading', {
-      name: 'Todos nuestros productos',
+      name: 'Nuestro catálogo',
       level: 1,
     })
     await waitFor(() => expect(heading).toHaveFocus())
-    const souvenirs = within(
-      screen.getByRole('region', { name: 'Souvenirs personalizados' }),
+    const navigation = within(
+      screen.getByRole('navigation', { name: 'Navegación principal' }),
     )
-    await user.click(souvenirs.getByRole('link', { name: 'Ver categoría' }))
+    await user.click(navigation.getByLabelText('Ver categorías'))
+    await user.click(
+      navigation.getByRole('link', { name: 'Souvenirs personalizados' }),
+    )
     const category = await screen.findByRole('heading', {
       name: 'Souvenirs personalizados',
       level: 1,

@@ -23,7 +23,7 @@ describe('Rutas y estructura pública', () => {
             path === '/'
               ? 'La Casa del Detalle'
               : path === '/catalogo'
-                ? 'Todos nuestros productos'
+                ? 'Nuestro catálogo'
                 : label,
           level: 1,
         }),
@@ -66,11 +66,7 @@ describe('Rutas y estructura pública', () => {
       '/catalogo/categoria/invitaciones',
       'Invitaciones',
     ],
-    [
-      'experiencias-y-detalles-para-eventos',
-      '/catalogo',
-      'Todos nuestros productos',
-    ],
+    ['experiencias-y-detalles-para-eventos', '/catalogo', 'Nuestro catálogo'],
   ])(
     'redirige la categoría anterior %s a su destino compatible',
     async (slug, path, name) => {
@@ -92,7 +88,7 @@ describe('Rutas y estructura pública', () => {
     )
     expect(router.state.location.pathname).toBe('/catalogo')
     expect(
-      screen.getByRole('heading', { name: 'Todos nuestros productos' }),
+      screen.getByRole('heading', { name: 'Nuestro catálogo' }),
     ).toBeVisible()
   })
 

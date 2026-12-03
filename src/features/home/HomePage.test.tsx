@@ -239,12 +239,10 @@ describe('Home LCDD', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Todos nuestros productos',
+        name: 'Nuestro catálogo',
       }),
     ).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: 'Kits', pressed: false }),
-    ).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Filtrar' })).toBeVisible()
   })
   it('conserva el acceso a Inspiración desde el menú y a Profesionales desde Inicio', () => {
     renderHome()
