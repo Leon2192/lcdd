@@ -14,7 +14,7 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V1.4 — Imágenes de categorías.** Las cinco categorías de Inicio muestran los WebP entregados por LCDD. Invitaciones digitales y Save the date comparten el mismo archivo. Las ilustraciones anteriores se preservan como recursos de trabajo fuera del build público. Inicio de escritorio reutiliza los dos banners en el hero y omite los bloques de presentación que esperan recursos gráficos.
 
-**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Los tres formatos antiresaca se eligen dentro de P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
+**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
 ## Entorno
 
@@ -100,7 +100,7 @@ Para revisar, ejecutar Vite localmente y abrir `/` en Chrome de Windows a 320, 3
 
 ## Pedido y cotización local
 
-Desde una ficha, elegí una cantidad para los productos físicos o agregá un servicio digital. `/arma-tu-pedido` permite editar cantidades y presentaciones confirmadas, quitar líneas y vaciar. **Cotizar mi pedido** abre la conversación con la selección actual. Los datos del evento se pueden completar en el mismo pedido y son opcionales. La ruta anterior `/cotizacion` lleva al pedido.
+Desde una ficha, elegí una cantidad para los productos físicos o agregá un servicio digital. `/arma-tu-pedido` permite editar cantidades, cambiar variantes de productos que admiten elección, quitar líneas y vaciar. Las presentaciones de kits antiresaca se mantienen fijas. **Cotizar mi pedido** abre la conversación con la selección actual. Los datos del evento se pueden completar en el mismo pedido y son opcionales. La ruta anterior `/cotizacion` lleva al pedido.
 
 Solo se persisten IDs, cantidades, presentaciones y metadatos de versión en `lcdd:order`. La migración V2 convierte las antiguas líneas Bolsa, Pillow y Craft a P-001 con su presentación y cantidad. Un kit genérico conserva la cantidad con presentación a definir. Los datos del evento quedan en memoria mientras se usa el formulario. Capitán de mesa (P-008), Carpa QR (P-011) y Números de mesa (P-012) se agregan con una cantidad explícita y conservan la consulta directa. Repetir un producto no suma cantidades. Nuevas bibliotecas: Zustand 5.1.0, React Hook Form 7.92.0 y Zod 4.6.7, instaladas por el usuario y verificadas con el lockfile.
 

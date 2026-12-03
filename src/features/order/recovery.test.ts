@@ -82,7 +82,7 @@ it('recupera el kit genérico sin inventar un formato y conserva su cantidad', (
   )
   expect(readOrder(storage)).toEqual({
     lines: [generic, bath],
-    notice: expect.stringContaining('Elegí su presentación en el pedido'),
+    notice: expect.stringContaining('con presentación a definir'),
   })
   expect(storage.getItem()).toBe(JSON.stringify(orderEnvelope([generic, bath])))
   expect(readOrder(storage)).toEqual({ lines: [generic, bath], notice: '' })

@@ -1,12 +1,16 @@
+import { Link } from 'react-router'
 import { OrderSelection } from '@/features/order'
 import { DirectConsultation } from '@/features/quotation'
-import type { Product } from '@/data/catalog/types'
+import { getProductPresentationPath } from '@/data/catalog/catalog'
+import type { Product, ProductVariant } from '@/data/catalog/types'
 export function ProductInformation({
   product,
+  fixedVariant,
   variantId,
   onVariantChange,
 }: {
   product: Product
+  fixedVariant: ProductVariant | undefined
   variantId: string
   onVariantChange: (value: string) => void
 }) {
@@ -24,12 +28,15 @@ export function ProductInformation({
   ].filter(
     (section) => section.status === 'confirmed' && section.values?.length,
   )
+  const description = fixedVariant?.description ?? product.description.value
+  const presentations =
+    product.variants.required && !fixedVariant ? product.variants.options : null
   return (
     <>
-      {product.description.value && (
+      {description && (
         <section>
           <h2>Descripción</h2>
-          <p>{product.description.value}</p>
+          <p>{description}</p>
         </section>
       )}
       {sections.length > 0 && (
@@ -48,14 +55,32 @@ export function ProductInformation({
         </section>
       )}
       <div className="catalog-request">
-        <OrderSelection
-          product={product}
-          variantId={variantId}
-          onVariantChange={onVariantChange}
-        />
+        {presentations?.length ? (
+          <nav aria-labelledby="kit-presentations">
+            <h2 id="kit-presentations">Presentaciones</h2>
+            <ul className="cluster">
+              {presentations.map(({ id, label }) => (
+                <li key={id}>
+                  <Link
+                    className="button button--outline"
+                    to={getProductPresentationPath(product, id)}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          <OrderSelection
+            product={product}
+            variantId={variantId}
+            onVariantChange={onVariantChange}
+          />
+        )}
         <DirectConsultation
-          key={`consult-${product.id}`}
           productId={product.id}
+          variantId={fixedVariant?.id}
         />
       </div>
     </>

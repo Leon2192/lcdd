@@ -97,7 +97,7 @@ export function reconcileOrder(
         ? 'Recuperamos parte de tu pedido. Revisá tu selección antes de continuar.'
         : '',
       unresolvedKit
-        ? 'Conservamos la cantidad de tu kit antiresaca. Elegí su presentación en el pedido si ya sabés cuál querés.'
+        ? 'Conservamos la cantidad de tu kit antiresaca con presentación a definir. Si ya sabés qué formato querés, podés quitar esa línea y agregarlo desde su ficha.'
         : '',
       lines.length === parsed.data.lines.length &&
       !unresolvedKit &&

@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { ProductGrid } from '@/components/ui/ProductGrid'
 import { Link, useSearchParams } from 'react-router'
-import { Checkbox } from '@/components/ui/Checkbox'
+import { CategoryIconGrid } from '@/components/ui/CategoryIconGrid'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
@@ -34,7 +34,10 @@ export function CatalogPage() {
       ? selected.filter((value) => value !== id)
       : [...selected, id]
     values.forEach((value) => next.append('categoria', value))
-    setParams(next)
+    setParams(next, { preventScrollReset: true })
+  }
+  function clearFilters() {
+    setParams({}, { preventScrollReset: true })
   }
   return (
     <div className="container-lcdd catalog-page">
@@ -46,26 +49,19 @@ export function CatalogPage() {
         <h1>Todos nuestros productos</h1>
       </header>
       <div className="catalog-layout">
-        <aside className="catalog-sidebar">
-          <details className="catalog-filter-disclosure" open>
-            <summary id={categoryFilterId}>Categorías</summary>
-            <fieldset aria-labelledby={categoryFilterId}>
-              {catalog.categories.map((category) => (
-                <Checkbox
-                  key={category.id}
-                  label={category.name}
-                  checked={selected.includes(category.slug)}
-                  onChange={() => toggle(category.slug)}
-                />
-              ))}
-            </fieldset>
-          </details>
-          {selected.length > 0 && (
-            <Button variant="ghost" onClick={() => setParams({})}>
+        <div
+          className="catalog-filters"
+          role="group"
+          aria-labelledby={categoryFilterId}
+        >
+          <h2 id={categoryFilterId}>Categorías</h2>
+          <CategoryIconGrid filter={{ selected, onToggle: toggle }} />
+          {selected.length > 0 && visible.length > 0 && (
+            <Button variant="ghost" onClick={clearFilters}>
               Limpiar filtros
             </Button>
           )}
-        </aside>
+        </div>
         <div className="catalog-results" aria-live="polite">
           {visible.length ? (
             visible.map((category) => (
@@ -85,9 +81,7 @@ export function CatalogPage() {
             <EmptyState
               title="No hay productos para estos filtros"
               description="Probá con otra categoría."
-              action={
-                <Button onClick={() => setParams({})}>Limpiar filtros</Button>
-              }
+              action={<Button onClick={clearFilters}>Limpiar filtros</Button>}
             />
           )}
         </div>

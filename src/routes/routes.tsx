@@ -61,7 +61,7 @@ export const routes: RouteObject[] = [
         element: <CategoryPage />,
       },
       {
-        path: '/catalogo/producto/:productSlug',
+        path: '/catalogo/producto/:productSlug/:presentation?',
         element: <ProductDetailPage />,
       },
       ...(import.meta.env.DEV

@@ -1,4 +1,4 @@
-import { catalog, getProduct } from '@/data/catalog/catalog'
+import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import { formatEventDate } from '@/lib/event-date'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 export { encodeWhatsAppUrl, getValidatedWhatsAppUrl } from '@/lib/whatsapp'
@@ -53,8 +53,13 @@ export function getOrderQuotationUrl(
     return null
   }
 }
-export function generateDirectConsultation(productId: string): string {
-  const product = catalog.products.find((item) => item.id === productId)
+export function generateDirectConsultation(
+  productId: string,
+  variantId?: string,
+): string {
+  const product = getProduct(productId)
   if (!product) throw new Error('Producto inexistente')
-  return `Hola, quisiera consultar desde la web de LCDD por ${product.name}. Necesito asesoramiento sobre su modalidad, cantidades y opciones disponibles. Gracias.`
+  const variant = getProductVariant(product, variantId)
+  const name = variant ? `${product.name} · ${variant.label}` : product.name
+  return `Hola, quisiera consultar desde la web de LCDD por ${name}. Necesito asesoramiento sobre su modalidad, cantidades y opciones disponibles. Gracias.`
 }

@@ -242,7 +242,9 @@ describe('Home LCDD', () => {
         name: 'Todos nuestros productos',
       }),
     ).toBeVisible()
-    expect(screen.getByRole('checkbox', { name: 'Kits' })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: 'Kits', pressed: false }),
+    ).toBeVisible()
   })
   it('conserva el acceso a Inspiración desde el menú y a Profesionales desde Inicio', () => {
     renderHome()

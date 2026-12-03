@@ -4,7 +4,13 @@ import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { generateDirectConsultation } from './message'
 import { MessageReview } from './MessageReview'
-export function DirectConsultation({ productId }: { productId: string }) {
+export function DirectConsultation({
+  productId,
+  variantId,
+}: {
+  productId: string
+  variantId?: string | undefined
+}) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -17,7 +23,7 @@ export function DirectConsultation({ productId }: { productId: string }) {
         title="Consulta por el producto"
       >
         <MessageReview
-          message={generateDirectConsultation(productId)}
+          message={generateDirectConsultation(productId, variantId)}
           label="Mensaje de consulta"
           whatsappLabel="Consultar por WhatsApp"
         />

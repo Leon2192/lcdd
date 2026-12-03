@@ -187,6 +187,14 @@
     display: grid;
     gap: 16px;
   }
+  .order-selection .field:has(> .quantity-control) {
+    justify-items: center;
+    text-align: center;
+  }
+  .order-item-copy > .quantity {
+    justify-self: center;
+    text-align: center;
+  }
   .order-selection [role='status'] {
     margin-top: 12px;
   }

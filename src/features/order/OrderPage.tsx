@@ -10,6 +10,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import {
   getProduct,
   getProductPath,
+  getProductPresentationPath,
   getProductMedia,
 } from '@/data/catalog/catalog'
 import { ProductRail } from '@/components/ui/ProductRail'
@@ -89,8 +90,12 @@ export function OrderPage() {
                     : product.name
                   const quantityLabel = `Cantidad para ${selectionLabel}`
                   const productPath =
-                    getProductPath(product) +
-                    (line.variantId ? `?presentacion=${line.variantId}` : '')
+                    line.variantId && product.variants.required
+                      ? getProductPresentationPath(product, line.variantId)
+                      : getProductPath(product) +
+                        (line.variantId
+                          ? `?presentacion=${line.variantId}`
+                          : '')
                   function updateLineQuantity(value: number) {
                     if (update(product.id, value, line.variantId))
                       setStatus(`Cantidad de ${selectionLabel} actualizada.`)
@@ -117,7 +122,7 @@ export function OrderPage() {
                         <h3>
                           <Link to={productPath}>{selectionLabel}</Link>
                         </h3>
-                        {variants?.length ? (
+                        {!product.variants.required && variants?.length ? (
                           <Select
                             label={`Presentación de ${selectionLabel}`}
                             value={line.variantId ?? ''}

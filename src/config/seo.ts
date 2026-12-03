@@ -1,5 +1,9 @@
 import { siteConfig } from '@/config/site'
-import { resolveCategory, resolveProduct } from '@/data/catalog/catalog'
+import {
+  getProductVariant,
+  resolveCategory,
+  resolveProduct,
+} from '@/data/catalog/catalog'
 export type PageMetadata = {
   title: string
   description: string
@@ -74,11 +78,19 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   }
   const productPrefix = '/catalogo/producto/'
   if (pathname.startsWith(productPrefix)) {
-    const product = resolveProduct(pathname.slice(productPrefix.length))
-    return product
+    const [slug = '', presentation, ...extra] = pathname
+      .slice(productPrefix.length)
+      .split('/')
+    const product = extra.length ? undefined : resolveProduct(slug)
+    const variant = product?.variants.required
+      ? getProductVariant(product, presentation)
+      : undefined
+    const name =
+      product && (variant ? `${product.name} · ${variant.label}` : product.name)
+    return name && (!presentation || variant)
       ? page(
-          product.name,
-          `Información de ${product.name} en el catálogo de LCDD para una consulta personalizada.`,
+          name,
+          `Información de ${name} en el catálogo de LCDD para una consulta personalizada.`,
         )
       : page(
           'Producto no encontrado',

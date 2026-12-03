@@ -16,6 +16,10 @@ export const getCategoryProducts = (id: string) =>
   catalog.products.filter((product) => product.categoryId === id)
 export const getProductPath = (product: Pick<Product, 'slug'>) =>
   `/catalogo/producto/${product.slug}`
+export const getProductPresentationPath = (
+  product: Pick<Product, 'slug'>,
+  variantId: string,
+) => `${getProductPath(product)}/${variantId}`
 export const getCategoryPath = (id: string) => {
   const category = getCategory(id)
   return category ? `/catalogo/categoria/${category.slug}` : '/catalogo'

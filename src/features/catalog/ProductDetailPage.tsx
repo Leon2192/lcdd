@@ -9,6 +9,7 @@ import {
   getCategoryPath,
   getProductVariant,
   getProductPath,
+  getProductPresentationPath,
   getRelatedProducts,
   getProductMedia,
 } from '@/data/catalog/catalog'
@@ -24,14 +25,39 @@ const legacyKitPresentations = new Map([
 ])
 
 export function ProductDetailPage() {
-  const { productSlug = '' } = useParams()
+  const { productSlug = '', presentation } = useParams()
   const [params] = useSearchParams()
   const legacyVariant = legacyKitPresentations.get(productSlug)
   const product = resolveProduct(legacyVariant ? 'P-001' : productSlug)
   if (!product) return <CatalogMissing kind="Producto" />
+  const fixedVariant = product.variants.required
+    ? getProductVariant(
+        product,
+        legacyVariant ??
+          presentation ??
+          params.get('presentacion') ??
+          undefined,
+      )
+    : undefined
+  if (presentation && !fixedVariant) return <CatalogMissing kind="Producto" />
+  if (
+    fixedVariant &&
+    (productSlug !== product.slug || presentation !== fixedVariant.id)
+  ) {
+    const search = new URLSearchParams(params)
+    search.delete('presentacion')
+    return (
+      <Navigate
+        to={{
+          pathname: getProductPresentationPath(product, fixedVariant.id),
+          search: search.toString(),
+        }}
+        replace
+      />
+    )
+  }
   if (productSlug !== product.slug) {
     const search = new URLSearchParams(params)
-    if (legacyVariant) search.set('presentacion', legacyVariant)
     return (
       <Navigate
         to={{ pathname: getProductPath(product), search: search.toString() }}
@@ -40,6 +66,7 @@ export function ProductDetailPage() {
     )
   }
   const initialVariant =
+    fixedVariant?.id ??
     getProductVariant(product, params.get('presentacion') ?? undefined)?.id ??
     ''
   return (
@@ -59,6 +86,12 @@ function ProductDetail({
   initialVariant: string
 }) {
   const [variantId, setVariantId] = useState(initialVariant)
+  const fixedVariant = product.variants.required
+    ? getProductVariant(product, initialVariant)
+    : undefined
+  const name = fixedVariant
+    ? `${product.name} · ${fixedVariant.label}`
+    : product.name
   const category = getCategory(product.categoryId)
   const related = getRelatedProducts(product)
   return (
@@ -70,22 +103,23 @@ function ProductDetail({
           ...(category
             ? [{ label: category.name, to: getCategoryPath(category.id) }]
             : []),
-          { label: product.name },
+          { label: name },
         ]}
       />
       <header className="catalog-product-heading">
         <p className="eyebrow">{category?.name}</p>
-        <h1 data-product-focus>{product.name}</h1>
+        <h1 data-product-focus>{name}</h1>
       </header>
       <div className="catalog-detail">
         <ProductGallery
           key={variantId}
-          name={product.name}
+          name={name}
           images={getProductMedia(product, variantId || undefined)}
         />
         <div className="catalog-product-copy">
           <ProductInformation
             product={product}
+            fixedVariant={fixedVariant}
             variantId={variantId}
             onVariantChange={setVariantId}
           />

@@ -47,13 +47,16 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .catalog-sidebar fieldset {
-    border: 0;
-    padding: 0;
+  .catalog-filters {
     min-width: 0;
+    text-align: center;
   }
-  .catalog-sidebar .checkbox-label {
-    min-height: 44px;
+  .catalog-filters h2 {
+    margin-bottom: var(--lcdd-space-4);
+    font-style: italic;
+  }
+  .catalog-filters > .button {
+    margin-top: var(--lcdd-space-3);
   }
   .catalog-results {
     min-width: 0;
@@ -194,10 +197,6 @@
     }
   }
   @media (min-width: 1024px) {
-    .catalog-layout {
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: 32px;
-    }
     .catalog-detail {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 48px;
@@ -247,12 +246,6 @@
   .catalog-small-selection {
     max-width: 44rem;
   }
-  .catalog-filter-disclosure > summary {
-    min-height: 44px;
-    cursor: pointer;
-    padding-block: 12px;
-    font-weight: 600;
-  }
   .catalog-grid {
     gap: 12px;
   }
@@ -265,9 +258,6 @@
     }
   }
   @media (min-width: 1024px) {
-    .catalog-filter-disclosure > summary {
-      font-size: 0.875rem;
-    }
     .catalog-heading {
       padding-block: 32px;
     }

@@ -19,26 +19,21 @@ export function OrderSelection({
 }) {
   const rule = getOrderRule(product)
   const quantityRef = useRef<HTMLSelectElement>(null)
-  const variantRef = useRef<HTMLSelectElement>(null)
   const add = useOrder((state) => state.add)
   const [quantity, setQuantity] = useState<number | null>(null)
   const [quantityError, setQuantityError] = useState('')
-  const [variantError, setVariantError] = useState('')
   const [status, setStatus] = useState('')
   const range = getOrderQuantityRange(product)
   const variants =
-    product.variants.status === 'confirmed' ? product.variants.options : null
+    !product.variants.required && product.variants.status === 'confirmed'
+      ? product.variants.options
+      : null
   const variant = getProductVariant(product, variantId)
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (rule.kind === 'consultation') return
     setStatus('')
-    if (product.variants.required && !variant) {
-      setVariantError('Elegí una presentación.')
-      variantRef.current?.focus()
-      return
-    }
     const number = rule.kind === 'service' ? null : quantity
     if (rule.kind === 'quantity' && !isOrderQuantity(product, number)) {
       setQuantityError(`Elegí una cantidad del ${range.min} al ${range.max}.`)
@@ -73,25 +68,14 @@ export function OrderSelection({
       <form onSubmit={submit} noValidate>
         {variants?.length ? (
           <Select
-            ref={variantRef}
-            label={
-              product.variants.required
-                ? 'Presentación'
-                : 'Presentación (opcional)'
-            }
+            label="Presentación (opcional)"
             value={variantId}
             onChange={(event) => {
               onVariantChange(event.target.value)
-              setVariantError('')
               setStatus('')
             }}
-            {...(variantError ? { error: variantError } : {})}
           >
-            <option value="">
-              {product.variants.required
-                ? 'Elegí una presentación'
-                : 'Sin preferencia'}
-            </option>
+            <option value="">Sin preferencia</option>
             {variants.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -99,7 +83,6 @@ export function OrderSelection({
             ))}
           </Select>
         ) : null}
-        {variant?.description && <p>{variant.description}</p>}
         {rule.kind === 'service' ? (
           <p>Servicio digital</p>
         ) : (
