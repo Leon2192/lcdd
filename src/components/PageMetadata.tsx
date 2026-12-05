@@ -28,7 +28,6 @@ export function PageMetadata({ metadata }: { metadata: Metadata }) {
     meta('property', 'og:type', 'website')
     meta('property', 'og:site_name', siteConfig.name)
     meta('property', 'og:locale', siteConfig.locale.replace('-', '_'))
-    meta('name', 'twitter:card', 'summary')
     meta('name', 'twitter:title', metadata.title)
     meta('name', 'twitter:description', metadata.description)
   }, [metadata.title, metadata.description])
