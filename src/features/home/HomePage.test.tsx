@@ -224,8 +224,11 @@ describe('Home LCDD', () => {
       within(featured).getByRole('img', { name: /Kit de baño con artículos/ }),
     ).toHaveAttribute('src', '/media/products/kit-de-bano.webp')
     expect(
-      within(featured).getByRole('img', { name: /Vasos blancos con sorbetes/ }),
-    ).toHaveAttribute('src', '/media/products/vasos-personalizados.webp')
+      within(featured).getByRole('img', { name: /Vasos blancos con sorbete/ }),
+    ).toHaveAttribute(
+      'src',
+      '/media/products/vasos-personalizados-con-sorbete.jpeg',
+    )
     expect(
       within(featured).getByRole('img', { name: /Abanicos rectangulares/ }),
     ).toHaveAttribute('src', '/media/products/abanicos-personalizados.webp')

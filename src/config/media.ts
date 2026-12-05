@@ -138,10 +138,10 @@ export const visualAssets: {
     'P-001': {
       bolsa: antiresacaIllustration,
       pillow: {
-        src: '/media/products/kit-antiresaca-pillow.webp',
-        alt: 'Cajas blancas con formato Pillow, ilustraciones y nombres personalizados',
-        width: 1220,
-        height: 1013,
+        src: '/media/products/kit-antiresaca-pillow-personalizado.jpeg',
+        alt: 'Cajas Pillow de kit antiresaca con flores rosadas y nombres personalizados',
+        width: 1024,
+        height: 1536,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -156,12 +156,62 @@ export const visualAssets: {
     },
   },
   products: {
+    'carteles-de-bienvenida': [
+      {
+        src: '/media/products/cartel-de-bienvenida.jpeg',
+        alt: 'Cartel de bienvenida con motivos florales sostenido por una persona',
+        width: 1200,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    encendedores: [
+      {
+        src: '/media/products/encendedores-personalizados.jpeg',
+        alt: 'Cinco encendedores blancos personalizados con una inicial y tapas de distintos colores',
+        width: 1536,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'buzones-de-regalos': [
+      {
+        src: '/media/products/buzon-de-regalos.jpeg',
+        alt: 'Buzón blanco con lazo negro y un cartel de deseos y regalos',
+        width: 1086,
+        height: 1448,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'llaveros-destapadores': [
+      {
+        src: '/media/products/llaveros-destapadores.jpeg',
+        alt: 'Llaveros metálicos personalizados con forma de destapador',
+        width: 1024,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'pulseras-vip': [
+      {
+        src: '/media/products/pulseras-vip.jpeg',
+        alt: 'Pulseras blancas numeradas con una inicial impresa',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'P-008': [
       {
-        src: '/media/products/capitan-de-mesa.webp',
-        alt: 'Tarjetas y señaladores de Capitán de mesa con motivos botánicos',
-        width: 1220,
-        height: 1483,
+        src: '/media/products/capitan-de-mesa-personalizado.jpeg',
+        alt: 'Tarjetas con instrucciones de Capitán de mesa, una colocada sobre una botella',
+        width: 1024,
+        height: 1536,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -189,10 +239,10 @@ export const visualAssets: {
     ],
     'P-003': [
       {
-        src: '/media/products/vasos-personalizados.webp',
-        alt: 'Vasos blancos con sorbetes y nombres personalizados',
-        width: 1220,
-        height: 1484,
+        src: '/media/products/vasos-personalizados-con-sorbete.jpeg',
+        alt: 'Vasos blancos con sorbete, nombre y detalles dorados',
+        width: 1086,
+        height: 1448,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -219,10 +269,10 @@ export const visualAssets: {
     ],
     'P-006': [
       {
-        src: '/media/products/diarios-personalizados.webp',
-        alt: 'Diarios personalizados con portadas de boda en blanco y negro',
-        width: 1178,
-        height: 1536,
+        src: '/media/products/diarios-personalizados-para-xv.jpeg',
+        alt: 'Diarios impresos con diseño de periódico para una fiesta de quince',
+        width: 1080,
+        height: 1350,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -239,10 +289,10 @@ export const visualAssets: {
     ],
     'P-010': [
       {
-        src: '/media/products/espejitos-personalizados.webp',
-        alt: 'Cuatro espejitos redondos con nombres y motivos florales rojos',
-        width: 1220,
-        height: 1206,
+        src: '/media/products/espejito-personalizado.jpeg',
+        alt: 'Espejito redondo rosa con mariposas sostenido en la mano',
+        width: 1024,
+        height: 1536,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },

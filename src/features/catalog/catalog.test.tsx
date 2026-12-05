@@ -89,6 +89,13 @@ describe('Integridad oficial', () => {
     }
   })
   it('preserva referencias, colecciones y modalidades', () => {
+    const additionalProductsWithImages = new Set([
+      'carteles-de-bienvenida',
+      'encendedores',
+      'buzones-de-regalos',
+      'llaveros-destapadores',
+      'pulseras-vip',
+    ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
     ).toEqual([4, 6, 5, 10, 18, 8, 2])
@@ -97,7 +104,12 @@ describe('Integridad oficial', () => {
         product.relatedProducts.ids,
       )
       expect(getProductMedia(product)).toHaveLength(
-        product.id === 'P-001' ? 2 : product.commercialId ? 1 : 0,
+        product.id === 'P-001'
+          ? 2
+          : Number(
+              Boolean(product.commercialId) ||
+                additionalProductsWithImages.has(product.id),
+            ),
       )
       expect(getOrderRule(product).kind).toBe(
         product.type === 'digital' ? 'service' : 'quantity',
@@ -473,8 +485,13 @@ describe('Fichas oficiales', () => {
       ) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     expect(
-      within(gallery).getByRole('img', { name: /formato Pillow/ }),
-    ).toHaveAttribute('src', '/media/products/kit-antiresaca-pillow.webp')
+      within(gallery).getByRole('img', {
+        name: /Cajas Pillow de kit antiresaca/,
+      }),
+    ).toHaveAttribute(
+      'src',
+      '/media/products/kit-antiresaca-pillow-personalizado.jpeg',
+    )
   })
   it('agrega desde la ficha y permite revisar una selección real', async () => {
     const user = userEvent.setup()
@@ -605,7 +622,9 @@ it('cotiza las tres presentaciones del mismo producto y permite editar y quitar 
     else
       expect(within(item).getByRole('img')).toHaveAttribute(
         'src',
-        `/media/products/kit-antiresaca-${label.toLowerCase()}.webp`,
+        label === 'Pillow'
+          ? '/media/products/kit-antiresaca-pillow-personalizado.jpeg'
+          : '/media/products/kit-antiresaca-craft.webp',
       )
   }
   const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
