@@ -695,7 +695,7 @@ it('cotiza las tres presentaciones del mismo producto y permite editar y quitar 
       `/media/products/kit-antiresaca-${label.toLowerCase()}-personalizado.jpeg`,
     )
   }
-  const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
+  const quote = screen.getByRole('link', { name: 'Cotizar pedido' })
   const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
     'text',
   )

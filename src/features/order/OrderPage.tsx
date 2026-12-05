@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
@@ -19,9 +19,21 @@ import { useOrder } from './use-order'
 import { selectOrderProducts, selectSuggestions } from './selectors'
 import { getLineLabel, getOrderQuantityRange } from './rules'
 import { OrderSummary } from './components/OrderSummary'
-import { OrderQuotation } from '@/features/quotation/OrderQuotation'
+import {
+  OrderQuotation,
+  OrderQuotationAction,
+} from '@/features/quotation/OrderQuotation'
 import { QuotationSession } from '@/features/quotation/QuotationSession'
 export function OrderPage() {
+  return (
+    <QuotationSession>
+      <OrderPageContent />
+    </QuotationSession>
+  )
+}
+
+function OrderPageContent() {
+  const quotationFormId = useId()
   const lines = useOrder((state) => state.lines)
   const notice = useOrder((state) => state.notice)
   const update = useOrder((state) => state.updateQuantity)
@@ -192,13 +204,12 @@ export function OrderPage() {
                 <Button variant="outline" onClick={() => setClearOpen(true)}>
                   Vaciar pedido
                 </Button>
+                <OrderQuotationAction lines={lines} formId={quotationFormId} />
               </div>
             </section>
             <aside className="order-review">
               <OrderSummary lines={lines} />
-              <QuotationSession>
-                <OrderQuotation lines={lines} />
-              </QuotationSession>
+              <OrderQuotation lines={lines} formId={quotationFormId} />
               <p>La solicitud no implica una compra confirmada.</p>
             </aside>
           </div>

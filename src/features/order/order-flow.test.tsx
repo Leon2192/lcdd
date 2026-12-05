@@ -25,7 +25,7 @@ describe('Recorrido de pedido y cotización', () => {
     )
     expect(router.state.location.pathname).toBe('/arma-tu-pedido')
     expect(screen.getByText('Tu pedido está vacío')).toBeVisible()
-    expect(screen.queryByRole('link', { name: 'Cotizar mi pedido' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Cotizar pedido' })).toBeNull()
     expect(
       screen.getByRole('link', { name: 'Explorar catálogo' }),
     ).toHaveAttribute('href', '/catalogo')
@@ -152,15 +152,18 @@ describe('Recorrido de pedido y cotización', () => {
     const router = visit('/arma-tu-pedido')
     const quote = await screen.findByRole(
       'link',
-      { name: 'Cotizar mi pedido' },
+      { name: 'Cotizar pedido' },
       { timeout: 4_000 },
     )
     const summary = screen.getByRole('region', { name: 'Resumen de tu pedido' })
     const clear = screen.getByRole('button', { name: 'Vaciar pedido' })
+    const products = screen.getByRole('link', { name: 'Ver más productos' })
     expect(
       clear.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
-    expect(summary.nextElementSibling).toContainElement(quote)
+    expect(clear.parentElement).toBe(products.parentElement)
+    expect(clear.parentElement).toBe(quote.parentElement)
+    expect(quote.previousElementSibling).toBe(clear)
     expect(
       screen.queryByRole('navigation', { name: 'Etapas de la solicitud' }),
     ).not.toBeInTheDocument()
@@ -241,7 +244,7 @@ describe('Recorrido de pedido y cotización', () => {
     fireEvent.change(screen.getByLabelText('Localidad (opcional)'), {
       target: { value: 'Córdoba' },
     })
-    const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
+    const quote = screen.getByRole('link', { name: 'Cotizar pedido' })
     const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
       'text',
     )
@@ -276,7 +279,7 @@ describe('Recorrido de pedido y cotización', () => {
       await user.click(screen.getByRole('link', { name: 'Ver mi pedido' }))
       const quote = await screen.findByRole(
         'link',
-        { name: 'Cotizar mi pedido' },
+        { name: 'Cotizar pedido' },
         { timeout: 4_000 },
       )
       expect(
