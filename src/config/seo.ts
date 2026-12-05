@@ -23,7 +23,7 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   const pathname = rawPathname.replace(/\/+$/, '') || '/'
   if (pathname === '/')
     return page(
-      'Detalles personalizados para eventos',
+      'Experiencias únicas para tu evento',
       'Productos personalizados, souvenirs, invitaciones digitales y detalles para eventos. Explorá el catálogo de LCDD y prepará una consulta personalizada.',
     )
   if (pathname === '/catalogo')

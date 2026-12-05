@@ -16,7 +16,7 @@ import { siteConfig } from '@/config/site'
 import { orderStore } from '@/features/order/store'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
 const cases = [
-  { path: '/', label: 'Detalles personalizados para eventos' },
+  { path: '/', label: 'Experiencias únicas para tu evento' },
   { path: '/catalogo', label: 'Catálogo' },
   { path: '/arma-tu-pedido', label: 'Armá tu pedido' },
   { path: '/cotizacion', label: 'Armá tu pedido' },
