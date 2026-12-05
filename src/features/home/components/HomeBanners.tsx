@@ -57,7 +57,7 @@ export function HomeBanners() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Consultanos por WhatsApp
+                    Cotizar por WhatsApp
                   </a>
                 </div>
               )}

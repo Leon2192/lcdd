@@ -423,7 +423,7 @@ describe('Inicio comercial en mobile', () => {
       /creá una propuesta personalizada para tu evento/,
     )
     const whatsApp = slider.getByRole('link', {
-      name: 'Consultanos por WhatsApp',
+      name: 'Cotizar por WhatsApp',
     })
     const url = new URL(whatsApp.getAttribute('href') ?? '')
     expect(url.pathname).toBe('/5491135939460')
