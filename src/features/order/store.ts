@@ -11,10 +11,14 @@ import {
 } from './persistence'
 import type { OrderLine, OrderStorage } from './persistence'
 export type AddResult = 'added' | 'exists' | 'invalid' | 'consultation'
+type OrderNotification = {
+  id: number
+  type: 'added' | 'removed' | 'cleared'
+}
 export type OrderState = {
   lines: OrderLine[]
   notice: string
-  additionCount: number
+  notification: OrderNotification | null
   add: (id: string, quantity: number | null, variantId?: string) => AddResult
   updateQuantity: (id: string, quantity: number, variantId?: string) => boolean
   updateVariant: (
@@ -31,7 +35,7 @@ export function createOrderStore(
   const recovered = readOrder(storage)
   const store = createStore<OrderState>()((set, get) => ({
     ...recovered,
-    additionCount: 0,
+    notification: null,
     add: (id, quantity, variantId) => {
       const product = getProduct(id)
       if (!product) return 'invalid'
@@ -61,7 +65,7 @@ export function createOrderStore(
         return 'exists'
       set((state) => ({
         lines: [...state.lines, result.data],
-        additionCount: state.additionCount + 1,
+        notification: { id: (state.notification?.id ?? 0) + 1, type: 'added' },
       }))
       return 'added'
     },
@@ -100,12 +104,25 @@ export function createOrderStore(
     },
     remove: (id, variantId) => {
       const key = getOrderLineKey({ productId: id, variantId })
+      const state = get()
+      const lines = state.lines.filter((line) => getOrderLineKey(line) !== key)
+      if (lines.length === state.lines.length) return
       set({
-        lines: get().lines.filter((line) => getOrderLineKey(line) !== key),
+        lines,
+        notification: {
+          id: (state.notification?.id ?? 0) + 1,
+          type: 'removed',
+        },
       })
     },
     clear: () => {
-      set({ lines: [], notice: '' })
+      set((state) => ({
+        lines: [],
+        notice: '',
+        notification: state.lines.length
+          ? { id: (state.notification?.id ?? 0) + 1, type: 'cleared' }
+          : state.notification,
+      }))
       try {
         storage?.removeItem(ORDER_STORAGE_KEY)
       } catch {

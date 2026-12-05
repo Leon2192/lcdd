@@ -157,6 +157,35 @@ describe('Rutas, metadatos y enlaces', () => {
     expect(scrollTo).toHaveBeenCalledWith(0, 0)
     expect(scrollToHeading).not.toHaveBeenCalled()
   })
+  it('mantiene el encabezado visible al navegar a Nosotros desde el menú mobile', async () => {
+    const frames: FrameRequestCallback[] = []
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.push(callback)
+      return frames.length
+    })
+    const router = visit('/')
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
+    fireEvent.click(
+      within(
+        screen.getByRole('navigation', { name: 'Navegación mobile' }),
+      ).getByRole('link', { name: 'Nosotros' }),
+    )
+    const heading = await screen.findByRole(
+      'heading',
+      { name: 'Nosotros', level: 1 },
+      { timeout: 4_000 },
+    )
+    const scrollToHeading = vi.fn()
+    heading.scrollIntoView = scrollToHeading
+    act(() => {
+      for (const callback of frames) callback(0)
+    })
+    expect(router.state.location.pathname).toBe('/nosotros')
+    expect(heading).toHaveFocus()
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(scrollToHeading).not.toHaveBeenCalled()
+  })
   it('no roba foco al usuario que ya está editando una cantidad en el pedido', async () => {
     const frames: FrameRequestCallback[] = []
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {

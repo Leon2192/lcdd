@@ -186,7 +186,7 @@ function OrderPageContent() {
                           variant="ghost"
                           onClick={() => {
                             remove(product.id, line.variantId)
-                            setStatus(`${selectionLabel} se quitó del pedido.`)
+                            setStatus('')
                           }}
                           aria-label={`Quitar ${selectionLabel}`}
                         >
@@ -236,7 +236,7 @@ function OrderPageContent() {
             onClick={() => {
               clear()
               setClearOpen(false)
-              setStatus('El pedido se vació.')
+              setStatus('')
             }}
           >
             Sí, vaciar pedido

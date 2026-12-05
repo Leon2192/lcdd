@@ -33,7 +33,7 @@ export function Overlay({
       dialog.close()
       document.body.style.overflow = overflow
       if (previous instanceof HTMLElement && previous.isConnected)
-        previous.focus()
+        previous.focus({ preventScroll: true })
     }
   }, [open])
   return (

@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { useLocation, useMatch, useNavigationType } from 'react-router'
+import { useLocation, useNavigationType } from 'react-router'
 import { getPageMetadata } from '@/config/seo'
 import { PageMetadata } from '@/components/PageMetadata'
 export function RouteMetadata() {
   const { pathname } = useLocation()
-  const isCatalog = Boolean(useMatch('/catalogo'))
   const navigationType = useNavigationType()
   const previous = useRef(pathname)
   useEffect(() => {
@@ -18,12 +17,10 @@ export function RouteMetadata() {
       const isProduct = heading.hasAttribute('data-product-focus')
       if (!isProduct && main?.contains(document.activeElement)) return
       heading.setAttribute('tabindex', '-1')
+      // ScrollRestoration conserva el inicio de la página y la posición del historial.
       heading.focus({ preventScroll: true })
-      // En el catálogo y las fichas, ScrollRestoration conserva el encabezado a la vista.
-      if (!isProduct && !isCatalog)
-        heading.scrollIntoView?.({ block: 'start', behavior: 'auto' })
     })
     return () => cancelAnimationFrame(frame)
-  }, [isCatalog, navigationType, pathname])
+  }, [navigationType, pathname])
   return <PageMetadata metadata={getPageMetadata(pathname)} />
 }

@@ -3,13 +3,19 @@ import { Link } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { IconButton } from '@/components/ui/IconButton'
 import { orderStore } from '../store'
+import type { OrderState } from '../store'
 
-const message = 'Producto agregado al carrito'
+const messages = {
+  added: 'Producto agregado al carrito',
+  removed: 'Producto quitado del carrito',
+  cleared: 'El carrito se vació',
+}
 const visibleMs = 5_000
 const exitMs = 180
 
 export function OrderToast() {
-  const [addition, setAddition] = useState(0)
+  const [notification, setNotification] =
+    useState<OrderState['notification']>(null)
   const [closing, setClosing] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLElement | null>(null)
@@ -17,28 +23,28 @@ export function OrderToast() {
   useEffect(
     () =>
       orderStore.subscribe((state, previous) => {
-        if (state.additionCount === previous.additionCount) return
+        if (state.notification === previous.notification) return
         trigger.current =
           document.activeElement instanceof HTMLElement
             ? document.activeElement
             : null
         setClosing(false)
-        setAddition(state.additionCount)
+        setNotification(state.notification)
       }),
     [],
   )
 
   useEffect(() => {
-    if (!addition) return
+    if (!notification) return
     const timer = window.setTimeout(
       () => {
-        if (closing) setAddition(0)
+        if (closing) setNotification(null)
         else close()
       },
       closing ? exitMs : visibleMs,
     )
     return () => window.clearTimeout(timer)
-  }, [addition, closing])
+  }, [notification, closing])
 
   function close(restoreFocus = true) {
     if (restoreFocus && panel.current?.contains(document.activeElement))
@@ -49,11 +55,13 @@ export function OrderToast() {
   return (
     <>
       <p role="status" aria-atomic="true" className="sr-only">
-        {addition > 0 && !closing && <span key={addition}>{message}</span>}
+        {notification && !closing && (
+          <span key={notification.id}>{messages[notification.type]}</span>
+        )}
       </p>
-      {addition > 0 && (
+      {notification && (
         <div
-          key={addition}
+          key={notification.id}
           ref={panel}
           className="order-toast"
           data-closing={closing}
@@ -63,10 +71,12 @@ export function OrderToast() {
             <Icon name="check" />
           </span>
           <div>
-            <p aria-hidden="true">{message}</p>
-            <Link to="/arma-tu-pedido" onClick={() => close(false)}>
-              Ver mi pedido
-            </Link>
+            <p aria-hidden="true">{messages[notification.type]}</p>
+            {notification.type === 'added' && (
+              <Link to="/arma-tu-pedido" onClick={() => close(false)}>
+                Ver mi pedido
+              </Link>
+            )}
           </div>
           <IconButton label="Cerrar notificación" onClick={() => close()}>
             <Icon name="close" />

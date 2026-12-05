@@ -19,7 +19,7 @@ function renderToast() {
   )
 }
 
-it('anuncia únicamente altas exitosas y desaparece a los cinco segundos', () => {
+it('anuncia un alta exitosa y desaparece a los cinco segundos', () => {
   renderToast()
   const live = screen.getByRole('status')
   const action = () => screen.queryByRole('link', { name: 'Ver mi pedido' })
@@ -45,6 +45,42 @@ it('anuncia únicamente altas exitosas y desaparece a los cinco segundos', () =>
   expect(live).toBeEmptyDOMElement()
   act(() => vi.advanceTimersByTime(180))
   expect(action()).not.toBeInTheDocument()
+})
+
+it('muestra la misma notificación al quitar un producto y al vaciar el carrito', () => {
+  orderStore.getState().add('P-003', 20)
+  orderStore.getState().add('P-013', null)
+  renderToast()
+  const live = screen.getByRole('status')
+  const panel = () =>
+    screen
+      .getByRole('button', { name: 'Cerrar notificación' })
+      .closest('.order-toast')
+
+  act(() => orderStore.getState().remove('P-002'))
+  expect(live).toBeEmptyDOMElement()
+
+  act(() => orderStore.getState().remove('P-003'))
+  expect(live).toHaveTextContent('Producto quitado del carrito')
+  expect(panel()).toBeVisible()
+  expect(panel()).toHaveTextContent('Producto quitado del carrito')
+  expect(screen.queryByRole('link', { name: 'Ver mi pedido' })).toBeNull()
+
+  act(() => vi.advanceTimersByTime(4_000))
+  act(() => orderStore.getState().clear())
+  expect(live).toHaveTextContent('El carrito se vació')
+  expect(panel()).toBeVisible()
+  expect(panel()).toHaveTextContent('El carrito se vació')
+
+  act(() => vi.advanceTimersByTime(4_999))
+  act(() => orderStore.getState().clear())
+  expect(live).toHaveTextContent('El carrito se vació')
+  act(() => vi.advanceTimersByTime(1))
+  expect(live).toBeEmptyDOMElement()
+  act(() => vi.advanceTimersByTime(180))
+  expect(
+    screen.queryByRole('button', { name: 'Cerrar notificación' }),
+  ).toBeNull()
 })
 
 it('permite cerrar, recupera el foco y reinicia el plazo con una nueva alta', () => {
