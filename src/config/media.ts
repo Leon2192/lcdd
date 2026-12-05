@@ -12,13 +12,6 @@ export type HomeMediaSlot =
 type CategoryId = (typeof officialCatalog.categories)[number]['id']
 type ProductId = (typeof officialCatalog.products)[number]['id']
 type CollectionId = (typeof officialCatalog.collections)[number]['id']
-const antiresacaIllustration: LocalImage = {
-  src: '/media/products/P-001/P-001_principal_01_v01.webp',
-  alt: 'Imagen ilustrativa de un kit antiresaca',
-  width: 1200,
-  height: 1500,
-  fit: 'contain',
-}
 const saveTheDate: LocalImage = {
   src: '/media/products/save-the-date.webp',
   alt: 'Tarjeta Save the date con foto de una pareja y un calendario al pie',
@@ -136,7 +129,6 @@ export const visualAssets: {
   },
   variantImages: {
     'P-001': {
-      bolsa: antiresacaIllustration,
       pillow: {
         src: '/media/products/kit-antiresaca-pillow-personalizado.jpeg',
         alt: 'Cajas Pillow de kit antiresaca con flores rosadas y nombres personalizados',
@@ -145,17 +137,163 @@ export const visualAssets: {
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
+      bolsa: {
+        src: '/media/products/kit-antiresaca-bolsa-personalizado.jpeg',
+        alt: 'Bolsa de kit antiresaca con cordón y estampa roja',
+        width: 719,
+        height: 1280,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
       craft: {
-        src: '/media/products/kit-antiresaca-craft.webp',
-        alt: 'Envoltorios de papel kraft con mensajes impresos de kit antiresaca',
-        width: 1168,
-        height: 1462,
+        src: '/media/products/kit-antiresaca-craft-personalizado.jpeg',
+        alt: 'Sobres de papel kraft con texto impreso de kit antiresaca',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    },
+    'cajitas-o-bolsitas-con-dulces': {
+      'bolsitas-con-gomitas': {
+        src: '/media/products/bolsitas-con-gomitas.jpeg',
+        alt: 'Bolsitas transparentes con gomitas de colores y etiquetas redondas',
+        width: 1536,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    },
+    'P-004': {
+      madera: {
+        src: '/media/products/abanicos-de-madera.jpeg',
+        alt: 'Abanicos calados de madera con lazos y etiquetas redondas',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+      papel: {
+        src: '/media/products/abanicos-personalizados.webp',
+        alt: 'Abanicos rectangulares con diseño floral, nombres y mango de madera',
+        width: 1220,
+        height: 1620,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
     },
   },
   products: {
+    conos: [
+      {
+        src: '/media/products/conos-personalizados.jpeg',
+        alt: 'Conos de papel con iniciales y hojas verdes',
+        width: 1600,
+        height: 1066,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    latitas: [
+      {
+        src: '/media/products/latitas-personalizadas.jpeg',
+        alt: 'Latitas redondas con etiquetas personalizadas y una abierta con gomitas',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'bolsitas-de-arroz': [
+      {
+        src: '/media/products/bolsitas-de-arroz-personalizadas.jpeg',
+        alt: 'Bolsitas transparentes de arroz con lazos y etiquetas redondas',
+        width: 1024,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'invitaciones-impresas': [
+      {
+        src: '/media/products/invitaciones-impresas.jpeg',
+        alt: 'Tarjetas impresas para una fiesta de quince junto a un sobre bordó',
+        width: 1200,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'invitaciones-digitales-en-formato-imagen': [
+      {
+        src: '/media/products/invitacion-digital-formato-imagen.jpeg',
+        alt: 'Diseño floral de invitación mostrado en un teléfono junto a su versión impresa',
+        width: 994,
+        height: 1280,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'bolsitas-con-bombones-de-corazon': [
+      {
+        src: '/media/products/bolsitas-con-bombones-de-corazon.jpeg',
+        alt: 'Bolsitas transparentes con bombones de corazón plateados y lazos negros',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    chocolatines: [
+      {
+        src: '/media/products/chocolatines-personalizados.jpeg',
+        alt: 'Chocolatines individuales envueltos en dorado con etiquetas violetas',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'carteles-colgantes': [
+      {
+        src: '/media/products/cartel-colgante.jpeg',
+        alt: 'Cartel floral con texto de boda colgado de un cordón negro',
+        width: 1200,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    raspaditas: [
+      {
+        src: '/media/products/raspaditas-personalizadas.jpeg',
+        alt: 'Tarjetas de diseño estrellado con círculos para raspar',
+        width: 900,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'tarjetas-con-bombon': [
+      {
+        src: '/media/products/tarjetas-con-bombon.jpeg',
+        alt: 'Tarjetas de hojas verdes con bombones dorados en forma de corazón',
+        width: 1080,
+        height: 1350,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'difusores-de-auto': [
+      {
+        src: '/media/products/difusores-de-auto.jpeg',
+        alt: 'Frascos colgantes con tapas de madera y cordones dorados',
+        width: 1086,
+        height: 1448,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'carteles-de-bienvenida': [
       {
         src: '/media/products/cartel-de-bienvenida.jpeg',
@@ -218,21 +356,30 @@ export const visualAssets: {
     ],
     'P-007': [
       {
-        src: '/media/products/estrellitas.webp',
-        alt: 'Estrellitas con etiquetas personalizadas en un florero de vidrio',
-        width: 1024,
-        height: 1536,
+        src: '/media/products/estrellitas-personalizadas.jpeg',
+        alt: 'Estrellitas con tarjetas que agradecen por iluminar la noche',
+        width: 1200,
+        height: 1600,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
     ],
-    'P-014': [saveTheDate],
+    'P-014': [
+      {
+        src: '/media/products/save-the-date-floral.jpeg',
+        alt: 'Anuncio de casamiento con fecha y marco floral verde',
+        width: 1047,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'P-002': [
       {
-        src: '/media/products/kit-de-bano.webp',
-        alt: 'Kit de baño con artículos etiquetados en una bandeja',
-        width: 1536,
-        height: 1536,
+        src: '/media/products/kit-de-bano-personalizado.jpeg',
+        alt: 'Bandeja con artículos de baño y etiquetas personalizadas',
+        width: 1080,
+        height: 1350,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -243,16 +390,6 @@ export const visualAssets: {
         alt: 'Vasos blancos con sorbete, nombre y detalles dorados',
         width: 1086,
         height: 1448,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-    ],
-    'P-004': [
-      {
-        src: '/media/products/abanicos-personalizados.webp',
-        alt: 'Abanicos rectangulares con diseño floral, nombres y mango de madera',
-        width: 1220,
-        height: 1620,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -319,10 +456,10 @@ export const visualAssets: {
     ],
     'P-013': [
       {
-        src: '/media/products/invitaciones-digitales.webp',
-        alt: 'Dos diseños de invitaciones digitales en pantallas de celular',
-        width: 1220,
-        height: 1525,
+        src: '/media/products/invitacion-digital-web.jpeg',
+        alt: 'Invitación web de quince en un teléfono con mariposas y controles de música y desplazamiento',
+        width: 1080,
+        height: 1350,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },

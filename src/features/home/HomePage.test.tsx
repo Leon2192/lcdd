@@ -221,8 +221,10 @@ describe('Home LCDD', () => {
       name: 'Productos destacados',
     })
     expect(
-      within(featured).getByRole('img', { name: /Kit de baño con artículos/ }),
-    ).toHaveAttribute('src', '/media/products/kit-de-bano.webp')
+      within(featured).getByRole('img', {
+        name: /Bandeja con artículos de baño/,
+      }),
+    ).toHaveAttribute('src', '/media/products/kit-de-bano-personalizado.jpeg')
     expect(
       within(featured).getByRole('img', { name: /Vasos blancos con sorbete/ }),
     ).toHaveAttribute(
@@ -230,8 +232,8 @@ describe('Home LCDD', () => {
       '/media/products/vasos-personalizados-con-sorbete.jpeg',
     )
     expect(
-      within(featured).getByRole('img', { name: /Abanicos rectangulares/ }),
-    ).toHaveAttribute('src', '/media/products/abanicos-personalizados.webp')
+      within(featured).getByRole('img', { name: /Abanicos calados de madera/ }),
+    ).toHaveAttribute('src', '/media/products/abanicos-de-madera.jpeg')
     expect(within(featured).queryByText('Sin imagen')).not.toBeInTheDocument()
   })
   it('lleva desde la acción principal al catálogo con el catálogo de Fase 04', async () => {

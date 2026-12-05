@@ -90,11 +90,27 @@ describe('Integridad oficial', () => {
   })
   it('preserva referencias, colecciones y modalidades', () => {
     const additionalProductsWithImages = new Set([
+      'invitaciones-impresas',
+      'invitaciones-digitales-en-formato-imagen',
+      'conos',
+      'bolsitas-de-arroz',
       'carteles-de-bienvenida',
       'encendedores',
+      'carteles-colgantes',
+      'raspaditas',
       'buzones-de-regalos',
       'llaveros-destapadores',
+      'difusores-de-auto',
       'pulseras-vip',
+      'latitas',
+      'bolsitas-con-bombones-de-corazon',
+      'tarjetas-con-bombon',
+      'cajitas-o-bolsitas-con-dulces',
+      'chocolatines',
+    ])
+    const presentationGallerySizes = new Map([
+      ['P-001', 3],
+      ['P-004', 2],
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
@@ -104,12 +120,11 @@ describe('Integridad oficial', () => {
         product.relatedProducts.ids,
       )
       expect(getProductMedia(product)).toHaveLength(
-        product.id === 'P-001'
-          ? 2
-          : Number(
-              Boolean(product.commercialId) ||
-                additionalProductsWithImages.has(product.id),
-            ),
+        presentationGallerySizes.get(product.id) ??
+          Number(
+            Boolean(product.commercialId) ||
+              additionalProductsWithImages.has(product.id),
+          ),
       )
       expect(getOrderRule(product).kind).toBe(
         product.type === 'digital' ? 'service' : 'quantity',
@@ -414,12 +429,11 @@ describe('Fichas oficiales', () => {
     const product = getProduct('P-014')
     if (!product) throw new Error('Falta Save the date')
     const path = getProductPath(product)
-    const source = '/media/products/save-the-date.webp'
-    const router = visit('/catalogo?categoria=invitaciones-digitales')
-    const category = within(
-      screen.getByRole('region', { name: 'Invitaciones' }),
-    )
-    const card = category.getByRole('link', { name: /Save the date/ })
+    const source = '/media/products/save-the-date-floral.jpeg'
+    const router = visit('/catalogo?categoria=invitaciones')
+    const card = within(screen.getByRole('main')).getByRole('link', {
+      name: /Save the date/,
+    })
     expect(within(card).getByRole('img')).toHaveAttribute('src', source)
     fireEvent.click(card)
     expect(router.state.location.pathname).toBe(path)
@@ -428,8 +442,8 @@ describe('Fichas oficiales', () => {
     )
     const image = gallery.getByRole('img')
     expect(image).toHaveAttribute('src', source)
-    expect(image).toHaveAttribute('width', '736')
-    expect(image).toHaveAttribute('height', '1104')
+    expect(image).toHaveAttribute('width', '1047')
+    expect(image).toHaveAttribute('height', '1600')
     fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
     await act(() => router.navigate('/arma-tu-pedido'))
     const selection = within(
@@ -437,6 +451,25 @@ describe('Fichas oficiales', () => {
     )
     expect(selection.getByRole('img')).toHaveAttribute('src', source)
   }, 15_000)
+  it('cambia la imagen de Abanicos personalizados según el material elegido', () => {
+    visit('/catalogo/producto/p-004-abanicos-personalizados')
+    const galleryImage = () =>
+      within(
+        screen.getByRole('region', {
+          name: 'Galería de Abanicos personalizados',
+        }),
+      ).getByRole('img')
+    const presentation = screen.getByRole('combobox', { name: /Presentación/ })
+    expect(galleryImage()).toHaveAttribute(
+      'src',
+      '/media/products/abanicos-de-madera.jpeg',
+    )
+    fireEvent.change(presentation, { target: { value: 'papel' } })
+    expect(galleryImage()).toHaveAttribute(
+      'src',
+      '/media/products/abanicos-personalizados.webp',
+    )
+  })
   it('ofrece cantidad de tarjetas físicas y conserva el Álbum QR como servicio independiente', () => {
     visit('/catalogo/producto/p-011-carpa-qr')
     expect(
@@ -617,15 +650,10 @@ it('cotiza las tres presentaciones del mismo producto y permite editar y quitar 
       .getByRole('heading', { name: `Kits antiresaca · ${label}` })
       .closest('article')
     if (!item) throw new Error('Falta el producto en el pedido')
-    if (label === 'Bolsa')
-      expect(within(item).getByText('Sin imagen')).toBeVisible()
-    else
-      expect(within(item).getByRole('img')).toHaveAttribute(
-        'src',
-        label === 'Pillow'
-          ? '/media/products/kit-antiresaca-pillow-personalizado.jpeg'
-          : '/media/products/kit-antiresaca-craft.webp',
-      )
+    expect(within(item).getByRole('img')).toHaveAttribute(
+      'src',
+      `/media/products/kit-antiresaca-${label.toLowerCase()}-personalizado.jpeg`,
+    )
   }
   const quote = screen.getByRole('link', { name: 'Cotizar mi pedido' })
   const message = new URL(quote.getAttribute('href') ?? '').searchParams.get(
