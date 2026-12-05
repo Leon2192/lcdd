@@ -72,6 +72,31 @@ describe('Recorrido de pedido y cotización', () => {
     expect(orderStore.getState().lines[0]?.quantity).toBe(20)
     expect(orderStore.getState().lines).toHaveLength(1)
   })
+  it('acompaña la selección durante la navegación y permite abrir el carrito', async () => {
+    const router = visit('/catalogo/producto/p-014-save-the-date')
+    const dockName = 'Resumen rápido del carrito'
+    expect(screen.queryByRole('link', { name: 'Ver carrito' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
+    const dock = screen.getByRole('complementary', { name: dockName })
+    expect(within(dock).getByText('1 producto')).toBeVisible()
+
+    await act(() => router.navigate('/nosotros'))
+    const link = within(
+      screen.getByRole('complementary', { name: dockName }),
+    ).getByRole('link', { name: 'Ver carrito' })
+    fireEvent.click(link)
+    expect(
+      await screen.findByRole('heading', { name: 'Armá tu pedido', level: 1 }),
+    ).toBeVisible()
+    expect(screen.queryByRole('complementary', { name: dockName })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Save the date' })).toBeVisible()
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Quitar Save the date' }),
+    )
+    await act(() => router.navigate('/nosotros'))
+    expect(screen.queryByRole('link', { name: 'Ver carrito' })).toBeNull()
+  })
   it('permite seleccionar servicios, editar cantidades y quitar líneas', async () => {
     const user = userEvent.setup()
     orderStore.getState().add('P-003', 20)

@@ -776,10 +776,16 @@
 @layer components {
   :root {
     --lcdd-floating-size: 3.5rem;
-    --lcdd-floating-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    --lcdd-order-dock-offset: 0px;
+    --lcdd-floating-bottom: calc(
+      1rem + env(safe-area-inset-bottom, 0px) + var(--lcdd-order-dock-offset)
+    );
     scroll-padding-block-end: calc(
       var(--lcdd-floating-size) + var(--lcdd-floating-bottom) + 1rem
     );
+  }
+  :root:has(.order-dock) {
+    --lcdd-order-dock-offset: var(--lcdd-order-dock-size);
   }
   :root:has(.order-toast:not([data-closing='true'])) {
     scroll-padding-block-end: calc(

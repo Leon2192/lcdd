@@ -1,5 +1,83 @@
 @layer theme, base, components, utilities;
 @layer components {
+  :root {
+    --lcdd-order-dock-size: 4.75rem;
+  }
+  .order-dock {
+    position: fixed;
+    z-index: 19;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 0.875rem);
+    height: calc(
+      var(--lcdd-order-dock-size) + env(safe-area-inset-bottom, 0px)
+    );
+    padding: 0.625rem max(0.75rem, env(safe-area-inset-right, 0px))
+      calc(0.625rem + env(safe-area-inset-bottom, 0px))
+      max(0.75rem, env(safe-area-inset-left, 0px));
+    border-block-start: 1px solid var(--lcdd-border);
+    background: var(--lcdd-background);
+    box-shadow: var(--lcdd-shadow-overlay);
+  }
+  .order-dock-preview {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid var(--lcdd-border);
+    border-radius: var(--lcdd-radius-card);
+    color: var(--lcdd-primary);
+    background: var(--lcdd-sand);
+  }
+  .order-dock-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .order-dock-summary {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    line-height: 1.3;
+  }
+  .order-dock-summary span {
+    color: var(--lcdd-muted);
+    font-size: var(--lcdd-text-xs);
+  }
+  .order-dock-summary strong {
+    font-weight: var(--lcdd-weight-strong);
+  }
+  .order-dock-link {
+    flex: 0 0 auto;
+    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+    min-height: var(--lcdd-touch);
+    font-size: var(--lcdd-text-sm);
+    white-space: nowrap;
+  }
+  @media (width >= 48rem) {
+    .order-dock {
+      width: min(29rem, calc(100% - 2rem));
+      margin-inline: auto;
+      border: 1px solid var(--lcdd-border);
+      border-radius: var(--lcdd-radius-panel) var(--lcdd-radius-panel) 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .order-dock {
+      animation: order-dock-enter 240ms ease-out;
+    }
+  }
+  @keyframes order-dock-enter {
+    from {
+      opacity: 0.85;
+      translate: 0 6px;
+    }
+  }
+
   .header-order-link {
     position: relative;
     min-width: var(--lcdd-touch);

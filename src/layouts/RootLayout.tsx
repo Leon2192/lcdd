@@ -2,9 +2,9 @@ import { RouteMetadata } from '@/routes/RouteMetadata'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 import { Icon } from '@/components/ui/Icon'
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp'
-import { OrderToast, useOrder } from '@/features/order'
+import { OrderDock, OrderToast, useOrder } from '@/features/order'
 import { useRef, useState } from 'react'
-import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { Modal } from '@/components/ui/Modal'
@@ -15,6 +15,7 @@ export function RootLayout() {
   const [contactOpen, setContactOpen] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+  const onOrderPage = useMatch('/arma-tu-pedido')
   useSiteMotion(mainRef, pathname)
   const orderCount = useOrder((state) => state.lines.length)
   const whatsappUrl = getValidatedWhatsAppUrl()
@@ -30,6 +31,7 @@ export function RootLayout() {
       <main id="contenido" ref={mainRef} tabIndex={-1} className="site-main">
         <Outlet context={context} />
       </main>
+      {!onOrderPage && <OrderDock />}
       <Footer onContact={() => setContactOpen(true)} />
       <div className="site-floating-actions">
         <OrderToast />
