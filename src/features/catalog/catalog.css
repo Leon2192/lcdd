@@ -104,6 +104,9 @@
   .catalog-grid .card-link > :is(img, .media-placeholder) {
     aspect-ratio: 1;
   }
+  .catalog-grid .product-card .card-link > img[data-fit='contain'] {
+    object-fit: cover;
+  }
   .catalog-grid .media-placeholder {
     gap: var(--lcdd-space-1);
     padding: var(--lcdd-space-2);

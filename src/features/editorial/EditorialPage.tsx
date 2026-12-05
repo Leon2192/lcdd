@@ -4,12 +4,11 @@ import { Section } from '@/components/ui/Section'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { HomeMedia } from '@/features/home/components/HomeMedia'
 import { ProductRail } from '@/components/ui/ProductRail'
-import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
 import { Icon } from '@/components/ui/Icon'
-import { catalog, getProduct } from '@/data/catalog/catalog'
+import { catalog, getProduct, getProductMedia } from '@/data/catalog/catalog'
 import { isDisplayImage } from '@/config/image-attribution'
 import { visualAssets } from '@/config/media'
-import { editorialContent } from '@/config/editorial'
+import { editorialCollectionCovers, editorialContent } from '@/config/editorial'
 import { siteConfig } from '@/config/site'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 
@@ -19,9 +18,15 @@ const labels = {
   professionals: 'Profesionales',
   inspiration: 'Inspiración',
 } as const
+function getPrimaryImage(productId: string | undefined) {
+  const product = productId ? getProduct(productId) : undefined
+  return product ? getProductMedia(product)[0] : undefined
+}
+
 export function EditorialPage({ kind }: EditorialPageProps) {
   const content = editorialContent[kind]
   const label = labels[kind]
+  const heroImage = getPrimaryImage(content.heroProductId)
   const contact = getValidatedWhatsAppUrl(
     kind === 'professionals'
       ? 'Hola LCDD, soy profesional de eventos y quisiera consultar por sus productos.'
@@ -43,7 +48,9 @@ export function EditorialPage({ kind }: EditorialPageProps) {
             </Link>
           </div>
           <HomeMedia
-            slot={kind === 'inspiration' ? 'inspiration-1' : 'about'}
+            className="editorial-hero-media"
+            priority
+            {...(heroImage ? { image: heroImage } : {})}
           />
         </Container>
       </Section>
@@ -72,9 +79,12 @@ export function EditorialPage({ kind }: EditorialPageProps) {
             </Container>
           </Section>
           {catalog.collections.map((collection) => {
-            const image = Object.entries(visualAssets.collections).find(
-              ([id]) => id === collection.id,
-            )?.[1]
+            const registeredImage = Object.entries(
+              visualAssets.collections,
+            ).find(([id]) => id === collection.id)?.[1]
+            const image = isDisplayImage(registeredImage)
+              ? registeredImage
+              : getPrimaryImage(editorialCollectionCovers[collection.id])
             return (
               <Section
                 className="editorial-collection"
@@ -84,22 +94,10 @@ export function EditorialPage({ kind }: EditorialPageProps) {
               >
                 <Container>
                   <div className="editorial-collection-intro">
-                    <div className="editorial-cover">
-                      {isDisplayImage(image) ? (
-                        <>
-                          <img
-                            src={image.src}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </>
-                      ) : (
-                        <MediaPlaceholder />
-                      )}
-                    </div>
+                    <HomeMedia
+                      className="editorial-cover"
+                      {...(image ? { image } : {})}
+                    />
                     <div className="editorial-copy">
                       <h2 id={`${collection.id}-title`}>{collection.name}</h2>
                       <p>
@@ -123,20 +121,17 @@ export function EditorialPage({ kind }: EditorialPageProps) {
       ) : (
         <Section>
           <Container>
-            <div className="editorial-story">
-              <HomeMedia slot="about" />
-              <div className="editorial-copy">
-                <p className="eyebrow">{siteConfig.name}</p>
-                <h2>
-                  {kind === 'about'
-                    ? 'Quiénes somos'
-                    : 'Conversemos sobre tu proyecto'}
-                </h2>
-                <p>{editorialContent[kind].body}</p>
-                <Link to="/arma-tu-pedido" className="button button--outline">
-                  Armá tu pedido <Icon name="cart" />
-                </Link>
-              </div>
+            <div className="editorial-copy">
+              <p className="eyebrow">{siteConfig.name}</p>
+              <h2>
+                {kind === 'about'
+                  ? 'Quiénes somos'
+                  : 'Conversemos sobre tu proyecto'}
+              </h2>
+              <p>{editorialContent[kind].body}</p>
+              <Link to="/arma-tu-pedido" className="button button--outline">
+                Armá tu pedido <Icon name="cart" />
+              </Link>
             </div>
             <div className="editorial-topics">
               {(kind === 'about'

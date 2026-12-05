@@ -13,14 +13,35 @@ function visit(kind: 'inspiration' | 'about' | 'professionals') {
   )
 }
 describe('Páginas editoriales V1.0', () => {
+  it.each([
+    ['inspiration', 'conos-personalizados.jpeg'],
+    ['about', 'tarjetas-con-bombon.jpeg'],
+    ['professionals', 'numeros-de-mesa.webp'],
+  ] as const)('muestra una foto de portada para %s', (kind, filename) => {
+    visit(kind)
+    const heroImage = document.querySelector('.editorial-hero img')
+    expect(heroImage).toHaveAttribute('src', `/media/products/${filename}`)
+    expect(heroImage).toHaveAttribute('loading', 'eager')
+    if (kind !== 'inspiration')
+      expect(screen.getAllByRole('img')).toHaveLength(1)
+  })
   it('conecta cada colección conceptual con los productos originales sin ofrecer combos', () => {
     visit('inspiration')
+    const covers = new Map([
+      ['COL-001', 'kit-de-bano-personalizado.jpeg'],
+      ['COL-002', 'vasos-personalizados-con-sorbete.jpeg'],
+      ['COL-003', 'numeros-de-mesa.webp'],
+      ['COL-004', 'abanicos-de-madera.jpeg'],
+      ['COL-005', 'diarios-personalizados-para-xv.jpeg'],
+    ])
     for (const collection of catalog.collections) {
       const section = screen.getByRole('region', { name: collection.name })
-      expect(section.querySelector('.editorial-cover')).toHaveTextContent(
-        'Sin imagen',
+      const cover = section.querySelector('.editorial-cover img')
+      expect(cover).toHaveAttribute(
+        'src',
+        `/media/products/${covers.get(collection.id)}`,
       )
-      expect(section.querySelector('.editorial-cover img')).toBeNull()
+      expect(cover).toHaveAttribute('loading', 'lazy')
       expect(
         within(section).getByRole('heading', { level: 2 }),
       ).toHaveTextContent(collection.name)
