@@ -827,7 +827,7 @@
     border: 1px solid #087e42;
     border-radius: 50%;
     background: #25d366;
-    color: #103626;
+    color: var(--lcdd-white);
     transition:
       transform 180ms ease,
       background-color 180ms ease;
