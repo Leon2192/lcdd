@@ -3,15 +3,19 @@ import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 import { Icon } from '@/components/ui/Icon'
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp'
 import { OrderToast, useOrder } from '@/features/order'
-import { useState } from 'react'
-import { Outlet, ScrollRestoration } from 'react-router'
+import { useRef, useState } from 'react'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { Modal } from '@/components/ui/Modal'
 import type { LayoutContext } from '@/layouts/layout-context'
 import { siteConfig } from '@/config/site'
+import { useSiteMotion } from './useSiteMotion'
 export function RootLayout() {
   const [contactOpen, setContactOpen] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+  useSiteMotion(mainRef, pathname)
   const orderCount = useOrder((state) => state.lines.length)
   const whatsappUrl = getValidatedWhatsAppUrl()
   const context: LayoutContext = { openContact: () => setContactOpen(true) }
@@ -23,7 +27,7 @@ export function RootLayout() {
         Saltar al contenido
       </a>
       <Header orderCount={orderCount} onContact={() => setContactOpen(true)} />
-      <main id="contenido" tabIndex={-1} className="site-main">
+      <main id="contenido" ref={mainRef} tabIndex={-1} className="site-main">
         <Outlet context={context} />
       </main>
       <Footer onContact={() => setContactOpen(true)} />
