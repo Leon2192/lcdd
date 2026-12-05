@@ -7,6 +7,7 @@ type IconName =
   | 'close'
   | 'list'
   | 'cart'
+  | 'share'
   | 'arrow'
   | 'previous'
   | 'plus'
@@ -58,6 +59,8 @@ const paths: Record<Exclude<IconName, 'whatsapp'>, string> = {
   menu: 'M4 6h16M4 12h16M4 18h16',
   close: 'm6 6 12 12M6 18 18 6',
   cart: 'M2 3h3l3 12h11l3-9H6M8 15l-1 3h13M10 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+  share:
+    'm8.7 10.7 6.6-3.4m-6.6 6 6.6 3.4M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   previous: 'M20 12H4m6-6-6 6 6 6',

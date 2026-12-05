@@ -8,13 +8,14 @@ import {
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest'
 import { orderStore } from '@/features/order/store'
 import { getOrderRule } from '@/features/order/rules'
 beforeEach(() => {
   orderStore.getState().clear()
   localStorage.clear()
 })
+afterEach(() => vi.unstubAllGlobals())
 import original from '../../../docs/handoff/productos/PY01_catalogo_publico_v1.0.json'
 import operative from '../../../docs/catalog/PY01_catalogo_operativo_v2.0.json'
 import {
@@ -385,6 +386,45 @@ describe('Fichas oficiales', () => {
       await screen.findByRole('heading', { level: 1, name: product.name }),
     ).toBeVisible()
     expect(router.state.location.pathname).toBe(getProductPath(product))
+  })
+  it('comparte la URL pública de la presentación con el menú del dispositivo', async () => {
+    const share = vi.fn().mockResolvedValue(undefined)
+    const writeText = vi.fn()
+    vi.stubGlobal('navigator', { share, clipboard: { writeText } })
+    visit('/catalogo/producto/p-001-kits-antiresaca/pillow')
+    fireEvent.click(screen.getByRole('button', { name: 'Compartir producto' }))
+    await waitFor(() =>
+      expect(share).toHaveBeenCalledWith({
+        title: 'Kits antiresaca · Pillow',
+        url: 'https://www.lacasadeldetalle.com.ar/catalogo/producto/p-001-kits-antiresaca/pillow',
+      }),
+    )
+    expect(writeText).not.toHaveBeenCalled()
+  })
+  it('copia el enlace de la opción elegida si el menú nativo no está disponible', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    visit('/catalogo/producto/p-004-abanicos-personalizados')
+    fireEvent.change(screen.getByRole('combobox', { name: /Presentación/ }), {
+      target: { value: 'madera' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Compartir producto' }))
+    expect(await screen.findByText('Enlace copiado.')).toBeVisible()
+    expect(writeText).toHaveBeenCalledWith(
+      'https://www.lacasadeldetalle.com.ar/catalogo/producto/p-004-abanicos-personalizados?presentacion=madera',
+    )
+  })
+  it('muestra un enlace seleccionable cuando no puede copiarlo', async () => {
+    vi.stubGlobal('navigator', {})
+    visit('/catalogo/producto/p-014-save-the-date')
+    fireEvent.click(screen.getByRole('button', { name: 'Compartir producto' }))
+    const input = await screen.findByRole('textbox', {
+      name: 'Enlace del producto',
+    })
+    expect(input).toHaveValue(
+      'https://www.lacasadeldetalle.com.ar/catalogo/producto/p-014-save-the-date',
+    )
+    expect(input).toHaveFocus()
   })
   it.each([
     ['/catalogo/producto/p-001-kit-antiresaca-bolsa', 'bolsa', 'Bolsa'],

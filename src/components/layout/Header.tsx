@@ -23,6 +23,10 @@ export function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
+  const orderLabel =
+    orderCount > 0
+      ? `Armá tu pedido, ${orderCount} ${orderCount === 1 ? 'producto seleccionado' : 'productos seleccionados'}`
+      : 'Armá tu pedido'
   return (
     <header className="site-header">
       <Container className="header-inner">
@@ -101,13 +105,15 @@ export function Header({
           <Link
             to="/arma-tu-pedido"
             className="button button--primary header-order-link"
-            aria-label={`Armá tu pedido, ${orderCount} ${orderCount === 1 ? 'producto seleccionado' : 'productos seleccionados'}`}
+            aria-label={orderLabel}
           >
             <Icon name="cart" />
             <span className="header-order-text">Armá tu pedido</span>
-            <span className="header-order-count" aria-hidden="true">
-              {orderCount}
-            </span>
+            {orderCount > 0 && (
+              <span className="header-order-count" aria-hidden="true">
+                {orderCount}
+              </span>
+            )}
           </Link>
         </div>
       </Container>

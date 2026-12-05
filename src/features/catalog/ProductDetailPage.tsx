@@ -16,6 +16,7 @@ import {
 import { CatalogMissing } from './components/CatalogShared'
 import { ProductGallery } from './components/ProductGallery'
 import { ProductInformation } from './components/ProductInformation'
+import { ProductShare } from './components/ProductShare'
 const legacyKitPresentations = new Map([
   ['p-001-kit-antiresaca-bolsa', 'bolsa'],
   ['p-015-kit-antiresaca-pillow', 'pillow'],
@@ -107,8 +108,11 @@ function ProductDetail({
         ]}
       />
       <header className="catalog-product-heading">
-        <p className="eyebrow">{category?.name}</p>
-        <h1 data-product-focus>{name}</h1>
+        <div>
+          <p className="eyebrow">{category?.name}</p>
+          <h1 data-product-focus>{name}</h1>
+        </div>
+        <ProductShare key={variantId} product={product} variantId={variantId} />
       </header>
       <div className="catalog-detail">
         <ProductGallery

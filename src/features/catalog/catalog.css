@@ -120,6 +120,13 @@
   }
   .catalog-product-heading {
     margin-block: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--lcdd-space-2);
+  }
+  .catalog-share-feedback {
+    grid-column: 1 / -1;
   }
   .catalog-detail {
     display: grid;

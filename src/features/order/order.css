@@ -2,8 +2,17 @@
 @layer components {
   .header-order-link {
     position: relative;
-    min-width: 44px;
+    min-width: var(--lcdd-touch);
     padding-inline: 12px;
+  }
+  @media (width < 80rem) {
+    .header-order-link {
+      inline-size: var(--lcdd-touch);
+      block-size: var(--lcdd-touch);
+      min-height: var(--lcdd-touch);
+      padding: 0;
+      border-radius: 50%;
+    }
   }
   .header-order-text {
     position: absolute;

@@ -38,11 +38,9 @@ describe('Rutas y estructura pública', () => {
           ).getByRole('link', { name: label }),
         ).toHaveAttribute('aria-current', 'page')
       } else {
-        expect(
-          screen.getByRole('link', {
-            name: 'Armá tu pedido, 0 productos seleccionados',
-          }),
-        ).toHaveAttribute('href', '/arma-tu-pedido')
+        const cart = screen.getByRole('link', { name: 'Armá tu pedido' })
+        expect(cart).toHaveAttribute('href', '/arma-tu-pedido')
+        expect(within(cart).queryByText('0')).not.toBeInTheDocument()
       }
     },
   )
@@ -154,7 +152,7 @@ describe('Rutas y estructura pública', () => {
     expect(router.state.location.pathname).toBe('/catalogo')
     await user.click(
       screen.getByRole('link', {
-        name: 'Armá tu pedido, 0 productos seleccionados',
+        name: 'Armá tu pedido',
       }),
     )
     await screen.findByRole('heading', { level: 1, name: 'Armá tu pedido' })
