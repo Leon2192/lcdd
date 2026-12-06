@@ -13,7 +13,7 @@ const target = new URL(
 const text = await readFile(source, 'utf8')
 const data = JSON.parse(text)
 assert.equal(data.schemaVersion, '2.0', 'Versión del modelo de catálogo')
-assert.equal(data.products.length, 53, 'Cantidad de productos autorizados')
+assert.equal(data.products.length, 52, 'Cantidad de productos autorizados')
 assert.equal(data.categories.length, 8, 'Cantidad de categorías autorizadas')
 for (const list of [data.categories, data.products]) {
   for (const key of ['id', 'slug', 'name']) {
@@ -58,7 +58,7 @@ assert.deepEqual(
     [5, 0],
     [6, 0],
     [17, 0],
-    [9, 0],
+    [8, 0],
     [2, 0],
     [3, 0],
   ],
@@ -96,7 +96,7 @@ const identityMap = [
 ]
 assert.equal(
   createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
-  'c1d2c75bb2547144195caca2aaa7f2ad1cec823384e741f8a2957c302a129fa8',
+  '2525f7f69a4c15f3c9e43d2f9b503ef730c0d76f4aab673e108f7d6163e0bacc',
   'Las identidades del catálogo deben coincidir con el mapa vigente',
 )
 const approvedVariants = new Map([
@@ -204,7 +204,7 @@ if (process.argv.includes('--check')) {
     'Catálogo derivado desactualizado: ejecutar npm run catalog:sync y revisar cambios',
   )
   console.log(
-    'Catálogo sincronizado: ocho categorías, 49 productos físicos y cuatro servicios digitales.',
+    'Catálogo sincronizado: ocho categorías, 48 productos físicos y cuatro servicios digitales.',
   )
 } else {
   await writeFile(target, output)

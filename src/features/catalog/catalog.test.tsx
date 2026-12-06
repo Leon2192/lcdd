@@ -39,11 +39,11 @@ describe('Integridad oficial', () => {
   it('refleja el mapa oficial y conserva los estados de publicación', () => {
     expect(catalog).toEqual(operative)
     expect(original.products).toHaveLength(14)
-    expect(catalog.products).toHaveLength(53)
+    expect(catalog.products).toHaveLength(52)
     expect(catalog.categories).toHaveLength(8)
-    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(53)
+    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(52)
     expect(new Set(catalog.products.map((product) => product.slug)).size).toBe(
-      53,
+      52,
     )
     expect(
       catalog.products
@@ -52,7 +52,7 @@ describe('Integridad oficial', () => {
     ).toEqual(original.products.map(({ id }) => id).sort())
     expect(
       catalog.products.filter(({ type }) => type === 'physical'),
-    ).toHaveLength(49)
+    ).toHaveLength(48)
     expect(catalog.publicationReady).toBe(false)
     expect(catalog.products.every((product) => !product.publicationReady)).toBe(
       true,
@@ -137,7 +137,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([5, 6, 5, 6, 17, 9, 2, 3])
+    ).toEqual([5, 6, 5, 6, 17, 8, 2, 3])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -181,7 +181,7 @@ describe('Catálogo y categorías', () => {
     expect(
       main.getByRole('heading', { name: 'Nuestro catálogo', level: 1 }),
     ).toBeVisible()
-    expect(main.getAllByRole('article')).toHaveLength(53)
+    expect(main.getAllByRole('article')).toHaveLength(52)
     expect(
       main.queryByRole('link', { name: 'Ver categoría' }),
     ).not.toBeInTheDocument()
@@ -203,7 +203,7 @@ describe('Catálogo y categorías', () => {
     expect(filter.getByRole('checkbox', { name: 'Kits' })).not.toBeChecked()
     fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
     fireEvent.click(filter.getByRole('checkbox', { name: 'Ceremonia' }))
-    expect(main.getAllByRole('article')).toHaveLength(53)
+    expect(main.getAllByRole('article')).toHaveLength(52)
     expect(router.state.location.search).toBe('')
     fireEvent.click(
       within(modal).getByRole('button', { name: 'Aplicar filtros' }),
@@ -219,7 +219,7 @@ describe('Catálogo y categorías', () => {
     expect(main.getByRole('checkbox', { name: 'Kits' })).toBeChecked()
     expect(main.getByRole('checkbox', { name: 'Ceremonia' })).toBeChecked()
     fireEvent.click(main.getByRole('button', { name: 'Limpiar filtros' }))
-    expect(main.getAllByRole('article')).toHaveLength(53)
+    expect(main.getAllByRole('article')).toHaveLength(52)
     expect(router.state.location.search).toBe('')
   })
   it('presenta un estado vacío para filtros desconocidos', () => {
@@ -444,16 +444,19 @@ describe('Fichas oficiales', () => {
       ).toHaveTextContent(product.name)
     },
   )
-  it('ubica la Tarjeta de agradecimiento con bombón en Souvenirs dulces y conserva su enlace anterior', async () => {
-    const router = visit('/catalogo/producto/tarjetas-de-agradecimiento')
+  it.each([
+    '/catalogo/producto/tarjetas-de-agradecimiento',
+    '/catalogo/producto/tarjeta-de-agradecimiento-con-bombon',
+  ])('redirige %s a la única ficha de Tarjetas con bombón', async (path) => {
+    const router = visit(path)
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'Tarjeta de agradecimiento con bombón',
+        name: 'Tarjetas con bombón',
       }),
     ).toBeVisible()
     expect(router.state.location.pathname).toBe(
-      '/catalogo/producto/tarjeta-de-agradecimiento-con-bombon',
+      '/catalogo/producto/tarjetas-con-bombon',
     )
     const breadcrumbs = within(
       screen.getByRole('navigation', { name: 'Ruta de navegación' }),
@@ -461,7 +464,7 @@ describe('Fichas oficiales', () => {
     expect(
       breadcrumbs.getByRole('link', { name: 'Souvenirs dulces' }),
     ).toHaveAttribute('href', '/catalogo/categoria/souvenirs-dulces')
-    expect(getProduct('tarjetas-con-bombon')?.name).toBe('Tarjetas con bombón')
+    expect(getProduct('tarjetas-de-agradecimiento')).toBeUndefined()
   })
 
   it('redirige enlaces antiguos por ID a la URL legible', async () => {

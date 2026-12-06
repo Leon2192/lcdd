@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "e463e173f9c7b69ef9d9e23cd46ffdc35272776c7046add1a5ba7bc6486fc2be";
+  "0ae7f328216b7b1686ea00dc6ee8739083bf5bc58fdc9ed1c9fa137482ef4142";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -974,56 +974,6 @@ export const officialCatalog = {
           context: "Mesa",
           detail: "Diseño",
           additional: "Presentaciones",
-        },
-      },
-      publicationReady: false,
-    },
-    {
-      id: "tarjetas-de-agradecimiento",
-      slug: "tarjeta-de-agradecimiento-con-bombon",
-      name: "Tarjeta de agradecimiento con bombón",
-      categoryId: "CAT-06",
-      type: "physical",
-      identityStatus: "confirmed",
-      description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
-        status: "confirmed",
-      },
-      characteristics: {
-        values: null,
-        fieldsToValidate: "",
-        status: "pending",
-      },
-      variants: {
-        options: null,
-        fieldsToValidate: "",
-        status: "pending",
-      },
-      personalization: {
-        options: null,
-        proposal: "",
-        status: "pending",
-      },
-      selection: {
-        mode: "quantity",
-        label: "Cantidad de unidades",
-        status: "confirmed",
-        minimumQuantity: null,
-        minimumQuantityStatus: "pending",
-      },
-      relatedProducts: {
-        ids: [],
-        status: "pending",
-      },
-      images: {
-        primary: null,
-        gallery: [],
-        status: "pending",
-        plannedShots: {
-          primary: "",
-          context: "",
-          detail: "",
-          additional: "",
         },
       },
       publicationReady: false,

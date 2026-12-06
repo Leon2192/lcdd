@@ -962,56 +962,6 @@
       "publicationReady": false
     },
     {
-      "id": "tarjetas-de-agradecimiento",
-      "slug": "tarjeta-de-agradecimiento-con-bombon",
-      "name": "Tarjeta de agradecimiento con bombón",
-      "categoryId": "CAT-06",
-      "type": "physical",
-      "identityStatus": "confirmed",
-      "description": {
-        "value": "Consultanos por las opciones disponibles para tu evento.",
-        "status": "confirmed"
-      },
-      "characteristics": {
-        "values": null,
-        "fieldsToValidate": "",
-        "status": "pending"
-      },
-      "variants": {
-        "options": null,
-        "fieldsToValidate": "",
-        "status": "pending"
-      },
-      "personalization": {
-        "options": null,
-        "proposal": "",
-        "status": "pending"
-      },
-      "selection": {
-        "mode": "quantity",
-        "label": "Cantidad de unidades",
-        "status": "confirmed",
-        "minimumQuantity": null,
-        "minimumQuantityStatus": "pending"
-      },
-      "relatedProducts": {
-        "ids": [],
-        "status": "pending"
-      },
-      "images": {
-        "primary": null,
-        "gallery": [],
-        "status": "pending",
-        "plannedShots": {
-          "primary": "",
-          "context": "",
-          "detail": "",
-          "additional": ""
-        }
-      },
-      "publicationReady": false
-    },
-    {
       "id": "P-011",
       "slug": "p-011-carpa-qr",
       "name": "Tarjetas QR / Carpa QR",

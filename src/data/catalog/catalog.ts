@@ -37,9 +37,14 @@ export function resolveCategory(value: string) {
       category.id === legacyCategoryIds.get(value),
   )
 }
+const retiredProductSlugs = new Map([
+  ['tarjetas-de-agradecimiento', 'tarjetas-con-bombon'],
+  ['tarjeta-de-agradecimiento-con-bombon', 'tarjetas-con-bombon'],
+])
 export function resolveProduct(value: string) {
+  const identifier = retiredProductSlugs.get(value) ?? value
   return catalog.products.find(
-    (product) => product.id === value || product.slug === value,
+    (product) => product.id === identifier || product.slug === identifier,
   )
 }
 export function getProductVariant(product: Product, id: string | undefined) {

@@ -306,7 +306,7 @@ describe('Diálogos y navegación', () => {
         name,
       })),
     )
-    expect(officialCatalog.products).toHaveLength(53)
+    expect(officialCatalog.products).toHaveLength(52)
     expect(
       officialCatalog.products.find((product) => product.id === 'P-011')
         ?.selection.label,

@@ -14,7 +14,7 @@ const lines: OrderLine[] = [
   { productId: 'P-013', kind: 'service', quantity: null },
 ]
 
-it('permite cotizar los 53 productos y servicios del mapa oficial', () => {
+it('permite cotizar los 52 productos y servicios del mapa oficial', () => {
   const storage = {
     getItem: () => null,
     setItem: () => {},
@@ -33,8 +33,8 @@ it('permite cotizar los 53 productos y servicios del mapa oficial', () => {
   }
   const selection = store.getState().lines
   const message = generateQuotationMessage(selection, emptyQuotation)
-  expect(selection).toHaveLength(53)
-  expect(message.match(/^- /gm)).toHaveLength(53)
+  expect(selection).toHaveLength(52)
+  expect(message.match(/^- /gm)).toHaveLength(52)
   for (const product of catalog.products)
     expect(message).toContain(`- ${product.name} —`)
   expect(message.match(/— Servicio digital/g)).toHaveLength(4)
