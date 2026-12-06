@@ -2733,9 +2733,10 @@
       "selection": {
         "mode": "quantity",
         "label": "Cantidad de kits",
-        "status": "proposed",
-        "minimumQuantity": null,
-        "minimumQuantityStatus": "pending"
+        "status": "confirmed",
+        "minimumQuantity": 1,
+        "minimumQuantityStatus": "confirmed",
+        "maximumQuantity": 200
       },
       "relatedProducts": {
         "ids": ["P-001", "P-010"],

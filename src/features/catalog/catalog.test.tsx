@@ -81,12 +81,21 @@ describe('Integridad oficial', () => {
     for (const previous of original.products.filter(
       ({ id }) => id !== 'P-001',
     )) {
-      const { name, categoryId, variants, description, ...retained } = previous
+      const {
+        name,
+        categoryId,
+        variants,
+        description,
+        selection,
+        ...retained
+      } = previous
       expect(getProduct(previous.id), `${name} · ${categoryId}`).toMatchObject(
         retained,
       )
       if (!['P-007', 'P-013', 'P-014'].includes(previous.id))
         expect(getProduct(previous.id)?.description).toEqual(description)
+      if (previous.id !== 'P-002')
+        expect(getProduct(previous.id)?.selection).toEqual(selection)
       if (previous.id !== 'P-004')
         expect(getProduct(previous.id)?.variants).toEqual(variants)
     }
@@ -418,7 +427,8 @@ describe('Fichas oficiales', () => {
         const options = Array.from(selector.options)
         const smallRange =
           product.categoryId === 'CAT-03' || product.id === 'buzones-de-regalos'
-        expect(options[1]).toHaveTextContent(smallRange ? /^1$/ : /^10$/)
+        const startsAtOne = smallRange || product.id === 'P-002'
+        expect(options[1]).toHaveTextContent(startsAtOne ? /^1$/ : /^10$/)
         expect(options.at(-1)).toHaveTextContent(smallRange ? /^10$/ : /^200$/)
       } else {
         expect(screen.getByText('Servicio digital')).toBeVisible()

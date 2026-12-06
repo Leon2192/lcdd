@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "1fd9ef5bf09d3d5b1165bf4a6efbcc78df051bed2bfbbbc0ba381a4cc34d0812";
+  "ca16045187d417989e3dde4b9bddd1fd0b4c66354ed1289a097cff07ace7f8f8";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -2761,9 +2761,10 @@ export const officialCatalog = {
       selection: {
         mode: "quantity",
         label: "Cantidad de kits",
-        status: "proposed",
-        minimumQuantity: null,
-        minimumQuantityStatus: "pending",
+        status: "confirmed",
+        minimumQuantity: 1,
+        minimumQuantityStatus: "confirmed",
+        maximumQuantity: 200,
       },
       relatedProducts: {
         ids: ["P-001", "P-010"],
