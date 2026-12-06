@@ -1,9 +1,16 @@
 import { ProductCard } from '@/components/ui/ProductCard'
 import { getProductMedia, getProductPath } from '@/data/catalog/catalog'
 import type { Product } from '@/data/catalog/types'
-export function ProductGrid({ products }: { products: readonly Product[] }) {
+import { cn } from '@/lib/cn'
+export function ProductGrid({
+  products,
+  className,
+}: {
+  products: readonly Product[]
+  className?: string
+}) {
   return (
-    <div className="catalog-grid">
+    <div className={cn('catalog-grid', className)}>
       {products.map((product) => {
         const image = getProductMedia(product)[0]
         return (

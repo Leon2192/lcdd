@@ -36,6 +36,7 @@ function firstRegions() {
   const labels = {
     'Encontrá el detalle ideal para tu evento': 'categories',
     'Productos destacados': 'featured',
+    Destacados: 'mobile-featured',
     'Detalles para tu evento': 'values',
     'Banners comerciales': 'banners',
   }
@@ -94,7 +95,7 @@ describe('Home LCDD', () => {
       renderHome()
       expect(firstRegions()).toEqual(
         width < 768
-          ? ['banners', 'categories']
+          ? ['banners', 'mobile-featured', 'categories']
           : ['banners', 'values', 'categories', 'featured'],
       )
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
@@ -372,6 +373,7 @@ describe('Inicio comercial en mobile', () => {
         .map((heading) => heading.textContent),
     ).toEqual([
       'Tu evento, tu estilo.',
+      'Destacados',
       'Encontrá el detalle ideal para tu evento',
       'La Casa del Detalle',
       '¿Organizás eventos? Trabajemos juntos',
@@ -387,6 +389,28 @@ describe('Inicio comercial en mobile', () => {
     expect(
       main.getByRole('button', { name: 'Reanudar franja comercial' }),
     ).toBeVisible()
+  })
+
+  it('muestra los seis destacados mobile con fotos y enlaces a sus fichas', () => {
+    setViewport(390)
+    renderHome()
+    const section = within(screen.getByRole('region', { name: 'Destacados' }))
+    const cards = section.getAllByRole('article')
+    const expected = [
+      ['Capitán de mesa', 'p-008-capitan-de-mesa'],
+      ['Diarios personalizados', 'p-006-diarios-personalizados'],
+      ['Vasos personalizados', 'p-003-vasos-personalizados'],
+      ['Difusores de auto', 'difusores-de-auto'],
+      ['Kits de baño', 'p-002-kits-de-bano'],
+      ['Save the date', 'p-014-save-the-date'],
+    ]
+    expect(
+      cards.map((card) => within(card).getByRole('heading').textContent),
+    ).toEqual(expected.map(([name]) => name))
+    expect(
+      cards.map((card) => within(card).getByRole('link').getAttribute('href')),
+    ).toEqual(expected.map(([, slug]) => `/catalogo/producto/${slug}`))
+    expect(section.getAllByRole('img')).toHaveLength(expected.length)
   })
 
   it('rota cada seis segundos, permite pausar, elegir y deslizar a mano', () => {

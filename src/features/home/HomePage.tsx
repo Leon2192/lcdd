@@ -7,7 +7,10 @@ import type { LayoutContext } from '@/layouts/layout-context'
 import { homeContent } from '@/features/home/home-content'
 import { ValueProposition } from '@/features/home/components/ValueProposition'
 import { HomeCategories } from '@/features/home/components/HomeCategories'
-import { FeaturedProducts } from '@/features/home/components/FeaturedProducts'
+import {
+  FeaturedProducts,
+  MobileFeaturedProducts,
+} from '@/features/home/components/FeaturedProducts'
 import { AboutAndProfessionals } from '@/features/home/components/AboutAndProfessionals'
 import { HowItWorks } from '@/features/home/components/HowItWorks'
 import { EventTypes } from '@/features/home/components/EventTypes'
@@ -38,7 +41,7 @@ export function HomePage() {
       </h1>
       {!editorial && <CommercialStrip />}
       <HomeBanners />
-      {editorial && <ValueProposition />}
+      {editorial ? <ValueProposition /> : <MobileFeaturedProducts />}
       <HomeCategories />
       {editorial && <FeaturedProducts />}
       <AboutAndProfessionals showAbout={!editorial} />
