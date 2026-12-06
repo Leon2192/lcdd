@@ -36,7 +36,9 @@ export function ProductInformation({
       {description && (
         <section>
           <h2>Descripción</h2>
-          <p>{description}</p>
+          {description.split('\n\n').map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </section>
       )}
       {sections.length > 0 && (
@@ -81,6 +83,11 @@ export function ProductInformation({
         <DirectConsultation
           productId={product.id}
           variantId={fixedVariant?.id}
+          topic={
+            product.id === 'P-014'
+              ? 'Save the date en tarjetas físicas'
+              : undefined
+          }
         />
       </div>
     </>

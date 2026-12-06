@@ -7,15 +7,17 @@ import { MessageReview } from './MessageReview'
 export function DirectConsultation({
   productId,
   variantId,
+  topic,
 }: {
   productId: string
   variantId?: string | undefined
+  topic?: string | undefined
 }) {
   const [open, setOpen] = useState(false)
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        <Icon name="whatsapp" /> Consultar por este producto
+        <Icon name="whatsapp" /> Consultar por {topic ?? 'este producto'}
       </Button>
       <Modal
         open={open}
@@ -23,7 +25,7 @@ export function DirectConsultation({
         title="Consulta por el producto"
       >
         <MessageReview
-          message={generateDirectConsultation(productId, variantId)}
+          message={generateDirectConsultation(productId, variantId, topic)}
           label="Mensaje de consulta"
           whatsappLabel="Consultar por WhatsApp"
         />

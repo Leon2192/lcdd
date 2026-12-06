@@ -56,10 +56,12 @@ export function getOrderQuotationUrl(
 export function generateDirectConsultation(
   productId: string,
   variantId?: string,
+  topic?: string,
 ): string {
   const product = getProduct(productId)
   if (!product) throw new Error('Producto inexistente')
   const variant = getProductVariant(product, variantId)
-  const name = variant ? `${product.name} · ${variant.label}` : product.name
+  const name =
+    topic ?? (variant ? `${product.name} · ${variant.label}` : product.name)
   return `Hola, quisiera consultar desde la web de LCDD por ${name}. Necesito asesoramiento sobre su modalidad, cantidades y opciones disponibles. Gracias.`
 }

@@ -81,10 +81,12 @@ describe('Integridad oficial', () => {
     for (const previous of original.products.filter(
       ({ id }) => id !== 'P-001',
     )) {
-      const { name, categoryId, variants, ...retained } = previous
+      const { name, categoryId, variants, description, ...retained } = previous
       expect(getProduct(previous.id), `${name} · ${categoryId}`).toMatchObject(
         retained,
       )
+      if (!['P-007', 'P-013', 'P-014'].includes(previous.id))
+        expect(getProduct(previous.id)?.description).toEqual(description)
       if (previous.id !== 'P-004')
         expect(getProduct(previous.id)?.variants).toEqual(variants)
     }
@@ -318,6 +320,48 @@ describe('Catálogo y categorías', () => {
   })
 })
 describe('Fichas oficiales', () => {
+  it.each([
+    ['P-014', '¡Que nadie se pierda tu gran día!'],
+    ['invitaciones-impresas', '¡La hacemos realidad!'],
+    [
+      'invitaciones-digitales-en-formato-imagen',
+      'redes sociales o correo electrónico',
+    ],
+    ['P-013', 'Contamos con 5 opciones diferentes'],
+    ['conos', 'Cantidad mínima: 15 unidades.'],
+    [
+      'bolsitas-de-arroz',
+      'Incluye: bolsita de organza con arroz y etiqueta personalizada.',
+    ],
+    ['P-007', '¡Iluminá los momentos más especiales de tu celebración!'],
+    ['encendedores', 'Consultanos por encendedores en color blanco o negro.'],
+    ['panuelitos', '¡Para las lágrimas de felicidad!'],
+  ])('muestra la descripción actualizada de %s en párrafos', (id, text) => {
+    const product = getProduct(id)
+    if (!product) throw new Error(`No existe ${id}`)
+    visit(getProductPath(product))
+    const description = screen.getByRole('heading', {
+      name: 'Descripción',
+    }).parentElement
+    expect(description).toHaveTextContent(text)
+    expect(description?.querySelectorAll('p').length).toBeGreaterThan(1)
+  })
+
+  it('ofrece una consulta por Save the date en tarjetas físicas', () => {
+    visit('/catalogo/producto/p-014-save-the-date')
+    expect(screen.getByText('Servicio digital')).toBeVisible()
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Consultar por Save the date en tarjetas físicas',
+      }),
+    )
+    const quote = screen.getByRole('link', { name: 'Consultar por WhatsApp' })
+    const url = new URL(quote.getAttribute('href') ?? '')
+    expect(url.searchParams.get('text')).toContain(
+      'Save the date en tarjetas físicas',
+    )
+  })
+
   it.each(catalog.products)(
     'muestra $id $name con sus relacionados y sin precios ni cantidades inventadas',
     (product) => {

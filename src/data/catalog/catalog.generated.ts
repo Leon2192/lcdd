@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "133d1ca8d2de078673a26c9adf042f1c16fb9b65f5a049ba59ba90a4e2b36384";
+  "9e8f74ff31f944086520c89fdc41c01ed32896e5586bddc58d1c898fa83b5849";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -66,8 +66,8 @@ export const officialCatalog = {
       identityStatus: "confirmed",
       description: {
         value:
-          "Anticipá tu gran día con una presentación especial para que nadie deje de reservar esa fecha.",
-        status: "proposed",
+          "¡Que nadie se pierda tu gran día!\n\nAnunciá la fecha de tu evento de una manera original y especial con nuestros Save the Date digitales personalizados. Diseñados a medida, siguiendo la estética y el estilo de tu celebración, para que tus invitados puedan reservar la fecha con anticipación.",
+        status: "confirmed",
       },
       characteristics: {
         values: null,
@@ -116,7 +116,8 @@ export const officialCatalog = {
       type: "physical",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "Invitaciones impresas diseñadas especialmente para tu evento, adaptadas a tu estilo, temática y paleta de colores. Cuidamos cada detalle para que sean tan únicas como tu celebración.\n\n¿Tenés una idea en mente? ¡La hacemos realidad! Consultanos y diseñemos juntos la invitación perfecta para tu gran día.",
         status: "confirmed",
       },
       characteristics: {
@@ -166,7 +167,8 @@ export const officialCatalog = {
       type: "digital",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "Invitaciones digitales en formato imagen, diseñadas especialmente para tu evento y personalizadas según tu estilo, temática y paleta de colores.\n\nUna opción práctica, original y fácil de compartir con tus invitados a través de WhatsApp, redes sociales o correo electrónico.\n\n¿Tenés una idea en mente? ¡Consultanos y creemos juntos una invitación única para tu celebración!",
         status: "confirmed",
       },
       characteristics: {
@@ -218,8 +220,8 @@ export const officialCatalog = {
       identityStatus: "confirmed",
       description: {
         value:
-          "El primer encuentro de tus invitados con ese día tan especial, a través de un diseño que refleje tu historia.",
-        status: "proposed",
+          "¡Mucho más que una invitación!\n\nNuestras invitaciones digitales en formato web ofrecen una experiencia interactiva, original y totalmente personalizada para tu evento. Compartí toda la información de tu celebración con tus invitados a través de un simple enlace.\n\nContamos con 5 opciones diferentes para que puedas elegir la que mejor se adapte a tus gustos y necesidades.\n\n¡Descubrí nuestras propuestas y sorprendé a tus invitados desde el primer momento!",
+        status: "confirmed",
       },
       characteristics: {
         values: null,
@@ -268,7 +270,8 @@ export const officialCatalog = {
       type: "physical",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "Conos de papel personalizados, ideales para acompañar la salida de los novios y crear un momento inolvidable.\n\nPersonalización: diseñados a tu gusto, con nombres, fecha, frases, ilustraciones y colores que acompañen la estética de tu evento.\n\nIncluye: conos con diseño personalizado. Consultanos por el adicional de pétalos.\n\nCantidad mínima: 15 unidades.\n\nDiseño: podemos crearlo juntos a partir de tus ideas o adaptar un diseño que ya tengas.\n\nTiempo de producción: 15 días hábiles a partir de la aprobación del diseño. Consultanos por entregas express.\n\n¿Necesitás otras cantidades o medidas especiales? ¡Contactanos y te preparamos un presupuesto personalizado!",
         status: "confirmed",
       },
       characteristics: {
@@ -318,7 +321,8 @@ export const officialCatalog = {
       type: "physical",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "Bolsitas de arroz personalizadas, ideales para celebrar la salida de los novios y acompañarlos en uno de los momentos más especiales de su casamiento.\n\nIncluye: bolsita de organza con arroz y etiqueta personalizada.\n\nPersonalización: etiquetas diseñadas a tu gusto, con nombres, fecha, frases y colores que acompañen la estética de tu celebración.\n\nUn pequeño detalle para mantener viva una hermosa tradición y compartir un momento inolvidable con tus invitados.\n\n¡Consultanos y diseñemos juntos cada detalle de tu gran día!",
         status: "confirmed",
       },
       characteristics: {
@@ -370,8 +374,8 @@ export const officialCatalog = {
       identityStatus: "confirmed",
       description: {
         value:
-          "Un detalle para iluminar los momentos que merecen convertirse en recuerdos inolvidables.",
-        status: "proposed",
+          "¡Iluminá los momentos más especiales de tu celebración!\n\nNuestras estrellitas con tarjetas personalizadas son ideales para la entrada o salida de los novios, el vals, el momento de la torta o para crear fotografías inolvidables junto a tus invitados.\n\nIncluye: estrellita con tarjeta personalizada.\n\nPersonalización: diseño a tu gusto, con nombres, fecha, frases y colores que acompañen la estética de tu evento.\n\nCantidad mínima: 10 unidades.\n\nTamaños: consultanos también por nuestra opción de tamaño grande (estrellones).\n\n¡Un detalle lleno de magia para hacer brillar tu celebración!",
+        status: "confirmed",
       },
       characteristics: {
         values: null,
@@ -420,7 +424,8 @@ export const officialCatalog = {
       type: "physical",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "Encendedores personalizados, una opción original y práctica para regalar como souvenir en casamientos, cumpleaños, eventos sociales y corporativos.\n\nIncluye: encendedor con etiqueta personalizada.\n\nPersonalización: diseño a tu gusto, con nombres, fechas, frases, logos y colores que acompañen la estética de tu evento.\n\nColores: surtidos. Consultanos por encendedores en color blanco o negro.\n\nCantidad mínima: 10 unidades.\n\n¡Un souvenir útil y diferente, pensado especialmente para tu celebración!",
         status: "confirmed",
       },
       characteristics: {
@@ -470,7 +475,8 @@ export const officialCatalog = {
       type: "physical",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "¡Para las lágrimas de felicidad!\n\nNuestros pañuelitos personalizados son ideales para acompañar los momentos más emotivos de tu celebración. Un detalle delicado y especial para tus invitados.\n\nIncluye: bolsita individual con un pañuelito y etiqueta personalizada.\n\nPersonalización: diseño a tu gusto, con nombres, fecha, frases y colores que acompañen la estética de tu evento.\n\nCantidad mínima: 10 unidades.\n\n¡Un pequeño detalle para grandes emociones!",
         status: "confirmed",
       },
       characteristics: {
