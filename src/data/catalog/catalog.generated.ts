@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "4995693c3f5a551ac2fc83ccaae56807edffc895f1fc40abf70538d1c1801191";
+  "2c2a5feb15ea10cc8ebc229b0c1fad0eec08f6409c66f2131ede1df755a6af2c";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -1236,7 +1236,7 @@ export const officialCatalog = {
       id: "libro-de-firmas",
       slug: "libro-de-firmas",
       name: "Libro de firmas",
-      categoryId: "CAT-04",
+      categoryId: "CAT-08",
       type: "physical",
       identityStatus: "confirmed",
       description: {
@@ -1286,7 +1286,7 @@ export const officialCatalog = {
       id: "fotolibro",
       slug: "fotolibro",
       name: "Fotolibro",
-      categoryId: "CAT-04",
+      categoryId: "CAT-08",
       type: "physical",
       identityStatus: "confirmed",
       description: {

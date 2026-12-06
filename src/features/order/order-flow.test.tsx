@@ -22,7 +22,14 @@ describe('Recorrido de pedido y cotización', () => {
     expect(
       category.getByRole('heading', { name: 'Decoración y complementos' }),
     ).toBeVisible()
-    expect(category.getAllByRole('article')).toHaveLength(1)
+    expect(category.getAllByRole('article')).toHaveLength(3)
+    expect(
+      category.getByRole('link', { name: /Libro de firmas/ }),
+    ).toHaveAttribute('href', '/catalogo/producto/libro-de-firmas')
+    expect(category.getByRole('link', { name: /Fotolibro/ })).toHaveAttribute(
+      'href',
+      '/catalogo/producto/fotolibro',
+    )
     fireEvent.click(category.getByRole('link', { name: /Buzón de regalo/ }))
     expect(router.state.location.pathname).toBe(
       '/catalogo/producto/buzon-de-regalo',

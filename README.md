@@ -14,7 +14,7 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V1.4 — Imágenes de categorías.** Las cinco categorías de Inicio muestran los WebP entregados por LCDD. Invitaciones digitales y Save the date comparten el mismo archivo. Las ilustraciones anteriores se preservan como recursos de trabajo fuera del build público. Inicio de escritorio reutiliza los dos banners en el hero y omite los bloques de presentación que esperan recursos gráficos.
 
-**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene ocho categorías, 49 productos físicos y cuatro servicios digitales. Buzón de regalo pertenece a Decoración y complementos y admite cotizaciones de 1 a 10 unidades. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
+**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene ocho categorías, 49 productos físicos y cuatro servicios digitales. Libro de firmas, Fotolibro y Buzón de regalo pertenecen a Decoración y complementos. Buzón de regalo admite cotizaciones de 1 a 10 unidades. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
 Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date y Estrellitas tienen tres fotos cada una. Invitaciones impresas tiene dos.
 

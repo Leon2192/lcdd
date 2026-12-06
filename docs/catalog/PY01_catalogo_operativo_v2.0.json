@@ -1217,7 +1217,7 @@
       "id": "libro-de-firmas",
       "slug": "libro-de-firmas",
       "name": "Libro de firmas",
-      "categoryId": "CAT-04",
+      "categoryId": "CAT-08",
       "type": "physical",
       "identityStatus": "confirmed",
       "description": {
@@ -1267,7 +1267,7 @@
       "id": "fotolibro",
       "slug": "fotolibro",
       "name": "Fotolibro",
-      "categoryId": "CAT-04",
+      "categoryId": "CAT-08",
       "type": "physical",
       "identityStatus": "confirmed",
       "description": {

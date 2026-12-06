@@ -120,7 +120,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([4, 6, 5, 10, 17, 8, 2, 1])
+    ).toEqual([4, 6, 5, 8, 17, 8, 2, 3])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
