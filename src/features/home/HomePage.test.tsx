@@ -148,13 +148,13 @@ describe('Home LCDD', () => {
       expect(svg).toHaveAttribute('focusable', 'false')
     }
   })
-  it('muestra las siete categorías oficiales con iconos y enlaces accesibles', () => {
+  it('muestra las ocho categorías oficiales con iconos y enlaces accesibles', () => {
     renderHome()
     const section = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
     })
     const links = within(section).getAllByRole('link')
-    expect(links).toHaveLength(7)
+    expect(links).toHaveLength(8)
     const icons = new Set(
       links.map((link) => {
         const icon = link.querySelector('svg')
@@ -162,7 +162,7 @@ describe('Home LCDD', () => {
         return icon?.querySelector('path')?.getAttribute('d')
       }),
     )
-    expect(icons.size).toBe(7)
+    expect(icons.size).toBe(8)
     expect(within(section).queryByRole('img')).not.toBeInTheDocument()
     expect(within(section).queryByText('Sin imagen')).not.toBeInTheDocument()
     for (const category of officialCatalog.categories) {

@@ -16,6 +16,67 @@ beforeEach(() => {
   vi.restoreAllMocks()
 })
 describe('Recorrido de pedido y cotización', () => {
+  it('mueve Buzón de regalo a Decoración y complementos y cotiza de 1 a 10 unidades', async () => {
+    const router = visit('/catalogo/categoria/decoracion-y-complementos')
+    const category = within(screen.getByRole('main'))
+    expect(
+      category.getByRole('heading', { name: 'Decoración y complementos' }),
+    ).toBeVisible()
+    expect(category.getAllByRole('article')).toHaveLength(1)
+    fireEvent.click(category.getByRole('link', { name: /Buzón de regalo/ }))
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/producto/buzon-de-regalo',
+    )
+    const selector = screen.getByRole('combobox', {
+      name: 'Cantidad de unidades',
+    })
+    expect(
+      within(selector)
+        .getAllByRole('option')
+        .slice(1)
+        .map((option) => option.textContent),
+    ).toEqual(Array.from({ length: 10 }, (_, index) => String(index + 1)))
+    expect(orderStore.getState().add('buzones-de-regalos', 11)).toBe('invalid')
+    fireEvent.change(selector, { target: { value: '1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
+    await act(() => router.navigate('/arma-tu-pedido'))
+    const quote = screen.getByRole('link', { name: 'Cotizar pedido' })
+    const message = () =>
+      new URL(quote.getAttribute('href') ?? '').searchParams.get('text')
+    expect(message()).toContain('Buzón de regalo — Cantidad de unidades: 1')
+    fireEvent.change(
+      screen.getByRole('combobox', { name: 'Cantidad para Buzón de regalo' }),
+      {
+        target: { value: '10' },
+      },
+    )
+    expect(message()).toContain('Buzón de regalo — Cantidad de unidades: 10')
+  })
+
+  it('conserva un Buzón de regalo guardado y pide ajustar cantidades mayores a diez', async () => {
+    orderStore.setState({
+      lines: [
+        { productId: 'buzones-de-regalos', kind: 'quantity', quantity: 20 },
+      ],
+    })
+    const router = visit('/catalogo/producto/buzones-de-regalos')
+    await screen.findByRole('heading', { name: 'Buzón de regalo', level: 1 })
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/producto/buzon-de-regalo',
+    )
+    await act(() => router.navigate('/arma-tu-pedido'))
+    const selector = screen.getByRole('combobox', {
+      name: 'Cantidad para Buzón de regalo',
+    })
+    expect(selector).toHaveValue('20')
+    expect(selector).toHaveAccessibleDescription(
+      'Elegí una cantidad del 1 al 10 para cotizar.',
+    )
+    expect(screen.queryByRole('link', { name: 'Cotizar pedido' })).toBeNull()
+    fireEvent.change(selector, { target: { value: '10' } })
+    expect(screen.getByRole('link', { name: 'Cotizar pedido' })).toBeVisible()
+  })
+
   it('orienta al catálogo con pedido vacío y evita cotización vacía', async () => {
     const router = visit('/cotizacion')
     await screen.findByRole(

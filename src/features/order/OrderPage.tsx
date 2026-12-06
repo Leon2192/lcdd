@@ -17,7 +17,7 @@ import { ProductRail } from '@/components/ui/ProductRail'
 import { getOrderLineKey } from './persistence'
 import { useOrder } from './use-order'
 import { selectOrderProducts, selectSuggestions } from './selectors'
-import { getLineLabel, getOrderQuantityRange } from './rules'
+import { getLineLabel, getOrderQuantityRange, isOrderQuantity } from './rules'
 import { OrderSummary } from './components/OrderSummary'
 import {
   OrderQuotation,
@@ -101,6 +101,12 @@ function OrderPageContent() {
                     ? `${product.name} · ${variantLabel}`
                     : product.name
                   const quantityLabel = `Cantidad para ${selectionLabel}`
+                  const quantityRange = getOrderQuantityRange(product)
+                  const quantityError =
+                    product.selection.maximumQuantity !== undefined &&
+                    !isOrderQuantity(product, line.quantity)
+                      ? `Elegí una cantidad del ${quantityRange.min} al ${quantityRange.max} para cotizar.`
+                      : undefined
                   const productPath =
                     line.variantId && product.variants.required
                       ? getProductPresentationPath(product, line.variantId)
@@ -171,7 +177,8 @@ function OrderPageContent() {
                           <QuantitySelector
                             label={quantityLabel}
                             value={line.quantity}
-                            {...getOrderQuantityRange(product)}
+                            {...quantityRange}
+                            {...(quantityError ? { error: quantityError } : {})}
                             onChange={updateLineQuantity}
                           />
                         ) : null}

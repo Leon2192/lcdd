@@ -40,7 +40,7 @@ describe('Integridad oficial', () => {
     expect(catalog).toEqual(operative)
     expect(original.products).toHaveLength(14)
     expect(catalog.products).toHaveLength(53)
-    expect(catalog.categories).toHaveLength(7)
+    expect(catalog.categories).toHaveLength(8)
     expect(new Set(catalog.products.map((product) => product.id)).size).toBe(53)
     expect(new Set(catalog.products.map((product) => product.slug)).size).toBe(
       53,
@@ -120,7 +120,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([4, 6, 5, 10, 18, 8, 2])
+    ).toEqual([4, 6, 5, 10, 17, 8, 2, 1])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -176,7 +176,7 @@ describe('Catálogo y categorías', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const modal = main.getByRole('dialog', { name: 'Filtrar catálogo' })
     const filter = within(modal)
-    expect(filter.getAllByRole('checkbox')).toHaveLength(7)
+    expect(filter.getAllByRole('checkbox')).toHaveLength(8)
     fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
     fireEvent.keyDown(modal, { key: 'Escape' })
     expect(main.queryByRole('dialog')).not.toBeInTheDocument()
@@ -226,7 +226,7 @@ describe('Catálogo y categorías', () => {
       }),
     ).not.toBeInTheDocument()
   })
-  it('muestra los productos de la categoría abierta y enlaza las otras seis al final', () => {
+  it('muestra los productos de la categoría abierta y enlaza las otras siete al final', () => {
     const router = visit('/')
     const categories = within(
       screen.getByRole('region', {
@@ -306,7 +306,7 @@ describe('Catálogo y categorías', () => {
   it('muestra el listado completo de souvenirs aunque llegue un parámetro de búsqueda anterior', () => {
     visit('/catalogo/categoria/souvenirs-personalizados?q=abanicos')
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(17)
   })
   it('ofrece Papelería completa como consulta personalizada sin agregar productos al pedido', () => {
     visit('/catalogo/categoria/papeleria-y-detalles-de-mesa')
@@ -409,9 +409,10 @@ describe('Fichas oficiales', () => {
         if (!(selector instanceof HTMLSelectElement))
           throw new Error('Falta el selector de cantidades')
         const options = Array.from(selector.options)
-        const carteleria = product.categoryId === 'CAT-03'
-        expect(options[1]).toHaveTextContent(carteleria ? /^1$/ : /^10$/)
-        expect(options.at(-1)).toHaveTextContent(carteleria ? /^10$/ : /^200$/)
+        const smallRange =
+          product.categoryId === 'CAT-03' || product.id === 'buzones-de-regalos'
+        expect(options[1]).toHaveTextContent(smallRange ? /^1$/ : /^10$/)
+        expect(options.at(-1)).toHaveTextContent(smallRange ? /^10$/ : /^200$/)
       } else {
         expect(screen.getByText('Servicio digital')).toBeVisible()
         expect(screen.queryByRole('spinbutton')).toBeNull()

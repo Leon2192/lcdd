@@ -1,13 +1,25 @@
 import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import type { Product } from '@/data/catalog/types'
-export function getOrderQuantityRange(product: Pick<Product, 'categoryId'>) {
-  return product.categoryId === 'CAT-03'
-    ? { min: 1, max: 10 }
-    : { min: 10, max: 200 }
+export function getOrderQuantityRange(
+  product: Pick<Product, 'categoryId' | 'selection'>,
+) {
+  const fallback =
+    product.categoryId === 'CAT-03'
+      ? { min: 1, max: 10 }
+      : { min: 10, max: 200 }
+  const { minimumQuantity, minimumQuantityStatus, maximumQuantity } =
+    product.selection
+  return {
+    min:
+      minimumQuantityStatus === 'confirmed'
+        ? (minimumQuantity ?? fallback.min)
+        : fallback.min,
+    max: maximumQuantity ?? fallback.max,
+  }
 }
 
 export function isOrderQuantity(
-  product: Pick<Product, 'categoryId'>,
+  product: Pick<Product, 'categoryId' | 'selection'>,
   quantity: number | null,
 ): quantity is number {
   const { min, max } = getOrderQuantityRange(product)

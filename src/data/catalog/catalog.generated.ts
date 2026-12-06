@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "9e8f74ff31f944086520c89fdc41c01ed32896e5586bddc58d1c898fa83b5849";
+  "4995693c3f5a551ac2fc83ccaae56807edffc895f1fc40abf70538d1c1801191";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -52,6 +52,12 @@ export const officialCatalog = {
       id: "CAT-07",
       slug: "kits-para-eventos",
       name: "Kits",
+      status: "confirmed",
+    },
+    {
+      id: "CAT-08",
+      slug: "decoracion-y-complementos",
+      name: "Decoración y complementos",
       status: "confirmed",
     },
   ],
@@ -2198,9 +2204,9 @@ export const officialCatalog = {
     },
     {
       id: "buzones-de-regalos",
-      slug: "buzones-de-regalos",
-      name: "Buzones de regalos",
-      categoryId: "CAT-05",
+      slug: "buzon-de-regalo",
+      name: "Buzón de regalo",
+      categoryId: "CAT-08",
       type: "physical",
       identityStatus: "confirmed",
       description: {
@@ -2226,8 +2232,9 @@ export const officialCatalog = {
         mode: "quantity",
         label: "Cantidad de unidades",
         status: "confirmed",
-        minimumQuantity: null,
-        minimumQuantityStatus: "pending",
+        minimumQuantity: 1,
+        minimumQuantityStatus: "confirmed",
+        maximumQuantity: 10,
       },
       relatedProducts: {
         ids: [],

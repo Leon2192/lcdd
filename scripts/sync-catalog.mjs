@@ -14,7 +14,7 @@ const text = await readFile(source, 'utf8')
 const data = JSON.parse(text)
 assert.equal(data.schemaVersion, '2.0', 'Versión del modelo de catálogo')
 assert.equal(data.products.length, 53, 'Cantidad de productos autorizados')
-assert.equal(data.categories.length, 7, 'Cantidad de categorías autorizadas')
+assert.equal(data.categories.length, 8, 'Cantidad de categorías autorizadas')
 for (const list of [data.categories, data.products]) {
   for (const key of ['id', 'slug', 'name']) {
     assert.equal(
@@ -32,7 +32,16 @@ const ids = new Set(data.products.map(({ id }) => id))
 const categories = new Set(data.categories.map(({ id }) => id))
 assert.deepEqual(
   [...categories],
-  ['CAT-01', 'CAT-02', 'CAT-03', 'CAT-04', 'CAT-05', 'CAT-06', 'CAT-07'],
+  [
+    'CAT-01',
+    'CAT-02',
+    'CAT-03',
+    'CAT-04',
+    'CAT-05',
+    'CAT-06',
+    'CAT-07',
+    'CAT-08',
+  ],
 )
 assert.deepEqual(
   [...categories].map((id) =>
@@ -48,9 +57,10 @@ assert.deepEqual(
     [6, 0],
     [5, 0],
     [9, 1],
-    [18, 0],
+    [17, 0],
     [8, 0],
     [2, 0],
+    [1, 0],
   ],
   'Distribución oficial de físicos y digitales',
 )
@@ -72,7 +82,7 @@ assert.deepEqual(data.commercialGroupings, [
   },
 ])
 assert(!ids.has('papeleria-completa'))
-// Huella del mapa oficial de identidades V2.0 en orden de presentación.
+// Huella del mapa vigente de identidades en orden de presentación.
 const identityMap = [
   data.categories.map(({ id, name, slug }) => [id, name, slug]),
   data.products.map(({ id, name, slug, categoryId, type, commercialId }) => [
@@ -86,8 +96,8 @@ const identityMap = [
 ]
 assert.equal(
   createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
-  '2034823e3d24b98fa68faf92dbbb167c0f321595dce93c58b7e085b64396c366',
-  'Las identidades del catálogo deben coincidir con el mapa oficial V2.0',
+  '0699b4ded9994f8656007acc343c663414558f2a84c62492fbce84a6a4dd376f',
+  'Las identidades del catálogo deben coincidir con el mapa vigente',
 )
 const approvedVariants = new Map([
   ['P-001', ['bolsa', 'pillow', 'craft']],
@@ -107,6 +117,18 @@ for (const product of data.products) {
   )
   if (product.type === 'digital')
     assert.equal(product.selection.minimumQuantity, null)
+  const { minimumQuantity, minimumQuantityStatus, maximumQuantity } =
+    product.selection
+  if (maximumQuantity !== undefined)
+    assert(
+      product.type === 'physical' &&
+        minimumQuantityStatus === 'confirmed' &&
+        Number.isSafeInteger(minimumQuantity) &&
+        minimumQuantity > 0 &&
+        Number.isSafeInteger(maximumQuantity) &&
+        maximumQuantity >= minimumQuantity,
+      `Rango de cantidades inválido: ${product.id}`,
+    )
   assert.equal(
     product.commercialId,
     commercialIds.includes(product.id) ? product.id : undefined,
@@ -182,7 +204,7 @@ if (process.argv.includes('--check')) {
     'Catálogo derivado desactualizado: ejecutar npm run catalog:sync y revisar cambios',
   )
   console.log(
-    'Catálogo sincronizado: siete categorías, 49 productos físicos y cuatro servicios digitales.',
+    'Catálogo sincronizado: ocho categorías, 49 productos físicos y cuatro servicios digitales.',
   )
 } else {
   await writeFile(target, output)

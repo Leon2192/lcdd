@@ -54,6 +54,7 @@ export type Product = {
     readonly status: ValidationStatus
     readonly minimumQuantity: number | null
     readonly minimumQuantityStatus: ValidationStatus | 'not_applicable_proposed'
+    readonly maximumQuantity?: number
   }
   readonly relatedProducts: {
     readonly ids: readonly string[]

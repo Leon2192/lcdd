@@ -29,7 +29,7 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   if (pathname === '/catalogo')
     return page(
       'Catálogo',
-      'Explorá las siete categorías de productos y servicios de LCDD para preparar tu solicitud de cotización.',
+      'Explorá las categorías de productos y servicios de LCDD para preparar tu solicitud de cotización.',
     )
   if (pathname === '/arma-tu-pedido')
     return page(

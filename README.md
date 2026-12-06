@@ -14,7 +14,7 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V1.4 — Imágenes de categorías.** Las cinco categorías de Inicio muestran los WebP entregados por LCDD. Invitaciones digitales y Save the date comparten el mismo archivo. Las ilustraciones anteriores se preservan como recursos de trabajo fuera del build público. Inicio de escritorio reutiliza los dos banners en el hero y omite los bloques de presentación que esperan recursos gráficos.
 
-**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
+**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene ocho categorías, 49 productos físicos y cuatro servicios digitales. Buzón de regalo pertenece a Decoración y complementos y admite cotizaciones de 1 a 10 unidades. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
 Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date y Estrellitas tienen tres fotos cada una. Invitaciones impresas tiene dos.
 
@@ -68,7 +68,7 @@ La variable de producción se aplica cuando la integración vuelve a montarse. L
 
 Arquitectura Feature-Based, TypeScript estricto y alias `@/`. [Decisiones y estructura](docs/arquitectura.md). Los datos institucionales están centralizados en `src/config/site.ts`; navegación en `src/config/navigation.ts`.
 
-Hay Home completa en `/`, catálogo funcional, siete categorías y 53 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. Las imágenes sin recurso aprobado usan el placeholder «Sin imagen».
+Hay Home completa en `/`, catálogo funcional, ocho categorías y 53 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. Las imágenes sin recurso aprobado usan el placeholder «Sin imagen».
 
 React Router, Tailwind, Vitest, Testing Library y Prettier están instalados y configurados. La base de Fase 02 aporta 18 componentes UI y tokens. Fase 03 agrega Home modular, carrusel horizontal y pruebas de estructura y comportamiento. Fase 05 agrega Zustand, LocalStorage, React Hook Form y Zod: pedido, formulario candidato y mensaje revisable. TypeScript y npm run check satisfactorios, 220 pruebas; ver informe de Fase 06.
 
@@ -90,7 +90,7 @@ Cormorant Garamond Variable y DM Sans Variable 5.3.0 se distribuyen localmente c
 
 ## Home y revisión manual
 
-La Home reproduce la estructura de UI-01 con Hero, propuesta de valor, siete categorías oficiales, destacados, inspiración, Nosotros, Profesionales, cómo funciona, eventos mobile, CTAs, contacto y footer. Las imágenes actuales se sirven desde recursos locales y sus orígenes se registran en `src/config/image-attribution.ts`. Los espacios sin recurso muestran «Sin imagen».
+La Home reproduce la estructura de UI-01 con Hero, propuesta de valor, ocho categorías oficiales, destacados, inspiración, Nosotros, Profesionales, cómo funciona, eventos mobile, CTAs, contacto y footer. Las imágenes actuales se sirven desde recursos locales y sus orígenes se registran en `src/config/image-attribution.ts`. Los espacios sin recurso muestran «Sin imagen».
 
 La selección de demostración está centralizada en `src/features/home/home-content.ts`. Las identidades proceden de Productos y se verifican contra su JSON oficial. Tarjetas QR y Carpa QR corresponden a P-011. Álbum QR se cotiza como servicio independiente. Los enlaces de productos y categorías llegan al catálogo funcional de Fase 04. Los CTA de pedido llevan a la selección funcional de Fase 05.
 

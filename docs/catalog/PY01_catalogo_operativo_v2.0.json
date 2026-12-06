@@ -47,6 +47,12 @@
       "slug": "kits-para-eventos",
       "name": "Kits",
       "status": "confirmed"
+    },
+    {
+      "id": "CAT-08",
+      "slug": "decoracion-y-complementos",
+      "name": "Decoración y complementos",
+      "status": "confirmed"
     }
   ],
   "products": [
@@ -2174,9 +2180,9 @@
     },
     {
       "id": "buzones-de-regalos",
-      "slug": "buzones-de-regalos",
-      "name": "Buzones de regalos",
-      "categoryId": "CAT-05",
+      "slug": "buzon-de-regalo",
+      "name": "Buzón de regalo",
+      "categoryId": "CAT-08",
       "type": "physical",
       "identityStatus": "confirmed",
       "description": {
@@ -2202,8 +2208,9 @@
         "mode": "quantity",
         "label": "Cantidad de unidades",
         "status": "confirmed",
-        "minimumQuantity": null,
-        "minimumQuantityStatus": "pending"
+        "minimumQuantity": 1,
+        "minimumQuantityStatus": "confirmed",
+        "maximumQuantity": 10
       },
       "relatedProducts": {
         "ids": [],

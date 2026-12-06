@@ -2,7 +2,12 @@ import { getProduct, getProductVariant } from '@/data/catalog/catalog'
 import { formatEventDate } from '@/lib/event-date'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
 export { encodeWhatsAppUrl, getValidatedWhatsAppUrl } from '@/lib/whatsapp'
-import { reconcileOrder, orderEnvelope, getLineLabel } from '@/features/order'
+import {
+  reconcileOrder,
+  orderEnvelope,
+  getLineLabel,
+  isOrderQuantity,
+} from '@/features/order'
 import type { OrderLine } from '@/features/order'
 import { emptyQuotation, quotationSchema } from './schema'
 import type { QuotationData } from './schema'
@@ -24,6 +29,11 @@ export function generateQuotationMessage(
     .map((line) => {
       const product = getProduct(line.productId)
       if (!product) throw new Error('Producto inexistente')
+      if (
+        product.selection.maximumQuantity !== undefined &&
+        !isOrderQuantity(product, line.quantity)
+      )
+        throw new Error(`Revisá la cantidad de ${product.name}.`)
       return `- ${product.name} — ${getLineLabel(product.id, line.quantity, line.variantId)}`
     })
     .join('\n')
