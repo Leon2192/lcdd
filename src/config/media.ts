@@ -184,6 +184,34 @@ export const visualAssets: {
     },
   },
   products: {
+    'tic-tac': [
+      {
+        src: '/media/products/tic-tac-personalizado.jpeg',
+        alt: 'Dos cajitas transparentes de Tic Tac blancos con etiquetas verdes personalizadas',
+        width: 1024,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'coronitas-con-bombones': [
+      {
+        src: '/media/products/coronitas-rosadas.jpeg',
+        alt: 'Tres coronitas rosadas con bombones y etiquetas redondas personalizadas',
+        width: 1536,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+      {
+        src: '/media/products/coronitas-verdes.jpeg',
+        alt: 'Dos coronitas transparentes con bombones verdes y etiquetas personalizadas',
+        width: 1536,
+        height: 1024,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     perfuminas: [
       {
         src: '/media/products/perfuminas-personalizadas.jpeg',

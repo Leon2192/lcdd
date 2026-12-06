@@ -115,6 +115,7 @@ describe('Integridad oficial', () => {
       'menus',
       'scrunchies',
       'mini-champagne',
+      'tic-tac',
     ])
     const gallerySizes = new Map([
       ['P-001', 3],
@@ -122,6 +123,7 @@ describe('Integridad oficial', () => {
       ['P-007', 3],
       ['P-014', 3],
       ['invitaciones-impresas', 2],
+      ['coronitas-con-bombones', 2],
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
