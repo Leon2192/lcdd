@@ -7,7 +7,7 @@ export const featuredSelection: {
   productIds: readonly ProductId[]
 } = {
   status: 'demonstration',
-  productIds: ['P-003', 'P-004', 'P-002', 'P-005', 'P-009'],
+  productIds: ['P-003', 'P-004', 'album-qr', 'P-005', 'P-009'],
 }
 export const featuredProducts = featuredSelection.productIds.map((id) => {
   const product = productIdentities.find((item) => item.id === id)

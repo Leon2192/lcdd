@@ -319,7 +319,7 @@ describe('Recorrido de pedido y cotización', () => {
     expect(message).toContain(
       'Carteles de bienvenida — Cantidad de unidades: 10',
     )
-    expect(message).toContain('Álbum QR — Servicio digital')
+    expect(message).toContain('Álbum digital QR — Servicio digital')
     expect(message).toContain('Nombre: Alex')
     expect(message).toContain('Localidad: Córdoba')
     const stored = localStorage.getItem(ORDER_STORAGE_KEY)

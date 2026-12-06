@@ -53,10 +53,10 @@ assert.deepEqual(
     ),
   ),
   [
-    [1, 3],
+    [1, 4],
     [6, 0],
     [5, 0],
-    [6, 1],
+    [6, 0],
     [17, 0],
     [9, 0],
     [2, 0],
@@ -96,7 +96,7 @@ const identityMap = [
 ]
 assert.equal(
   createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
-  '7287d9ef6fd1928a63db47934df21f5cb0002bca3e03ae9fb99d883c94adfaa5',
+  'c1d2c75bb2547144195caca2aaa7f2ad1cec823384e741f8a2957c302a129fa8',
   'Las identidades del catálogo deben coincidir con el mapa vigente',
 )
 const approvedVariants = new Map([

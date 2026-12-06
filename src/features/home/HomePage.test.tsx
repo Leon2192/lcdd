@@ -186,7 +186,7 @@ describe('Home LCDD', () => {
     expect(featuredProducts.map((product) => product.id)).toEqual([
       'P-003',
       'P-004',
-      'P-002',
+      'album-qr',
       'P-005',
       'P-009',
     ])
@@ -223,9 +223,9 @@ describe('Home LCDD', () => {
     })
     expect(
       within(featured).getByRole('img', {
-        name: /Bandeja con artículos de baño/,
+        name: /Tarjeta de álbum digital con corazones rojos/,
       }),
-    ).toHaveAttribute('src', '/media/products/kit-de-bano-personalizado.jpeg')
+    ).toHaveAttribute('src', '/media/products/album-digital-qr.jpeg')
     expect(
       within(featured).getByRole('img', { name: /Vasos blancos con sorbete/ }),
     ).toHaveAttribute(
@@ -401,7 +401,7 @@ describe('Inicio comercial en mobile', () => {
       ['Diarios personalizados', 'p-006-diarios-personalizados'],
       ['Vasos personalizados', 'p-003-vasos-personalizados'],
       ['Difusores de auto', 'difusores-de-auto'],
-      ['Kits de baño', 'p-002-kits-de-bano'],
+      ['Álbum digital QR', 'album-digital-qr'],
       ['Save the date', 'p-014-save-the-date'],
     ]
     expect(

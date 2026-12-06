@@ -17,7 +17,7 @@ const mobileFeaturedIds = [
   'P-006',
   'P-003',
   'difusores-de-auto',
-  'P-002',
+  'album-qr',
   'P-014',
 ] as const satisfies readonly ProductId[]
 

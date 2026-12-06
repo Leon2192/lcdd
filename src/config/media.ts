@@ -184,6 +184,16 @@ export const visualAssets: {
     },
   },
   products: {
+    'album-qr': [
+      {
+        src: '/media/products/album-digital-qr.jpeg',
+        alt: 'Tarjeta de álbum digital con corazones rojos y un diseño de código QR',
+        width: 1135,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'tic-tac': [
       {
         src: '/media/products/tic-tac-personalizado.jpeg',

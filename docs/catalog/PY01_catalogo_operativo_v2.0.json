@@ -1064,9 +1064,9 @@
     },
     {
       "id": "album-qr",
-      "slug": "album-qr",
-      "name": "Álbum QR",
-      "categoryId": "CAT-04",
+      "slug": "album-digital-qr",
+      "name": "Álbum digital QR",
+      "categoryId": "CAT-01",
       "type": "digital",
       "identityStatus": "confirmed",
       "description": {

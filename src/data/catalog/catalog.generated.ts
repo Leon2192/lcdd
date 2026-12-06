@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "ca16045187d417989e3dde4b9bddd1fd0b4c66354ed1289a097cff07ace7f8f8";
+  "e463e173f9c7b69ef9d9e23cd46ffdc35272776c7046add1a5ba7bc6486fc2be";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -1082,9 +1082,9 @@ export const officialCatalog = {
     },
     {
       id: "album-qr",
-      slug: "album-qr",
-      name: "Álbum QR",
-      categoryId: "CAT-04",
+      slug: "album-digital-qr",
+      name: "Álbum digital QR",
+      categoryId: "CAT-01",
       type: "digital",
       identityStatus: "confirmed",
       description: {

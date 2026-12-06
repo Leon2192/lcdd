@@ -125,6 +125,7 @@ describe('Integridad oficial', () => {
       'scrunchies',
       'mini-champagne',
       'tic-tac',
+      'album-qr',
     ])
     const gallerySizes = new Map([
       ['P-001', 3],
@@ -136,7 +137,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([4, 6, 5, 7, 17, 9, 2, 3])
+    ).toEqual([5, 6, 5, 6, 17, 9, 2, 3])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -672,7 +673,7 @@ describe('Fichas oficiales', () => {
       )
     },
   )
-  it('ofrece cantidad de tarjetas físicas y conserva el Álbum QR como servicio independiente', () => {
+  it('ofrece cantidad de tarjetas físicas y conserva el Álbum digital QR como servicio independiente', () => {
     visit('/catalogo/producto/p-011-carpa-qr')
     expect(
       screen.getByRole('combobox', { name: 'Cantidad de tarjetas' }),
@@ -685,6 +686,32 @@ describe('Fichas oficiales', () => {
     ).toBeVisible()
     expect(getProduct('P-011')?.type).toBe('physical')
     expect(getProduct('album-qr')?.type).toBe('digital')
+  })
+  it('muestra el Álbum digital QR en Invitaciones y conserva el enlace anterior', async () => {
+    const router = visit('/catalogo/producto/album-qr')
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Álbum digital QR',
+      }),
+    ).toBeVisible()
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/producto/album-digital-qr',
+    )
+    const breadcrumb = within(
+      screen.getByRole('navigation', { name: 'Ruta de navegación' }),
+    )
+    expect(
+      breadcrumb.getByRole('link', { name: 'Invitaciones' }),
+    ).toHaveAttribute('href', '/catalogo/categoria/invitaciones')
+    const gallery = within(
+      screen.getByRole('region', { name: 'Galería de Álbum digital QR' }),
+    )
+    expect(gallery.getByRole('img')).toHaveAttribute(
+      'src',
+      '/media/products/album-digital-qr.jpeg',
+    )
+    expect(screen.getByText('Servicio digital')).toBeVisible()
   })
   it('abre la ficha desde el encabezado sin desplazar la página al enfocar el título', async () => {
     visit('/catalogo?categoria=kits-para-eventos')
