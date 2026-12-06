@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "2c2a5feb15ea10cc8ebc229b0c1fad0eec08f6409c66f2131ede1df755a6af2c";
+  "1fd9ef5bf09d3d5b1165bf4a6efbcc78df051bed2bfbbbc0ba381a4cc34d0812";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -980,9 +980,9 @@ export const officialCatalog = {
     },
     {
       id: "tarjetas-de-agradecimiento",
-      slug: "tarjetas-de-agradecimiento",
-      name: "Tarjetas de agradecimiento",
-      categoryId: "CAT-04",
+      slug: "tarjeta-de-agradecimiento-con-bombon",
+      name: "Tarjeta de agradecimiento con bombón",
+      categoryId: "CAT-06",
       type: "physical",
       identityStatus: "confirmed",
       description: {

@@ -120,7 +120,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([4, 6, 5, 8, 17, 8, 2, 3])
+    ).toEqual([4, 6, 5, 7, 17, 9, 2, 3])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -426,6 +426,26 @@ describe('Fichas oficiales', () => {
       ).toHaveTextContent(product.name)
     },
   )
+  it('ubica la Tarjeta de agradecimiento con bombón en Souvenirs dulces y conserva su enlace anterior', async () => {
+    const router = visit('/catalogo/producto/tarjetas-de-agradecimiento')
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Tarjeta de agradecimiento con bombón',
+      }),
+    ).toBeVisible()
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/producto/tarjeta-de-agradecimiento-con-bombon',
+    )
+    const breadcrumbs = within(
+      screen.getByRole('navigation', { name: 'Ruta de navegación' }),
+    )
+    expect(
+      breadcrumbs.getByRole('link', { name: 'Souvenirs dulces' }),
+    ).toHaveAttribute('href', '/catalogo/categoria/souvenirs-dulces')
+    expect(getProduct('tarjetas-con-bombon')?.name).toBe('Tarjetas con bombón')
+  })
+
   it('redirige enlaces antiguos por ID a la URL legible', async () => {
     const product = catalog.products[0]
     if (!product) throw new Error('Sin productos')

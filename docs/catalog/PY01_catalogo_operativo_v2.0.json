@@ -963,9 +963,9 @@
     },
     {
       "id": "tarjetas-de-agradecimiento",
-      "slug": "tarjetas-de-agradecimiento",
-      "name": "Tarjetas de agradecimiento",
-      "categoryId": "CAT-04",
+      "slug": "tarjeta-de-agradecimiento-con-bombon",
+      "name": "Tarjeta de agradecimiento con bombón",
+      "categoryId": "CAT-06",
       "type": "physical",
       "identityStatus": "confirmed",
       "description": {
