@@ -110,6 +110,11 @@ describe('Integridad oficial', () => {
       'tarjetas-con-bombon',
       'cajitas-o-bolsitas-con-dulces',
       'chocolatines',
+      'perfuminas',
+      'burbujeros',
+      'menus',
+      'scrunchies',
+      'mini-champagne',
     ])
     const gallerySizes = new Map([
       ['P-001', 3],

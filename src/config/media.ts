@@ -184,6 +184,56 @@ export const visualAssets: {
     },
   },
   products: {
+    perfuminas: [
+      {
+        src: '/media/products/perfuminas-personalizadas.jpeg',
+        alt: 'Frascos con atomizador y etiquetas florales personalizadas',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    burbujeros: [
+      {
+        src: '/media/products/burbujeros-personalizados.jpeg',
+        alt: 'Tres burbujeros transparentes con tapas de corazón y etiquetas verdes',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    menus: [
+      {
+        src: '/media/products/menu-personalizado.jpeg',
+        alt: 'Menú impreso con motivos botánicos sobre un plato blanco',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    scrunchies: [
+      {
+        src: '/media/products/scrunchie-personalizado.jpeg',
+        alt: 'Scrunchie rosado junto a una tarjeta con forma de anillo',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'mini-champagne': [
+      {
+        src: '/media/products/mini-champagne-personalizado.jpeg',
+        alt: 'Botellitas con envoltorio rosado y etiquetas de despedida personalizadas',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     conos: [
       {
         src: '/media/products/conos-personalizados.jpeg',
