@@ -16,6 +16,8 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
+Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date tiene cuatro fotos, e Invitaciones impresas y Estrellitas tienen tres cada una.
+
 ## Entorno
 
 Windows + WSL2, Ubuntu 24.04, Node 24, npm 11 y VS Code. Trabajar desde `~/projects/lcdd-web` en Ubuntu. `engines` exige Node 24/npm 11.
@@ -74,7 +76,7 @@ No se usan Git, servicios de backend, autenticación, pagos, checkout, hosting n
 
 ## Entrega local V1.0
 
-Extraer `LCDD_Web_V1.0.zip`, abrir la carpeta `lcdd-web` en WSL y ejecutar `nvm use`, `npm ci`, `npm run dev`. Node 24/npm 11. No incluye node_modules ni dist: se regeneran con instalación/build. `npm run check` informa tiempos por control y comprueba catálogo/TypeScript dentro del build, sin duplicarlos. No contiene repositorios ni credenciales.
+Extraer `LCDD_Web_V1.0.zip`, abrir la carpeta `lcdd-web` en WSL y ejecutar `nvm use 24`, `npm ci`, `npm run dev`. Se usa Node 24 con npm 11. La instalación genera `node_modules` y la compilación genera `dist`. `npm run check` informa tiempos por control y comprueba el catálogo y TypeScript dentro del build.
 
 Para reemplazar imágenes y textos consultar [guía breve](docs/REPLACE_RESOURCES.md) y [25 piezas esperados](pending-assets/EXPECTED_FILES.csv). Los informes anteriores registran estados históricos; la autorización actual permite este cierre y su ZIP, sin habilitar publicación.
 

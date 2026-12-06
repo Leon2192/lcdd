@@ -29,29 +29,37 @@ export function ProductGallery({
         <MediaPlaceholder />
       )}
       {images.length > 1 && (
-        <div
-          className="catalog-thumbnails"
-          role="group"
-          aria-label="Elegir fotografía"
-        >
-          {images.map((item, i) => (
-            <button
-              key={item.src}
-              type="button"
-              aria-label={`Ver fotografía ${i + 1} de ${name}`}
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-            >
-              <img
-                src={item.src}
-                alt=""
-                width="72"
-                height="90"
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-          ))}
+        <div className="catalog-gallery-picker">
+          <div className="catalog-gallery-caption">
+            <span>Elegí una foto</span>
+            <span role="status">
+              Foto {index + 1} de {images.length}
+            </span>
+          </div>
+          <div
+            className="catalog-thumbnails"
+            role="group"
+            aria-label="Elegí una foto"
+          >
+            {images.map((item, i) => (
+              <button
+                key={item.src}
+                type="button"
+                aria-label={`Ver fotografía ${i + 1} de ${name}`}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+              >
+                <img
+                  src={item.src}
+                  alt=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </section>

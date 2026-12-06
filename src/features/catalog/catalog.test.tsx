@@ -111,9 +111,12 @@ describe('Integridad oficial', () => {
       'cajitas-o-bolsitas-con-dulces',
       'chocolatines',
     ])
-    const presentationGallerySizes = new Map([
+    const gallerySizes = new Map([
       ['P-001', 3],
       ['P-004', 2],
+      ['P-007', 3],
+      ['P-014', 4],
+      ['invitaciones-impresas', 3],
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
@@ -123,7 +126,7 @@ describe('Integridad oficial', () => {
         product.relatedProducts.ids,
       )
       expect(getProductMedia(product)).toHaveLength(
-        presentationGallerySizes.get(product.id) ??
+        gallerySizes.get(product.id) ??
           Number(
             Boolean(product.commercialId) ||
               additionalProductsWithImages.has(product.id),
@@ -553,6 +556,45 @@ describe('Fichas oficiales', () => {
       'src',
       '/media/products/abanicos-personalizados.webp',
     )
+  })
+  it('muestra las fotos extra en la ficha y oculta el selector en productos con una sola foto', async () => {
+    const user = userEvent.setup()
+    const router = visit('/catalogo/producto/p-014-save-the-date')
+    const gallery = within(
+      screen.getByRole('region', { name: 'Galería de Save the date' }),
+    )
+    const thumbnails = within(
+      gallery.getByRole('group', { name: 'Elegí una foto' }),
+    )
+    const first = thumbnails.getByRole('button', {
+      name: 'Ver fotografía 1 de Save the date',
+    })
+    const last = thumbnails.getByRole('button', {
+      name: 'Ver fotografía 4 de Save the date',
+    })
+    expect(thumbnails.getAllByRole('button')).toHaveLength(4)
+    expect(first).toHaveAttribute('aria-pressed', 'true')
+    expect(gallery.getByRole('status')).toHaveTextContent('Foto 1 de 4')
+
+    await user.click(last)
+    expect(gallery.getByRole('img')).toHaveAttribute(
+      'src',
+      '/media/products/save-the-date-tipografia-negra.jpeg',
+    )
+    expect(first).toHaveAttribute('aria-pressed', 'false')
+    expect(last).toHaveAttribute('aria-pressed', 'true')
+    expect(gallery.getByRole('status')).toHaveTextContent('Foto 4 de 4')
+
+    await act(() => router.navigate('/catalogo/producto/encendedores'))
+    const single = within(
+      screen.getByRole('region', { name: 'Galería de Encendedores' }),
+    )
+    expect(single.getByRole('img')).toHaveAttribute(
+      'src',
+      '/media/products/encendedores-personalizados.jpeg',
+    )
+    expect(single.queryByRole('group')).not.toBeInTheDocument()
+    expect(single.queryByRole('status')).not.toBeInTheDocument()
   })
   it('ofrece cantidad de tarjetas físicas y conserva el Álbum QR como servicio independiente', () => {
     visit('/catalogo/producto/p-011-carpa-qr')
