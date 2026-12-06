@@ -115,8 +115,8 @@ describe('Integridad oficial', () => {
       ['P-001', 3],
       ['P-004', 2],
       ['P-007', 3],
-      ['P-014', 4],
-      ['invitaciones-impresas', 3],
+      ['P-014', 3],
+      ['invitaciones-impresas', 2],
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
@@ -516,7 +516,7 @@ describe('Fichas oficiales', () => {
     const product = getProduct('P-014')
     if (!product) throw new Error('Falta Save the date')
     const path = getProductPath(product)
-    const source = '/media/products/save-the-date-floral.jpeg'
+    const source = '/media/products/save-the-date-botanico.jpeg'
     const router = visit('/catalogo?categoria=invitaciones')
     const card = within(screen.getByRole('main')).getByRole('link', {
       name: /Save the date/,
@@ -529,7 +529,7 @@ describe('Fichas oficiales', () => {
     )
     const image = gallery.getByRole('img')
     expect(image).toHaveAttribute('src', source)
-    expect(image).toHaveAttribute('width', '1047')
+    expect(image).toHaveAttribute('width', '1135')
     expect(image).toHaveAttribute('height', '1600')
     fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
     await act(() => router.navigate('/arma-tu-pedido'))
@@ -570,11 +570,11 @@ describe('Fichas oficiales', () => {
       name: 'Ver fotografía 1 de Save the date',
     })
     const last = thumbnails.getByRole('button', {
-      name: 'Ver fotografía 4 de Save the date',
+      name: 'Ver fotografía 3 de Save the date',
     })
-    expect(thumbnails.getAllByRole('button')).toHaveLength(4)
+    expect(thumbnails.getAllByRole('button')).toHaveLength(3)
     expect(first).toHaveAttribute('aria-pressed', 'true')
-    expect(gallery.getByRole('status')).toHaveTextContent('Foto 1 de 4')
+    expect(gallery.getByRole('status')).toHaveTextContent('Foto 1 de 3')
 
     await user.click(last)
     expect(gallery.getByRole('img')).toHaveAttribute(
@@ -583,7 +583,7 @@ describe('Fichas oficiales', () => {
     )
     expect(first).toHaveAttribute('aria-pressed', 'false')
     expect(last).toHaveAttribute('aria-pressed', 'true')
-    expect(gallery.getByRole('status')).toHaveTextContent('Foto 4 de 4')
+    expect(gallery.getByRole('status')).toHaveTextContent('Foto 3 de 3')
 
     await act(() => router.navigate('/catalogo/producto/encendedores'))
     const single = within(
@@ -596,6 +596,44 @@ describe('Fichas oficiales', () => {
     expect(single.queryByRole('group')).not.toBeInTheDocument()
     expect(single.queryByRole('status')).not.toBeInTheDocument()
   })
+  it.each([
+    {
+      slug: 'p-007-estrellitas',
+      name: 'Estrellitas',
+      cover: 'estrellitas-personalizadas-mariposas.jpeg',
+      second: 'estrellitas-personalizadas.jpeg',
+      count: 3,
+    },
+    {
+      slug: 'invitaciones-impresas',
+      name: 'Invitaciones impresas',
+      cover: 'invitaciones-impresas-sellos-azules.jpeg',
+      second: 'invitaciones-impresas-sobre-azul.jpeg',
+      count: 2,
+    },
+  ])(
+    'muestra la portada elegida de $name y permite ver la segunda foto',
+    ({ slug, name, cover, second, count }) => {
+      visit(`/catalogo/producto/${slug}`)
+      const gallery = within(
+        screen.getByRole('region', { name: `Galería de ${name}` }),
+      )
+      expect(gallery.getByRole('img')).toHaveAttribute(
+        'src',
+        `/media/products/${cover}`,
+      )
+      expect(gallery.getByRole('status')).toHaveTextContent(
+        `Foto 1 de ${count}`,
+      )
+      fireEvent.click(
+        gallery.getByRole('button', { name: `Ver fotografía 2 de ${name}` }),
+      )
+      expect(gallery.getByRole('img')).toHaveAttribute(
+        'src',
+        `/media/products/${second}`,
+      )
+    },
+  )
   it('ofrece cantidad de tarjetas físicas y conserva el Álbum QR como servicio independiente', () => {
     visit('/catalogo/producto/p-011-carpa-qr')
     expect(

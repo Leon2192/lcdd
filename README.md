@@ -16,7 +16,7 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene siete categorías, 49 productos físicos y cuatro servicios digitales. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
-Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date tiene cuatro fotos, e Invitaciones impresas y Estrellitas tienen tres cada una.
+Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date y Estrellitas tienen tres fotos cada una. Invitaciones impresas tiene dos.
 
 ## Entorno
 

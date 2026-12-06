@@ -216,14 +216,6 @@ export const visualAssets: {
     ],
     'invitaciones-impresas': [
       {
-        src: '/media/products/invitaciones-impresas.jpeg',
-        alt: 'Tarjetas impresas para una fiesta de quince junto a un sobre bordó',
-        width: 1200,
-        height: 1600,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-      {
         src: '/media/products/invitaciones-impresas-sellos-azules.jpeg',
         alt: 'Sobres celestes con cintas blancas y sellos de lacre azul',
         width: 1086,
@@ -372,18 +364,18 @@ export const visualAssets: {
     ],
     'P-007': [
       {
-        src: '/media/products/estrellitas-personalizadas.jpeg',
-        alt: 'Estrellitas con tarjetas que agradecen por iluminar la noche',
-        width: 1200,
-        height: 1600,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-      {
         src: '/media/products/estrellitas-personalizadas-mariposas.jpeg',
         alt: 'Estrellitas dispuestas en diagonal con tarjetas de mariposas azules',
         width: 1086,
         height: 1448,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+      {
+        src: '/media/products/estrellitas-personalizadas.jpeg',
+        alt: 'Estrellitas con tarjetas que agradecen por iluminar la noche',
+        width: 1200,
+        height: 1600,
         origin: 'lcdd-supplied',
         fit: 'contain',
       },
@@ -397,14 +389,6 @@ export const visualAssets: {
       },
     ],
     'P-014': [
-      {
-        src: '/media/products/save-the-date-floral.jpeg',
-        alt: 'Anuncio de casamiento con fecha y marco floral verde',
-        width: 1047,
-        height: 1600,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
       {
         src: '/media/products/save-the-date-botanico.jpeg',
         alt: 'Tarjeta Save the date en tono crema con una pequeña ilustración botánica',
