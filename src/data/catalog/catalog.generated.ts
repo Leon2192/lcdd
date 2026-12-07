@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "2e23a5eb58f010302c28070461dba92e23e59668a7b476464511e18dcc967415";
+  "aba43ba9988c17f93ecebb6740bb5955cbcee8267244a4340c60eeed8f843151";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -2612,14 +2612,14 @@ export const officialCatalog = {
     },
     {
       id: "P-001",
-      slug: "p-001-kits-antiresaca",
-      name: "Kits antiresaca",
+      slug: "kit-antiresaca-bolsa",
+      name: "Kit antiresaca Bolsa",
       categoryId: "CAT-07",
       type: "physical",
-      commercialId: "P-001",
       identityStatus: "confirmed",
       description: {
-        value: "Elegí una presentación para consultar por tu kit antiresaca.",
+        value:
+          "Kit antiresaca presentado en una bolsa personalizada, ideal para sorprender a tus invitados con un detalle original.",
         status: "confirmed",
       },
       characteristics: {
@@ -2628,29 +2628,112 @@ export const officialCatalog = {
         status: "pending",
       },
       variants: {
-        options: [
-          {
-            id: "bolsa",
-            label: "Bolsa",
-            description:
-              "Kit antiresaca presentado en una bolsa personalizada, ideal para sorprender a tus invitados con un detalle original.",
-          },
-          {
-            id: "pillow",
-            label: "Pillow",
-            description:
-              "Kit antiresaca presentado en una caja personalizada con formato Pillow, pensado para sumar un detalle especial a tu evento.",
-          },
-          {
-            id: "craft",
-            label: "Craft",
-            description:
-              "Kit antiresaca presentado en un envoltorio de papel kraft personalizado, con una estética cálida y original.",
-          },
-        ],
+        options: null,
         fieldsToValidate: "",
         status: "confirmed",
-        required: true,
+      },
+      personalization: {
+        options: null,
+        proposal: "Diseño y elementos personalizables por definir",
+        status: "pending",
+      },
+      selection: {
+        mode: "quantity",
+        label: "Cantidad de kits",
+        status: "proposed",
+        minimumQuantity: null,
+        minimumQuantityStatus: "pending",
+      },
+      relatedProducts: {
+        ids: ["P-002", "P-003", "P-005"],
+        status: "proposed",
+      },
+      images: {
+        primary: null,
+        gallery: [],
+        status: "pending",
+        plannedShots: {
+          primary: "Kit completo",
+          context: "Evento",
+          detail: "Contenido",
+          additional: "Presentaciones",
+        },
+      },
+      publicationReady: false,
+      commercialId: "P-001",
+    },
+    {
+      id: "kit-antiresaca-pillow",
+      slug: "kit-antiresaca-pillow",
+      name: "Kit antiresaca Pillow",
+      categoryId: "CAT-07",
+      type: "physical",
+      identityStatus: "confirmed",
+      description: {
+        value:
+          "Kit antiresaca presentado en una caja personalizada con formato Pillow, pensado para sumar un detalle especial a tu evento.",
+        status: "confirmed",
+      },
+      characteristics: {
+        values: null,
+        fieldsToValidate: "Contenido, materiales y dimensiones",
+        status: "pending",
+      },
+      variants: {
+        options: null,
+        fieldsToValidate: "",
+        status: "confirmed",
+      },
+      personalization: {
+        options: null,
+        proposal: "Diseño y elementos personalizables por definir",
+        status: "pending",
+      },
+      selection: {
+        mode: "quantity",
+        label: "Cantidad de kits",
+        status: "proposed",
+        minimumQuantity: null,
+        minimumQuantityStatus: "pending",
+      },
+      relatedProducts: {
+        ids: ["P-002", "P-003", "P-005"],
+        status: "proposed",
+      },
+      images: {
+        primary: null,
+        gallery: [],
+        status: "pending",
+        plannedShots: {
+          primary: "Kit completo",
+          context: "Evento",
+          detail: "Contenido",
+          additional: "Presentaciones",
+        },
+      },
+      publicationReady: false,
+    },
+    {
+      id: "kit-antiresaca-craft",
+      slug: "kit-antiresaca-craft",
+      name: "Kit antiresaca Craft",
+      categoryId: "CAT-07",
+      type: "physical",
+      identityStatus: "confirmed",
+      description: {
+        value:
+          "Kit antiresaca presentado en un envoltorio de papel kraft personalizado, con una estética cálida y original.",
+        status: "confirmed",
+      },
+      characteristics: {
+        values: null,
+        fieldsToValidate: "Contenido, materiales y dimensiones",
+        status: "pending",
+      },
+      variants: {
+        options: null,
+        fieldsToValidate: "",
+        status: "confirmed",
       },
       personalization: {
         options: null,
@@ -2739,7 +2822,13 @@ export const officialCatalog = {
     {
       id: "COL-001",
       name: "Cuidá a tus invitados",
-      productIds: ["P-001", "P-002", "P-010"],
+      productIds: [
+        "P-001",
+        "kit-antiresaca-pillow",
+        "kit-antiresaca-craft",
+        "P-002",
+        "P-010",
+      ],
       status: "proposed",
     },
     {

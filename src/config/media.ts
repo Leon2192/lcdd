@@ -128,32 +128,6 @@ export const visualAssets: {
     'CAT-01': saveTheDate,
   },
   variantImages: {
-    'P-001': {
-      pillow: {
-        src: '/media/products/kit-antiresaca-pillow-personalizado.jpeg',
-        alt: 'Cajas Pillow de kit antiresaca con flores rosadas y nombres personalizados',
-        width: 1024,
-        height: 1536,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-      bolsa: {
-        src: '/media/products/kit-antiresaca-bolsa-personalizado.jpeg',
-        alt: 'Bolsa de kit antiresaca con cordón y estampa roja',
-        width: 719,
-        height: 1280,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-      craft: {
-        src: '/media/products/kit-antiresaca-craft-personalizado.jpeg',
-        alt: 'Sobres de papel kraft con texto impreso de kit antiresaca',
-        width: 1024,
-        height: 1536,
-        origin: 'lcdd-supplied',
-        fit: 'contain',
-      },
-    },
     'cajitas-o-bolsitas-con-dulces': {
       'bolsitas-con-gomitas': {
         src: '/media/products/bolsitas-con-gomitas.jpeg',
@@ -184,6 +158,36 @@ export const visualAssets: {
     },
   },
   products: {
+    'P-001': [
+      {
+        src: '/media/products/kit-antiresaca-bolsa-personalizado.jpeg',
+        alt: 'Bolsa de kit antiresaca con cordón y estampa roja',
+        width: 719,
+        height: 1280,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'kit-antiresaca-pillow': [
+      {
+        src: '/media/products/kit-antiresaca-pillow-blanco.jpeg',
+        alt: 'Cajas blancas de kit antiresaca Pillow con flores y texto impreso',
+        width: 1200,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    'kit-antiresaca-craft': [
+      {
+        src: '/media/products/kit-antiresaca-craft.png',
+        alt: 'Sobres kraft de kit antiresaca con la frase El amor es la mejor medicina',
+        width: 197,
+        height: 252,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'album-qr': [
       {
         src: '/media/products/album-digital-qr.jpeg',

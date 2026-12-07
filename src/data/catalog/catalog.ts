@@ -40,6 +40,11 @@ export function resolveCategory(value: string) {
 const retiredProductSlugs = new Map([
   ['tarjetas-de-agradecimiento', 'tarjetas-con-bombon'],
   ['tarjeta-de-agradecimiento-con-bombon', 'tarjetas-con-bombon'],
+  ['p-001-kit-antiresaca-bolsa', 'P-001'],
+  ['p-015-kit-antiresaca-pillow', 'kit-antiresaca-pillow'],
+  ['p-016-kit-antiresaca-craft', 'kit-antiresaca-craft'],
+  ['P-015', 'kit-antiresaca-pillow'],
+  ['P-016', 'kit-antiresaca-craft'],
 ])
 export function resolveProduct(value: string) {
   const identifier = retiredProductSlugs.get(value) ?? value

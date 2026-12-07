@@ -2,9 +2,11 @@ import { ProductRail } from '@/components/ui/ProductRail'
 import { useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router'
 import type { Product } from '@/data/catalog/types'
+import { kitProductIds } from '@/data/catalog/kit-ids'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import {
   resolveProduct,
+  getProduct,
   getCategory,
   getCategoryPath,
   getProductVariant,
@@ -17,27 +19,30 @@ import { CatalogMissing } from './components/CatalogShared'
 import { ProductGallery } from './components/ProductGallery'
 import { ProductInformation } from './components/ProductInformation'
 import { ProductShare } from './components/ProductShare'
-const legacyKitPresentations = new Map([
-  ['p-001-kit-antiresaca-bolsa', 'bolsa'],
-  ['p-015-kit-antiresaca-pillow', 'pillow'],
-  ['p-016-kit-antiresaca-craft', 'craft'],
-  ['P-015', 'pillow'],
-  ['P-016', 'craft'],
-])
-
 export function ProductDetailPage() {
   const { productSlug = '', presentation } = useParams()
   const [params] = useSearchParams()
-  const legacyVariant = legacyKitPresentations.get(productSlug)
-  const product = resolveProduct(legacyVariant ? 'P-001' : productSlug)
+  if (productSlug === 'p-001-kits-antiresaca' || productSlug === 'P-001') {
+    const format = presentation ?? params.get('presentacion')
+    if (!format) return <Navigate to={getCategoryPath('CAT-07')} replace />
+    const id = kitProductIds.get(format)
+    const kit = id ? getProduct(id) : undefined
+    if (!kit) return <CatalogMissing kind="Producto" />
+    const search = new URLSearchParams(params)
+    search.delete('presentacion')
+    return (
+      <Navigate
+        to={{ pathname: getProductPath(kit), search: search.toString() }}
+        replace
+      />
+    )
+  }
+  const product = resolveProduct(productSlug)
   if (!product) return <CatalogMissing kind="Producto" />
   const fixedVariant = product.variants.required
     ? getProductVariant(
         product,
-        legacyVariant ??
-          presentation ??
-          params.get('presentacion') ??
-          undefined,
+        presentation ?? params.get('presentacion') ?? undefined,
       )
     : undefined
   if (presentation && !fixedVariant) return <CatalogMissing kind="Producto" />

@@ -39,11 +39,11 @@ describe('Integridad oficial', () => {
   it('refleja el mapa oficial y conserva los estados de publicación', () => {
     expect(catalog).toEqual(operative)
     expect(original.products).toHaveLength(14)
-    expect(catalog.products).toHaveLength(52)
+    expect(catalog.products).toHaveLength(54)
     expect(catalog.categories).toHaveLength(8)
-    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(52)
+    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(54)
     expect(new Set(catalog.products.map((product) => product.slug)).size).toBe(
-      52,
+      54,
     )
     expect(
       catalog.products
@@ -52,24 +52,23 @@ describe('Integridad oficial', () => {
     ).toEqual(original.products.map(({ id }) => id).sort())
     expect(
       catalog.products.filter(({ type }) => type === 'physical'),
-    ).toHaveLength(48)
+    ).toHaveLength(50)
     expect(catalog.publicationReady).toBe(false)
     expect(catalog.products.every((product) => !product.publicationReady)).toBe(
       true,
     )
   })
-  it('consolida las presentaciones y conserva los datos previos aplicables', () => {
+  it('separa los kits antiresaca y conserva los datos previos aplicables', () => {
     expect(
       getCategoryProducts('CAT-07').map(({ id, name }) => [id, name]),
     ).toEqual([
-      ['P-001', 'Kits antiresaca'],
+      ['P-001', 'Kit antiresaca Bolsa'],
+      ['kit-antiresaca-pillow', 'Kit antiresaca Pillow'],
+      ['kit-antiresaca-craft', 'Kit antiresaca Craft'],
       ['P-002', 'Kits de baño'],
     ])
-    expect(getProduct('P-001')?.variants.options?.map(({ id }) => id)).toEqual([
-      'bolsa',
-      'pillow',
-      'craft',
-    ])
+    for (const kit of getCategoryProducts('CAT-07'))
+      expect(kit.variants.options).toBeNull()
     expect(
       getProduct('P-004')?.variants.options?.map(({ label }) => label),
     ).toEqual(['Madera', 'Papel'])
@@ -126,9 +125,10 @@ describe('Integridad oficial', () => {
       'mini-champagne',
       'tic-tac',
       'album-qr',
+      'kit-antiresaca-pillow',
+      'kit-antiresaca-craft',
     ])
     const gallerySizes = new Map([
-      ['P-001', 3],
       ['P-004', 2],
       ['P-007', 3],
       ['P-014', 3],
@@ -137,7 +137,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([5, 6, 5, 6, 17, 8, 2, 3])
+    ).toEqual([5, 6, 5, 6, 17, 8, 4, 3])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -181,7 +181,7 @@ describe('Catálogo y categorías', () => {
     expect(
       main.getByRole('heading', { name: 'Nuestro catálogo', level: 1 }),
     ).toBeVisible()
-    expect(main.getAllByRole('article')).toHaveLength(52)
+    expect(main.getAllByRole('article')).toHaveLength(54)
     expect(
       main.queryByRole('link', { name: 'Ver categoría' }),
     ).not.toBeInTheDocument()
@@ -203,12 +203,12 @@ describe('Catálogo y categorías', () => {
     expect(filter.getByRole('checkbox', { name: 'Kits' })).not.toBeChecked()
     fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
     fireEvent.click(filter.getByRole('checkbox', { name: 'Ceremonia' }))
-    expect(main.getAllByRole('article')).toHaveLength(52)
+    expect(main.getAllByRole('article')).toHaveLength(54)
     expect(router.state.location.search).toBe('')
     fireEvent.click(
       within(modal).getByRole('button', { name: 'Aplicar filtros' }),
     )
-    expect(main.getAllByRole('article')).toHaveLength(8)
+    expect(main.getAllByRole('article')).toHaveLength(10)
     expect(main.queryByRole('dialog')).not.toBeInTheDocument()
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(trigger).toHaveFocus()
@@ -219,7 +219,7 @@ describe('Catálogo y categorías', () => {
     expect(main.getByRole('checkbox', { name: 'Kits' })).toBeChecked()
     expect(main.getByRole('checkbox', { name: 'Ceremonia' })).toBeChecked()
     fireEvent.click(main.getByRole('button', { name: 'Limpiar filtros' }))
-    expect(main.getAllByRole('article')).toHaveLength(52)
+    expect(main.getAllByRole('article')).toHaveLength(54)
     expect(router.state.location.search).toBe('')
   })
   it('presenta un estado vacío para filtros desconocidos', () => {
@@ -262,7 +262,7 @@ describe('Catálogo y categorías', () => {
     ).not.toBeInTheDocument()
     expect(main.queryByRole('searchbox')).not.toBeInTheDocument()
     const products = main.getAllByRole('article')
-    expect(products).toHaveLength(2)
+    expect(products).toHaveLength(4)
     const otherCategories = main.getByRole('navigation', {
       name: 'Explorá otras categorías',
     })
@@ -485,12 +485,12 @@ describe('Fichas oficiales', () => {
     const share = vi.fn().mockResolvedValue(undefined)
     const writeText = vi.fn()
     vi.stubGlobal('navigator', { share, clipboard: { writeText } })
-    visit('/catalogo/producto/p-001-kits-antiresaca/pillow')
+    visit('/catalogo/producto/kit-antiresaca-pillow')
     fireEvent.click(screen.getByRole('button', { name: 'Compartir producto' }))
     await waitFor(() =>
       expect(share).toHaveBeenCalledWith({
-        title: 'Kits antiresaca · Pillow',
-        url: 'https://www.lacasadeldetalle.com.ar/catalogo/producto/p-001-kits-antiresaca/pillow',
+        title: 'Kit antiresaca Pillow',
+        url: 'https://www.lacasadeldetalle.com.ar/catalogo/producto/kit-antiresaca-pillow',
       }),
     )
     expect(writeText).not.toHaveBeenCalled()
@@ -524,21 +524,22 @@ describe('Fichas oficiales', () => {
     ['/catalogo/producto/p-001-kit-antiresaca-bolsa', 'bolsa', 'Bolsa'],
     ['/catalogo/producto/p-015-kit-antiresaca-pillow', 'pillow', 'Pillow'],
     ['/catalogo/producto/p-016-kit-antiresaca-craft', 'craft', 'Craft'],
+    ['/catalogo/producto/p-001-kits-antiresaca/craft', 'craft', 'Craft'],
     [
       '/catalogo/producto/p-001-kits-antiresaca?presentacion=pillow',
       'pillow',
       'Pillow',
     ],
-  ])('recupera %s con su presentación fija', async (path, variant, label) => {
+  ])('lleva %s a su ficha independiente', async (path, variant, label) => {
     const router = visit(path)
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: `Kits antiresaca · ${label}`,
+        name: `Kit antiresaca ${label}`,
       }),
     ).toBeVisible()
     expect(router.state.location.pathname).toBe(
-      `/catalogo/producto/p-001-kits-antiresaca/${variant}`,
+      `/catalogo/producto/kit-antiresaca-${variant}`,
     )
     expect(
       screen.getByRole('combobox', { name: 'Cantidad de kits' }),
@@ -546,6 +547,15 @@ describe('Fichas oficiales', () => {
     expect(
       screen.queryByRole('combobox', { name: /Presentación/ }),
     ).not.toBeInTheDocument()
+  })
+  it('abre la categoría Kits para el enlace del kit genérico sin presentación', async () => {
+    const router = visit('/catalogo/producto/p-001-kits-antiresaca')
+    expect(
+      await screen.findByRole('heading', { name: 'Kits', level: 1 }),
+    ).toBeVisible()
+    expect(router.state.location.pathname).toBe(
+      '/catalogo/categoria/kits-para-eventos',
+    )
   })
   it.each([
     'P-013',
@@ -734,10 +744,9 @@ describe('Fichas oficiales', () => {
   it('abre la ficha desde el encabezado sin desplazar la página al enfocar el título', async () => {
     visit('/catalogo?categoria=kits-para-eventos')
     const scrollTo = vi.spyOn(window, 'scrollTo')
-    fireEvent.click(screen.getByRole('link', { name: /Kits antiresaca/ }))
-    fireEvent.click(screen.getByRole('link', { name: 'Pillow' }))
+    fireEvent.click(screen.getByRole('link', { name: /Kit antiresaca Pillow/ }))
     const title = screen.getByRole('heading', {
-      name: 'Kits antiresaca · Pillow',
+      name: 'Kit antiresaca Pillow',
       level: 1,
     })
     const scrollToTitle = vi.fn()
@@ -754,7 +763,7 @@ describe('Fichas oficiales', () => {
       add.compareDocumentPosition(consult) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     const gallery = screen.getByRole('region', {
-      name: 'Galería de Kits antiresaca · Pillow',
+      name: 'Galería de Kit antiresaca Pillow',
     })
     expect(
       title.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -766,11 +775,11 @@ describe('Fichas oficiales', () => {
     ).toBeTruthy()
     expect(
       within(gallery).getByRole('img', {
-        name: /Cajas Pillow de kit antiresaca/,
+        name: /Cajas blancas de kit antiresaca Pillow/,
       }),
     ).toHaveAttribute(
       'src',
-      '/media/products/kit-antiresaca-pillow-personalizado.jpeg',
+      '/media/products/kit-antiresaca-pillow-blanco.jpeg',
     )
   })
   it('agrega desde la ficha y permite revisar una selección real', async () => {
@@ -838,30 +847,42 @@ describe('Fichas oficiales', () => {
   })
 })
 
-it('cotiza las tres presentaciones del mismo producto y permite editar y quitar una línea', async () => {
-  const router = visit('/catalogo/producto/p-001-kits-antiresaca')
-  expect(
-    screen.queryByRole('button', { name: 'Agregar a mi pedido' }),
-  ).not.toBeInTheDocument()
-  const variants = ['bolsa', 'pillow', 'craft']
-  for (const [index, label] of ['Bolsa', 'Pillow', 'Craft'].entries()) {
+it('cotiza los tres kits como productos independientes y permite editar y quitar una línea', async () => {
+  const router = visit('/catalogo/categoria/kits-para-eventos')
+  const formats = [
+    {
+      name: 'Bolsa',
+      id: 'P-001',
+      image: 'kit-antiresaca-bolsa-personalizado.jpeg',
+    },
+    {
+      name: 'Pillow',
+      id: 'kit-antiresaca-pillow',
+      image: 'kit-antiresaca-pillow-blanco.jpeg',
+    },
+    {
+      name: 'Craft',
+      id: 'kit-antiresaca-craft',
+      image: 'kit-antiresaca-craft.png',
+    },
+  ]
+  for (const [index, { name }] of formats.entries()) {
     if (index)
-      await act(() =>
-        router.navigate('/catalogo/producto/p-001-kits-antiresaca'),
-      )
-    fireEvent.click(screen.getByRole('link', { name: label }))
+      await act(() => router.navigate('/catalogo/categoria/kits-para-eventos'))
+    fireEvent.click(
+      screen.getByRole('link', { name: new RegExp(`Kit antiresaca ${name}`) }),
+    )
     expect(
-      screen.getByRole('heading', {
-        name: `Kits antiresaca · ${label}`,
-        level: 1,
-      }),
+      screen.getByRole('heading', { name: `Kit antiresaca ${name}`, level: 1 }),
     ).toBeVisible()
     expect(
       screen.queryByRole('combobox', { name: /Presentación/ }),
     ).not.toBeInTheDocument()
     fireEvent.change(
       screen.getByRole('combobox', { name: 'Cantidad de kits' }),
-      { target: { value: String(index + 12) } },
+      {
+        target: { value: String(index + 12) },
+      },
     )
     fireEvent.click(screen.getByRole('button', { name: 'Agregar a mi pedido' }))
   }
@@ -871,35 +892,31 @@ it('cotiza las tres presentaciones del mismo producto y permite editar y quitar 
     }),
   ).toBeVisible()
   expect(JSON.parse(localStorage.getItem('lcdd:order') ?? '{}').lines).toEqual(
-    variants.map((variantId, index) => ({
-      productId: 'P-001',
-      variantId,
+    formats.map(({ id }, index) => ({
+      productId: id,
       kind: 'quantity',
       quantity: index + 12,
     })),
   )
   await act(() => router.navigate('/arma-tu-pedido'))
-  expect(
-    screen.queryByRole('combobox', { name: /Presentación de Kits antiresaca/ }),
-  ).not.toBeInTheDocument()
   fireEvent.click(
     screen.getByRole('button', {
-      name: 'Aumentar cantidad para kits antiresaca · pillow',
+      name: 'Aumentar cantidad para kit antiresaca pillow',
     }),
   )
   expect(
     screen.getByRole('combobox', {
-      name: 'Cantidad para Kits antiresaca · Pillow',
+      name: 'Cantidad para Kit antiresaca Pillow',
     }),
   ).toHaveValue('14')
-  for (const label of ['Bolsa', 'Pillow', 'Craft']) {
+  for (const { name, image } of formats) {
     const item = screen
-      .getByRole('heading', { name: `Kits antiresaca · ${label}` })
+      .getByRole('heading', { name: `Kit antiresaca ${name}` })
       .closest('article')
     if (!item) throw new Error('Falta el producto en el pedido')
     expect(within(item).getByRole('img')).toHaveAttribute(
       'src',
-      `/media/products/kit-antiresaca-${label.toLowerCase()}-personalizado.jpeg`,
+      `/media/products/${image}`,
     )
   }
   const quote = screen.getByRole('link', { name: 'Cotizar pedido' })
@@ -912,13 +929,13 @@ it('cotiza las tres presentaciones del mismo producto y permite editar y quitar 
     ['Craft', 14],
   ])
     expect(message).toContain(
-      `Kits antiresaca — Cantidad de kits: ${quantity} · Presentación: ${label}`,
+      `Kit antiresaca ${label} — Cantidad de kits: ${quantity}`,
     )
   fireEvent.click(
-    screen.getByRole('button', { name: 'Quitar Kits antiresaca · Craft' }),
+    screen.getByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
   )
   expect(
-    screen.queryByRole('button', { name: 'Quitar Kits antiresaca · Craft' }),
+    screen.queryByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
   ).not.toBeInTheDocument()
   expect(
     screen.getByRole('link', {

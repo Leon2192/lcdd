@@ -2,13 +2,13 @@ import { z } from 'zod'
 import { catalog, getProductVariant } from '@/data/catalog/catalog'
 import { catalogSourceSha256 } from '@/data/catalog/catalog.generated'
 import type { Product } from '@/data/catalog/types'
+import { kitProductIds } from '@/data/catalog/kit-ids'
 import { getOrderRule } from './rules'
 export const ORDER_STORAGE_KEY = 'lcdd:order'
-export const ORDER_VERSION = 2
+export const ORDER_VERSION = 3
 const splitKitRevision =
   '838d3fe0d6aba6ad5882f7e346a86d807139d80eb63c91cbbe9e5d1b1514b7e2'
-const splitKitVariants = new Map([
-  ['P-001', 'bolsa'],
+const legacyKitFormats = new Map([
   ['P-015', 'pillow'],
   ['P-016', 'craft'],
 ])
@@ -34,7 +34,7 @@ export const getOrderLineKey = ({
 export type OrderStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 const envelopeSchema = z
   .object({
-    version: z.union([z.literal(1), z.literal(ORDER_VERSION)]),
+    version: z.union([z.literal(1), z.literal(2), z.literal(ORDER_VERSION)]),
     catalogRevision: z.string(),
     lines: z.array(z.unknown()),
   })
@@ -52,23 +52,32 @@ export function reconcileOrder(
       notice:
         'No pudimos recuperar el pedido guardado. Podés iniciar una nueva selección.',
     }
-  const legacyOrder = parsed.data.version === 1
+  const legacyOrder = parsed.data.version !== ORDER_VERSION
   const lines: OrderLine[] = []
   const keys = new Set<string>()
-  let unresolvedKit = false
+  let unresolvedKitQuantity: number | undefined
   for (const candidate of parsed.data.lines) {
     const result = orderLineSchema.safeParse(candidate)
     if (!result.success) continue
     let line = result.data
-    if (legacyOrder && splitKitVariants.has(line.productId)) {
-      if (line.variantId) continue
-      const variantId =
-        line.productId !== 'P-001' ||
-        parsed.data.catalogRevision === splitKitRevision
-          ? splitKitVariants.get(line.productId)
-          : undefined
-      if (variantId) line = { ...line, productId: 'P-001', variantId }
-      else if (line.productId !== 'P-001') continue
+    if (legacyOrder && line.productId === 'P-001') {
+      const format =
+        line.variantId ??
+        (parsed.data.catalogRevision === splitKitRevision ? 'bolsa' : undefined)
+      if (!format) {
+        unresolvedKitQuantity ??= line.quantity ?? undefined
+        continue
+      }
+      const productId = kitProductIds.get(format)
+      if (!productId) continue
+      line = { productId, kind: line.kind, quantity: line.quantity }
+    } else if (legacyOrder) {
+      const format = legacyKitFormats.get(line.productId)
+      if (format) {
+        const productId = kitProductIds.get(format)
+        if (!productId || line.variantId) continue
+        line = { productId, kind: line.kind, quantity: line.quantity }
+      }
     }
     const product = products.find((item) => item.id === line.productId)
     if (!product) continue
@@ -85,8 +94,6 @@ export function reconcileOrder(
         !getProductVariant(product, line.variantId))
     )
       continue
-    if (legacyOrder && product.variants.required && !line.variantId)
-      unresolvedKit = true
     keys.add(key)
     lines.push(line)
   }
@@ -96,11 +103,10 @@ export function reconcileOrder(
       lines.length !== parsed.data.lines.length
         ? 'Recuperamos parte de tu pedido. Revisá tu selección antes de continuar.'
         : '',
-      unresolvedKit
-        ? 'Conservamos la cantidad de tu kit antiresaca con presentación a definir. Si ya sabés qué formato querés, podés quitar esa línea y agregarlo desde su ficha.'
+      unresolvedKitQuantity !== undefined
+        ? `Tu kit antiresaca guardado tenía ${unresolvedKitQuantity} unidades sin formato elegido. Elegí Bolsa, Pillow o Craft y volvé a agregarlo al pedido.`
         : '',
       lines.length === parsed.data.lines.length &&
-      !unresolvedKit &&
       (legacyOrder || parsed.data.catalogRevision !== revision)
         ? 'Recuperamos tu pedido con el catálogo actualizado.'
         : '',

@@ -14,7 +14,7 @@ En las fichas y el pedido, las cantidades nuevas se eligen en una lista de 10 a 
 
 **V1.4 — Imágenes de categorías.** Las cinco categorías de Inicio muestran los WebP entregados por LCDD. Invitaciones digitales y Save the date comparten el mismo archivo. Las ilustraciones anteriores se preservan como recursos de trabajo fuera del build público. Inicio de escritorio reutiliza los dos banners en el hero y omite los bloques de presentación que esperan recursos gráficos.
 
-**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene ocho categorías, 48 productos físicos y cuatro servicios digitales. Libro de firmas, Fotolibro y Buzón de regalo pertenecen a Decoración y complementos. Buzón de regalo admite cotizaciones de 1 a 10 unidades. Las fichas Bolsa, Pillow y Craft tienen presentación fija y se agrupan comercialmente bajo P-001. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
+**V2.0 — Mapa integral de productos y servicios.** La fuente operativa contiene ocho categorías, 50 productos físicos y cuatro servicios digitales. Libro de firmas, Fotolibro y Buzón de regalo pertenecen a Decoración y complementos. Buzón de regalo admite cotizaciones de 1 a 10 unidades. Los kits antiresaca Bolsa, Pillow y Craft se muestran como productos independientes. Las páginas de categoría muestran el listado completo. Papelería completa abre una consulta personalizada.
 
 Las fichas con varias fotos muestran miniaturas seleccionables y un indicador de la foto activa debajo de la imagen principal. Save the date y Estrellitas tienen tres fotos cada una. Invitaciones impresas tiene dos.
 
@@ -68,7 +68,7 @@ La variable de producción se aplica cuando la integración vuelve a montarse. L
 
 Arquitectura Feature-Based, TypeScript estricto y alias `@/`. [Decisiones y estructura](docs/arquitectura.md). Los datos institucionales están centralizados en `src/config/site.ts`; navegación en `src/config/navigation.ts`.
 
-Hay Home completa en `/`, catálogo funcional, ocho categorías y 52 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. Las imágenes sin recurso aprobado usan el placeholder «Sin imagen».
+Hay Home completa en `/`, catálogo funcional, ocho categorías y 54 fichas, layout compartido, páginas completas de Inspiración, Nosotros y Profesionales con contenido editorial identificado como propuesta, pedido persistido y formulario de cotización y recuperación 404. Las imágenes sin recurso aprobado usan el placeholder «Sin imagen».
 
 React Router, Tailwind, Vitest, Testing Library y Prettier están instalados y configurados. La base de Fase 02 aporta 18 componentes UI y tokens. Fase 03 agrega Home modular, carrusel horizontal y pruebas de estructura y comportamiento. Fase 05 agrega Zustand, LocalStorage, React Hook Form y Zod: pedido, formulario candidato y mensaje revisable. TypeScript y npm run check satisfactorios, 220 pruebas; ver informe de Fase 06.
 
@@ -104,7 +104,7 @@ Para revisar, ejecutar Vite localmente y abrir `/` en Chrome de Windows a 320, 3
 
 Desde una ficha, elegí una cantidad para los productos físicos o agregá un servicio digital. `/arma-tu-pedido` permite editar cantidades, cambiar variantes de productos que admiten elección, quitar líneas y vaciar. Las presentaciones de kits antiresaca se mantienen fijas. **Cotizar mi pedido** abre la conversación con la selección actual. Los datos del evento se pueden completar en el mismo pedido y son opcionales. La ruta anterior `/cotizacion` lleva al pedido.
 
-Solo se persisten IDs, cantidades, presentaciones y metadatos de versión en `lcdd:order`. La migración V2 convierte las antiguas líneas Bolsa, Pillow y Craft a P-001 con su presentación y cantidad. Un kit genérico conserva la cantidad con presentación a definir. Los datos del evento quedan en memoria mientras se usa el formulario. Capitán de mesa (P-008), Carpa QR (P-011) y Números de mesa (P-012) se agregan con una cantidad explícita y conservan la consulta directa. Repetir un producto no suma cantidades. Nuevas bibliotecas: Zustand 5.1.0, React Hook Form 7.92.0 y Zod 4.6.7, instaladas por el usuario y verificadas con el lockfile.
+Solo se persisten IDs, cantidades, presentaciones y metadatos de versión en `lcdd:order`. La migración V3 vincula las selecciones anteriores de Bolsa, Pillow y Craft con sus fichas independientes y conserva las cantidades. Si un kit guardado carece de formato, el carrito informa la cantidad anterior y pide elegir un producto. Los datos del evento quedan en memoria mientras se usa el formulario. Capitán de mesa (P-008), Carpa QR (P-011) y Números de mesa (P-012) se agregan con una cantidad explícita y conservan la consulta directa. Repetir un producto no suma cantidades. Nuevas bibliotecas: Zustand 5.1.0, React Hook Form 7.92.0 y Zod 4.6.7, instaladas por el usuario y verificadas con el lockfile.
 
 ## Optimización 05.1
 

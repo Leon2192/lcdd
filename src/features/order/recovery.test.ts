@@ -56,9 +56,13 @@ describe('Recuperación y limpieza resilientes', () => {
   })
 })
 
-function savedOrder(catalogRevision: string, lines: readonly unknown[]) {
+function savedOrder(
+  catalogRevision: string,
+  lines: readonly unknown[],
+  version = 1,
+) {
   let value: string | null = JSON.stringify({
-    version: 1,
+    version,
     catalogRevision,
     lines,
   })
@@ -73,7 +77,7 @@ function savedOrder(catalogRevision: string, lines: readonly unknown[]) {
   }
 }
 
-it('recupera el kit genérico sin inventar un formato y conserva su cantidad', () => {
+it('conserva los demás productos e informa la cantidad de un kit sin formato identificable', () => {
   const bath = { productId: 'P-002', kind: 'quantity', quantity: 14 } as const
   const generic = { ...bath, productId: 'P-001', quantity: 9 }
   const storage = savedOrder(
@@ -81,11 +85,11 @@ it('recupera el kit genérico sin inventar un formato y conserva su cantidad', (
     [generic, bath],
   )
   expect(readOrder(storage)).toEqual({
-    lines: [generic, bath],
-    notice: expect.stringContaining('con presentación a definir'),
+    lines: [bath],
+    notice: expect.stringContaining('9 unidades sin formato elegido'),
   })
-  expect(storage.getItem()).toBe(JSON.stringify(orderEnvelope([generic, bath])))
-  expect(readOrder(storage)).toEqual({ lines: [generic, bath], notice: '' })
+  expect(storage.getItem()).toBe(JSON.stringify(orderEnvelope([bath])))
+  expect(readOrder(storage)).toEqual({ lines: [bath], notice: '' })
 })
 
 it('migra Bolsa, Pillow y Craft sin fusionar líneas y avisa por IDs desconocidos', () => {
@@ -98,10 +102,13 @@ it('migra Bolsa, Pillow y Craft sin fusionar líneas y avisa por IDs desconocido
       quantity: 25 + index,
     })),
   )
-  const expected = ['bolsa', 'pillow', 'craft'].map((variantId, index) => ({
+  const expected = [
+    'P-001',
+    'kit-antiresaca-pillow',
+    'kit-antiresaca-craft',
+  ].map((productId, index) => ({
     ...draft,
-    productId: 'P-001',
-    variantId,
+    productId,
     quantity: 25 + index,
   }))
   expect(readOrder(storage)).toEqual({
@@ -109,4 +116,41 @@ it('migra Bolsa, Pillow y Craft sin fusionar líneas y avisa por IDs desconocido
     notice: expect.stringContaining('Recuperamos parte'),
   })
   expect(readOrder(storage)).toEqual({ lines: expected, notice: '' })
+})
+
+it('migra los formatos guardados en V2 a productos independientes y conserva cada cantidad', () => {
+  const storage = savedOrder(
+    'catalogo-con-kits-consolidados',
+    [
+      {
+        productId: 'P-001',
+        variantId: 'craft',
+        kind: 'quantity',
+        quantity: 24,
+      },
+      {
+        productId: 'P-001',
+        variantId: 'pillow',
+        kind: 'quantity',
+        quantity: 31,
+      },
+      {
+        productId: 'P-001',
+        variantId: 'bolsa',
+        kind: 'quantity',
+        quantity: 12,
+      },
+    ],
+    2,
+  )
+  const lines = [
+    { productId: 'kit-antiresaca-craft', kind: 'quantity', quantity: 24 },
+    { productId: 'kit-antiresaca-pillow', kind: 'quantity', quantity: 31 },
+    { productId: 'P-001', kind: 'quantity', quantity: 12 },
+  ]
+  expect(readOrder(storage)).toEqual({
+    lines,
+    notice: 'Recuperamos tu pedido con el catálogo actualizado.',
+  })
+  expect(readOrder(storage)).toEqual({ lines, notice: '' })
 })
