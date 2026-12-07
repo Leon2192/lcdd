@@ -436,7 +436,9 @@ describe('Fichas oficiales', () => {
         const options = Array.from(selector.options)
         const smallRange =
           product.categoryId === 'CAT-03' || product.id === 'buzones-de-regalos'
-        const startsAtOne = smallRange || product.id === 'P-002'
+        const startsAtOne =
+          smallRange ||
+          ['P-002', 'libro-de-firmas', 'fotolibro'].includes(product.id)
         expect(options[1]).toHaveTextContent(startsAtOne ? /^1$/ : /^10$/)
         expect(options.at(-1)).toHaveTextContent(smallRange ? /^10$/ : /^200$/)
       } else {

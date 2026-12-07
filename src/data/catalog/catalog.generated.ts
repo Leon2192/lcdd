@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "aba43ba9988c17f93ecebb6740bb5955cbcee8267244a4340c60eeed8f843151";
+  "92822e5c868079277145b887b0cc819ec5da872fefcc41278cff45aa14479dbc";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -1213,8 +1213,8 @@ export const officialCatalog = {
         mode: "quantity",
         label: "Cantidad de unidades",
         status: "confirmed",
-        minimumQuantity: null,
-        minimumQuantityStatus: "pending",
+        minimumQuantity: 1,
+        minimumQuantityStatus: "confirmed",
       },
       relatedProducts: {
         ids: [],
@@ -1263,8 +1263,8 @@ export const officialCatalog = {
         mode: "quantity",
         label: "Cantidad de unidades",
         status: "confirmed",
-        minimumQuantity: null,
-        minimumQuantityStatus: "pending",
+        minimumQuantity: 1,
+        minimumQuantityStatus: "confirmed",
       },
       relatedProducts: {
         ids: [],

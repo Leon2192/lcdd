@@ -1193,8 +1193,8 @@
         "mode": "quantity",
         "label": "Cantidad de unidades",
         "status": "confirmed",
-        "minimumQuantity": null,
-        "minimumQuantityStatus": "pending"
+        "minimumQuantity": 1,
+        "minimumQuantityStatus": "confirmed"
       },
       "relatedProducts": {
         "ids": [],
@@ -1243,8 +1243,8 @@
         "mode": "quantity",
         "label": "Cantidad de unidades",
         "status": "confirmed",
-        "minimumQuantity": null,
-        "minimumQuantityStatus": "pending"
+        "minimumQuantity": 1,
+        "minimumQuantityStatus": "confirmed"
       },
       "relatedProducts": {
         "ids": [],
