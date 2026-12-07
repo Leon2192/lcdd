@@ -720,6 +720,16 @@ describe('Fichas oficiales', () => {
       '/media/products/album-digital-qr.jpeg',
     )
     expect(screen.getByText('Servicio digital')).toBeVisible()
+    expect(
+      screen.getByText('Todos los recuerdos de tu evento, en un solo lugar.', {
+        selector: 'strong',
+      }),
+    ).toBeVisible()
+    expect(
+      screen.getByText(
+        'El álbum estará disponible hasta 2 meses después del evento.',
+      ),
+    ).toBeVisible()
   })
   it('abre la ficha desde el encabezado sin desplazar la página al enfocar el título', async () => {
     visit('/catalogo?categoria=kits-para-eventos')

@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "0ae7f328216b7b1686ea00dc6ee8739083bf5bc58fdc9ed1c9fa137482ef4142";
+  "2e23a5eb58f010302c28070461dba92e23e59668a7b476464511e18dcc967415";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -1038,7 +1038,8 @@ export const officialCatalog = {
       type: "digital",
       identityStatus: "confirmed",
       description: {
-        value: "Consultanos por las opciones disponibles para tu evento.",
+        value:
+          "**Todos los recuerdos de tu evento, en un solo lugar.**\n\nViví tu celebración desde la mirada de cada uno de tus invitados. Con nuestro Álbum Digital QR, podrán escanear un código y compartir las fotos y videos que capturen durante el evento.\n\nDesde los momentos más emotivos hasta los más divertidos, descubrí recuerdos que quizás no sabías que existían.\n\nPersonalizamos el diseño del QR para que acompañe la estética de tu celebración.\n\nEl álbum estará disponible hasta 2 meses después del evento.\n\nUna manera original, práctica y especial de revivir ese día inolvidable.",
         status: "confirmed",
       },
       characteristics: {

@@ -36,9 +36,14 @@ export function ProductInformation({
       {description && (
         <section>
           <h2>Descripción</h2>
-          {description.split('\n\n').map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          {description.split('\n\n').map((paragraph) => {
+            const emphasized = /^\*\*(.+)\*\*$/.exec(paragraph)?.[1]
+            return (
+              <p key={paragraph}>
+                {emphasized ? <strong>{emphasized}</strong> : paragraph}
+              </p>
+            )
+          })}
         </section>
       )}
       {sections.length > 0 && (
