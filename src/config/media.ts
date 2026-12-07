@@ -158,6 +158,26 @@ export const visualAssets: {
     },
   },
   products: {
+    'libro-de-firmas': [
+      {
+        src: '/media/products/libro-de-firmas.jpeg',
+        alt: 'Libro de firmas para una fiesta de quince con tapa blanca y flores azules',
+        width: 1086,
+        height: 1448,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
+    anotadores: [
+      {
+        src: '/media/products/anotadores.jpeg',
+        alt: 'Dos anotadores personalizados con iniciales, elásticos y bolígrafos',
+        width: 1200,
+        height: 1600,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'P-001': [
       {
         src: '/media/products/kit-antiresaca-bolsa-personalizado.jpeg',

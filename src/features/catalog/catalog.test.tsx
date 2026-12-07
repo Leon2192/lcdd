@@ -127,6 +127,8 @@ describe('Integridad oficial', () => {
       'album-qr',
       'kit-antiresaca-pillow',
       'kit-antiresaca-craft',
+      'libro-de-firmas',
+      'anotadores',
     ])
     const gallerySizes = new Map([
       ['P-004', 2],
