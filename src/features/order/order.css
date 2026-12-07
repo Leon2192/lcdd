@@ -32,11 +32,16 @@
     color: var(--lcdd-primary);
     background: var(--lcdd-sand);
   }
-  .order-dock-preview img {
+  .order-dock-preview > img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .order-dock-preview > .media-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
   }
   .order-dock-summary {
     flex: 1;
@@ -196,7 +201,7 @@
     font-size: 0.75rem;
     padding: 12px;
   }
-  .order-item-media img {
+  .order-item-media > img {
     display: block;
     width: 100%;
     height: auto;

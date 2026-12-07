@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
-import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
+import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
 import { Select } from '@/components/ui/Select'
 import { QuantitySelector } from '@/components/ui/QuantitySelector'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -133,7 +133,7 @@ function OrderPageContent() {
                             />
                           </>
                         ) : (
-                          <MediaPlaceholder />
+                          <ProductImageFallback />
                         )}
                       </div>
                       <div className="order-item-copy">

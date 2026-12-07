@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import type { CatalogImage } from '@/data/catalog/types'
-import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
+import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
 type ProductCardProps = {
   name: string
   to: string
@@ -23,7 +23,7 @@ export function ProductCard({ name, to, image, note }: ProductCardProps) {
             data-fit={image.fit}
           />
         ) : (
-          <MediaPlaceholder />
+          <ProductImageFallback />
         )}
         <div className="card-copy">
           <h3>{name}</h3>

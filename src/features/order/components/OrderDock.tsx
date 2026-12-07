@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
+import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
 import { getProduct, getProductMedia } from '@/data/catalog/catalog'
 import { useOrder } from '../use-order'
 
@@ -24,7 +25,7 @@ export function OrderDock() {
             height={image.height}
           />
         ) : (
-          <Icon name="cart" />
+          <ProductImageFallback />
         )}
       </div>
       <div className="order-dock-summary">

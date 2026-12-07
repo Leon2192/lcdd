@@ -162,7 +162,7 @@ describe('Acciones y controles', () => {
 })
 
 describe('Tarjetas y estados', () => {
-  it('identifica las imágenes faltantes sin inventar fotografías ni acceso directo a pedido', () => {
+  it('usa el logo como respaldo decorativo en una tarjeta de producto sin foto', () => {
     render(
       <MemoryRouter>
         <ProductCard
@@ -172,10 +172,14 @@ describe('Tarjetas y estados', () => {
         <CategoryCard name="Kits" to="/catalogo/categoria/kits-para-eventos" />
       </MemoryRouter>,
     )
-    expect(screen.getAllByText('Sin imagen')).toHaveLength(2)
-    expect(
-      screen.getByRole('link', { name: /Vasos personalizados/ }),
-    ).toHaveAttribute('href', '/catalogo/producto/P-003')
+    expect(screen.getAllByText('Sin imagen')).toHaveLength(1)
+    const product = screen.getByRole('link', { name: 'Vasos personalizados' })
+    expect(product).toHaveAttribute('href', '/catalogo/producto/P-003')
+    expect(product.querySelector('img')).toHaveAttribute(
+      'src',
+      '/media/brand/lcdd-logo-transparente.webp',
+    )
+    expect(product.querySelector('img')).toHaveAttribute('alt', '')
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })

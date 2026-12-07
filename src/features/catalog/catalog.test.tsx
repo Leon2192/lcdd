@@ -404,7 +404,12 @@ describe('Fichas oficiales', () => {
       )
       const media = getProductMedia(product)[0]
       if (!media) {
-        expect(gallery.getByText('Sin imagen')).toBeVisible()
+        expect(gallery.queryByText('Sin imagen')).not.toBeInTheDocument()
+        const logo = gallery.getByAltText('')
+        expect(logo).toHaveAttribute(
+          'src',
+          '/media/brand/lcdd-logo-transparente.webp',
+        )
         expect(gallery.queryByRole('img')).not.toBeInTheDocument()
       } else {
         expect(gallery.getByRole('img', { name: media.alt })).toHaveAttribute(

@@ -1,6 +1,6 @@
 import { IllustrativeNotice } from '@/components/ui/IllustrativeNotice'
 import { useState } from 'react'
-import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
+import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
 import type { CatalogImage } from '@/data/catalog/types'
 export function ProductGallery({
   images,
@@ -26,7 +26,7 @@ export function ProductGallery({
           <IllustrativeNotice src={image.src} />
         </div>
       ) : (
-        <MediaPlaceholder />
+        <ProductImageFallback />
       )}
       {images.length > 1 && (
         <div className="catalog-gallery-picker">
