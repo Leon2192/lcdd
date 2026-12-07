@@ -158,6 +158,16 @@ export const visualAssets: {
     },
   },
   products: {
+    'carteles-de-cortejo': [
+      {
+        src: '/media/products/cartel-de-cortejo.jpeg',
+        alt: 'Cartel de cortejo blanco con cordón, hojas verdes y una frase para la entrada',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'libro-de-firmas': [
       {
         src: '/media/products/libro-de-firmas.jpeg',

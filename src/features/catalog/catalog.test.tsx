@@ -108,6 +108,7 @@ describe('Integridad oficial', () => {
       'carteles-de-bienvenida',
       'encendedores',
       'carteles-colgantes',
+      'carteles-de-cortejo',
       'raspaditas',
       'buzones-de-regalos',
       'llaveros-destapadores',
