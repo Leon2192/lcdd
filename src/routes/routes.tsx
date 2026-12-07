@@ -9,17 +9,20 @@ import { HomePage } from '@/features/home/HomePage'
 import { navigation } from '@/config/navigation'
 import { RootLayout } from '@/layouts/RootLayout'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { PageLoader } from '@/components/ui/PageLoader'
+
+const hydrateFallbackElement = <PageLoader />
 
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
-    hydrateFallbackElement: <p role="status">Cargando la página…</p>,
     children: [
       ...navigation.map(({ path }): RouteObject => {
         if (path === '/arma-tu-pedido')
           return {
             path,
+            hydrateFallbackElement,
             lazy: async () => {
               const { OrderPage } = await loadRouteModule(
                 () => import('@/features/order/OrderPage'),
@@ -34,6 +37,7 @@ export const routes: RouteObject[] = [
         )
           return {
             path,
+            hydrateFallbackElement,
             lazy: async () => {
               const { EditorialPage } = await loadRouteModule(
                 () => import('@/features/editorial/EditorialPage'),
@@ -54,6 +58,7 @@ export const routes: RouteObject[] = [
       }),
       {
         path: '/cotizacion',
+        hydrateFallbackElement,
         loader: () => replace('/arma-tu-pedido'),
       },
       {
@@ -68,6 +73,7 @@ export const routes: RouteObject[] = [
         ? [
             {
               path: '/__dev/design-system',
+              hydrateFallbackElement,
               lazy: async () => {
                 const { DesignSystemPage } =
                   await import('@/pages/dev/DesignSystemPage')

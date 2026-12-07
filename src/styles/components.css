@@ -479,6 +479,37 @@
     width: 100%;
     min-width: 0;
   }
+  .site-main:has(> .page-loader) {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-main[data-loading] > :not(:last-child) {
+    display: none;
+  }
+  .page-loader {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-block-size: clamp(12rem, 48svh, 28rem);
+  }
+  .page-loader-ring {
+    width: 2.5rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--lcdd-sand);
+    border-block-start-color: var(--lcdd-primary);
+    border-inline-end-color: var(--lcdd-primary);
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-loader-ring {
+      animation: page-loader-spin 850ms linear infinite;
+    }
+  }
+  @keyframes page-loader-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
   .site-header {
     border-bottom: 1px solid var(--lcdd-border);
     background: var(--lcdd-background);

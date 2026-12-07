@@ -4,10 +4,17 @@ import { Icon } from '@/components/ui/Icon'
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp'
 import { OrderDock, OrderToast, useOrder } from '@/features/order'
 import { useRef, useState } from 'react'
-import { Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
+import {
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useMatch,
+  useNavigation,
+} from 'react-router'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { Modal } from '@/components/ui/Modal'
+import { PageLoader } from '@/components/ui/PageLoader'
 import type { LayoutContext } from '@/layouts/layout-context'
 import { siteConfig } from '@/config/site'
 import { useSiteMotion } from './useSiteMotion'
@@ -15,6 +22,9 @@ export function RootLayout() {
   const [contactOpen, setContactOpen] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+  const navigation = useNavigation()
+  const loadingPage =
+    navigation.state === 'loading' && navigation.location.pathname !== pathname
   const onOrderPage = useMatch('/arma-tu-pedido')
   useSiteMotion(mainRef, pathname)
   const orderCount = useOrder((state) => state.lines.length)
@@ -28,8 +38,15 @@ export function RootLayout() {
         Saltar al contenido
       </a>
       <Header orderCount={orderCount} onContact={() => setContactOpen(true)} />
-      <main id="contenido" ref={mainRef} tabIndex={-1} className="site-main">
+      <main
+        id="contenido"
+        ref={mainRef}
+        tabIndex={-1}
+        className="site-main"
+        data-loading={loadingPage || undefined}
+      >
         <Outlet context={context} />
+        {loadingPage && <PageLoader />}
       </main>
       {!onOrderPage && <OrderDock />}
       <Footer onContact={() => setContactOpen(true)} />

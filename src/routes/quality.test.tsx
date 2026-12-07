@@ -40,6 +40,74 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 describe('Rutas, metadatos y enlaces', () => {
+  it.each(['/nosotros', '/'])(
+    'mantiene header y footer mientras carga una sección desde %s',
+    async (initialPath) => {
+      const root = routes[0]
+      const editorial = root?.children?.find(
+        (route) => route.path === '/nosotros',
+      )
+      if (!root?.children || typeof editorial?.lazy !== 'function')
+        throw new Error('Falta la ruta de Nosotros')
+      const load = editorial.lazy
+      let release = () => {}
+      const pending = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      const router = createMemoryRouter(
+        [
+          {
+            ...root,
+            children: root.children.map((route) =>
+              route.path === '/nosotros'
+                ? {
+                    ...route,
+                    lazy: async () => {
+                      await pending
+                      return load()
+                    },
+                  }
+                : route,
+            ),
+          },
+        ],
+        { initialEntries: [initialPath] },
+      )
+      render(<RouterProvider router={router} />)
+      let navigation: Promise<void> | undefined
+      if (initialPath === '/') {
+        act(() => {
+          navigation = router.navigate('/nosotros')
+        })
+      }
+      const header = screen.getByRole('banner')
+      const footer = screen.getByRole('contentinfo')
+      const main = within(screen.getByRole('main'))
+      expect(header).toBeVisible()
+      expect(footer).toBeVisible()
+      const label = main.getByText('Cargando la página…')
+      expect(label).toHaveClass('sr-only')
+      expect(
+        label.closest('[role="status"]')?.querySelector('.page-loader-ring'),
+      ).toBeVisible()
+
+      await act(async () => {
+        release()
+        await navigation
+      })
+      expect(
+        await main.findByRole(
+          'heading',
+          { level: 1, name: 'Nosotros' },
+          { timeout: 4_000 },
+        ),
+      ).toBeVisible()
+      expect(main.queryByText('Cargando la página…')).not.toBeInTheDocument()
+      expect(screen.getByRole('banner')).toBe(header)
+      expect(screen.getByRole('contentinfo')).toBe(footer)
+    },
+  )
+
   it('normaliza la barra final sin alterar las rutas legibles', () => {
     expect(getPageMetadata('/catalogo/')).toEqual(getPageMetadata('/catalogo'))
     expect(getPageMetadata('/inspiracion/').kind).toBe('page')
