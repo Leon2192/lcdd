@@ -5,6 +5,11 @@ import { Input } from '@/components/ui/Input'
 import { siteConfig } from '@/config/site'
 
 const shareCopy = {
+  catalog: {
+    action: 'Compartir catálogo',
+    instructions: 'Copiá este enlace para compartir el catálogo.',
+    field: 'Enlace del catálogo',
+  },
   product: {
     action: 'Compartir producto',
     instructions: 'Copiá este enlace para compartir el producto.',

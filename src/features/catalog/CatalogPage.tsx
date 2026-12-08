@@ -13,6 +13,7 @@ import {
   resolveCategory,
   retiredCategorySlug,
 } from '@/data/catalog/catalog'
+import { CatalogShare } from './components/CatalogShare'
 
 export function CatalogPage() {
   const filterPanelId = useId()
@@ -75,6 +76,11 @@ export function CatalogPage() {
             <span>({selectedCategories.length})</span>
           )}
         </Button>
+        <CatalogShare
+          kind="catalog"
+          path="/catalogo"
+          title="Nuestro catálogo"
+        />
       </header>
       <Modal
         id={filterPanelId}

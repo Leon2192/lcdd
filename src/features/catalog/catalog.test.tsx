@@ -178,6 +178,17 @@ describe('Integridad oficial', () => {
   })
 })
 describe('Catálogo y categorías', () => {
+  it('comparte el enlace al catálogo completo aunque haya filtros activos', () => {
+    const share = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { share })
+    visit('/catalogo?categoria=kits-para-eventos')
+    fireEvent.click(screen.getByRole('button', { name: 'Compartir catálogo' }))
+    expect(share).toHaveBeenCalledWith({
+      title: 'Nuestro catálogo',
+      url: 'https://www.lacasadeldetalle.com.ar/catalogo',
+    })
+  })
+
   it('abre los filtros, aplica las categorías elegidas y permite limpiarlas', () => {
     const router = visit('/catalogo')
     const main = within(screen.getByRole('main'))
