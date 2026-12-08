@@ -33,14 +33,14 @@ export const visualAssets: {
 } = {
   banners: {
     details: {
-      src: '/media/home/banner1.png',
+      src: '/media/home/banner1.webp',
       alt: 'Descubrí detalles personalizados que hacen única tu celebración. Vasos, abanicos y kits antiresaca personalizados.',
       width: 1448,
       height: 1086,
       origin: 'lcdd-supplied',
     },
     combos: {
-      src: '/media/home/banner2.png',
+      src: '/media/home/banner2.webp',
       alt: 'Combiná nuestros productos y creá una propuesta personalizada para tu evento.',
       width: 1448,
       height: 1086,
@@ -130,7 +130,7 @@ export const visualAssets: {
   variantImages: {
     'cajitas-o-bolsitas-con-dulces': {
       'bolsitas-con-gomitas': {
-        src: '/media/products/bolsitas-con-gomitas.jpeg',
+        src: '/media/products/bolsitas-con-gomitas.webp',
         alt: 'Bolsitas transparentes con gomitas de colores y etiquetas redondas',
         width: 1536,
         height: 1024,
@@ -140,7 +140,7 @@ export const visualAssets: {
     },
     'P-004': {
       madera: {
-        src: '/media/products/abanicos-de-madera.jpeg',
+        src: '/media/products/abanicos-de-madera.webp',
         alt: 'Abanicos calados de madera con lazos y etiquetas redondas',
         width: 1024,
         height: 1536,
@@ -160,7 +160,7 @@ export const visualAssets: {
   products: {
     'carteles-de-cortejo': [
       {
-        src: '/media/products/cartel-de-cortejo.jpeg',
+        src: '/media/products/cartel-de-cortejo.webp',
         alt: 'Cartel de cortejo blanco con cordón, hojas verdes y una frase para la entrada',
         width: 1024,
         height: 1536,
@@ -170,7 +170,7 @@ export const visualAssets: {
     ],
     'libro-de-firmas': [
       {
-        src: '/media/products/libro-de-firmas.jpeg',
+        src: '/media/products/libro-de-firmas.webp',
         alt: 'Libro de firmas para una fiesta de quince con tapa blanca y flores azules',
         width: 1086,
         height: 1448,
@@ -180,7 +180,7 @@ export const visualAssets: {
     ],
     anotadores: [
       {
-        src: '/media/products/anotadores.jpeg',
+        src: '/media/products/anotadores.webp',
         alt: 'Dos anotadores personalizados con iniciales, elásticos y bolígrafos',
         width: 1200,
         height: 1600,
@@ -190,7 +190,7 @@ export const visualAssets: {
     ],
     'P-001': [
       {
-        src: '/media/products/kit-antiresaca-bolsa-personalizado.jpeg',
+        src: '/media/products/kit-antiresaca-bolsa-personalizado.webp',
         alt: 'Bolsa de kit antiresaca con cordón y estampa roja',
         width: 719,
         height: 1280,
@@ -200,7 +200,7 @@ export const visualAssets: {
     ],
     'kit-antiresaca-pillow': [
       {
-        src: '/media/products/kit-antiresaca-pillow-blanco.jpeg',
+        src: '/media/products/kit-antiresaca-pillow-blanco.webp',
         alt: 'Cajas blancas de kit antiresaca Pillow con flores y texto impreso',
         width: 1200,
         height: 1600,
@@ -210,7 +210,7 @@ export const visualAssets: {
     ],
     'kit-antiresaca-craft': [
       {
-        src: '/media/products/kit-antiresaca-craft.png',
+        src: '/media/products/kit-antiresaca-craft-recorte.webp',
         alt: 'Sobres kraft de kit antiresaca con la frase El amor es la mejor medicina',
         width: 197,
         height: 252,
@@ -220,7 +220,7 @@ export const visualAssets: {
     ],
     'album-qr': [
       {
-        src: '/media/products/album-digital-qr.jpeg',
+        src: '/media/products/album-digital-qr.webp',
         alt: 'Tarjeta de álbum digital con corazones rojos y un diseño de código QR',
         width: 1135,
         height: 1600,
@@ -230,7 +230,7 @@ export const visualAssets: {
     ],
     'tic-tac': [
       {
-        src: '/media/products/tic-tac-personalizado.jpeg',
+        src: '/media/products/tic-tac-personalizado.webp',
         alt: 'Dos cajitas transparentes de Tic Tac blancos con etiquetas verdes personalizadas',
         width: 1024,
         height: 1024,
@@ -240,7 +240,7 @@ export const visualAssets: {
     ],
     'coronitas-con-bombones': [
       {
-        src: '/media/products/coronitas-rosadas.jpeg',
+        src: '/media/products/coronitas-rosadas.webp',
         alt: 'Tres coronitas rosadas con bombones y etiquetas redondas personalizadas',
         width: 1536,
         height: 1024,
@@ -248,7 +248,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/coronitas-verdes.jpeg',
+        src: '/media/products/coronitas-verdes.webp',
         alt: 'Dos coronitas transparentes con bombones verdes y etiquetas personalizadas',
         width: 1536,
         height: 1024,
@@ -258,7 +258,7 @@ export const visualAssets: {
     ],
     perfuminas: [
       {
-        src: '/media/products/perfuminas-personalizadas.jpeg',
+        src: '/media/products/perfuminas-personalizadas.webp',
         alt: 'Frascos con atomizador y etiquetas florales personalizadas',
         width: 1024,
         height: 1536,
@@ -268,7 +268,7 @@ export const visualAssets: {
     ],
     burbujeros: [
       {
-        src: '/media/products/burbujeros-personalizados.jpeg',
+        src: '/media/products/burbujeros-personalizados.webp',
         alt: 'Tres burbujeros transparentes con tapas de corazón y etiquetas verdes',
         width: 1024,
         height: 1536,
@@ -278,7 +278,7 @@ export const visualAssets: {
     ],
     menus: [
       {
-        src: '/media/products/menu-personalizado.jpeg',
+        src: '/media/products/menu-personalizado.webp',
         alt: 'Menú impreso con motivos botánicos sobre un plato blanco',
         width: 1024,
         height: 1536,
@@ -288,7 +288,7 @@ export const visualAssets: {
     ],
     scrunchies: [
       {
-        src: '/media/products/scrunchie-personalizado.jpeg',
+        src: '/media/products/scrunchie-personalizado.webp',
         alt: 'Scrunchie rosado junto a una tarjeta con forma de anillo',
         width: 1024,
         height: 1536,
@@ -298,7 +298,7 @@ export const visualAssets: {
     ],
     'mini-champagne': [
       {
-        src: '/media/products/mini-champagne-personalizado.jpeg',
+        src: '/media/products/mini-champagne-personalizado.webp',
         alt: 'Botellitas con envoltorio rosado y etiquetas de despedida personalizadas',
         width: 1024,
         height: 1536,
@@ -308,7 +308,7 @@ export const visualAssets: {
     ],
     conos: [
       {
-        src: '/media/products/conos-personalizados.jpeg',
+        src: '/media/products/conos-personalizados.webp',
         alt: 'Conos de papel con iniciales y hojas verdes',
         width: 1600,
         height: 1066,
@@ -318,7 +318,7 @@ export const visualAssets: {
     ],
     latitas: [
       {
-        src: '/media/products/latitas-personalizadas.jpeg',
+        src: '/media/products/latitas-personalizadas.webp',
         alt: 'Latitas redondas con etiquetas personalizadas y una abierta con gomitas',
         width: 1024,
         height: 1536,
@@ -328,7 +328,7 @@ export const visualAssets: {
     ],
     'bolsitas-de-arroz': [
       {
-        src: '/media/products/bolsitas-de-arroz-personalizadas.jpeg',
+        src: '/media/products/bolsitas-de-arroz-personalizadas.webp',
         alt: 'Bolsitas transparentes de arroz con lazos y etiquetas redondas',
         width: 1024,
         height: 1024,
@@ -338,7 +338,7 @@ export const visualAssets: {
     ],
     'invitaciones-impresas': [
       {
-        src: '/media/products/invitaciones-impresas-sellos-azules.jpeg',
+        src: '/media/products/invitaciones-impresas-sellos-azules.webp',
         alt: 'Sobres celestes con cintas blancas y sellos de lacre azul',
         width: 1086,
         height: 1448,
@@ -346,7 +346,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/invitaciones-impresas-sobre-azul.jpeg',
+        src: '/media/products/invitaciones-impresas-sobre-azul.webp',
         alt: 'Invitación floral con una inicial, lazo celeste y sobre azul',
         width: 1023,
         height: 1537,
@@ -356,7 +356,7 @@ export const visualAssets: {
     ],
     'invitaciones-digitales-en-formato-imagen': [
       {
-        src: '/media/products/invitacion-digital-formato-imagen.jpeg',
+        src: '/media/products/invitacion-digital-formato-imagen.webp',
         alt: 'Diseño floral de invitación mostrado en un teléfono junto a su versión impresa',
         width: 994,
         height: 1280,
@@ -366,7 +366,7 @@ export const visualAssets: {
     ],
     'bolsitas-con-bombones-de-corazon': [
       {
-        src: '/media/products/bolsitas-con-bombones-de-corazon.jpeg',
+        src: '/media/products/bolsitas-con-bombones-de-corazon.webp',
         alt: 'Bolsitas transparentes con bombones de corazón plateados y lazos negros',
         width: 1024,
         height: 1536,
@@ -376,7 +376,7 @@ export const visualAssets: {
     ],
     chocolatines: [
       {
-        src: '/media/products/chocolatines-personalizados.jpeg',
+        src: '/media/products/chocolatines-personalizados.webp',
         alt: 'Chocolatines individuales envueltos en dorado con etiquetas violetas',
         width: 1024,
         height: 1536,
@@ -386,7 +386,7 @@ export const visualAssets: {
     ],
     'carteles-colgantes': [
       {
-        src: '/media/products/cartel-colgante.jpeg',
+        src: '/media/products/cartel-colgante.webp',
         alt: 'Cartel floral con texto de boda colgado de un cordón negro',
         width: 1200,
         height: 1600,
@@ -396,7 +396,7 @@ export const visualAssets: {
     ],
     raspaditas: [
       {
-        src: '/media/products/raspaditas-personalizadas.jpeg',
+        src: '/media/products/raspaditas-personalizadas.webp',
         alt: 'Tarjetas de diseño estrellado con círculos para raspar',
         width: 900,
         height: 1600,
@@ -406,7 +406,7 @@ export const visualAssets: {
     ],
     'tarjetas-con-bombon': [
       {
-        src: '/media/products/tarjetas-con-bombon.jpeg',
+        src: '/media/products/tarjetas-con-bombon.webp',
         alt: 'Tarjetas de hojas verdes con bombones dorados en forma de corazón',
         width: 1080,
         height: 1350,
@@ -416,7 +416,7 @@ export const visualAssets: {
     ],
     'difusores-de-auto': [
       {
-        src: '/media/products/difusores-de-auto.jpeg',
+        src: '/media/products/difusores-de-auto.webp',
         alt: 'Frascos colgantes con tapas de madera y cordones dorados',
         width: 1086,
         height: 1448,
@@ -426,7 +426,7 @@ export const visualAssets: {
     ],
     'carteles-de-bienvenida': [
       {
-        src: '/media/products/cartel-de-bienvenida.jpeg',
+        src: '/media/products/cartel-de-bienvenida.webp',
         alt: 'Cartel de bienvenida con motivos florales sostenido por una persona',
         width: 1200,
         height: 1600,
@@ -436,7 +436,7 @@ export const visualAssets: {
     ],
     encendedores: [
       {
-        src: '/media/products/encendedores-personalizados.jpeg',
+        src: '/media/products/encendedores-personalizados.webp',
         alt: 'Cinco encendedores blancos personalizados con una inicial y tapas de distintos colores',
         width: 1536,
         height: 1024,
@@ -446,7 +446,7 @@ export const visualAssets: {
     ],
     'buzones-de-regalos': [
       {
-        src: '/media/products/buzon-de-regalos.jpeg',
+        src: '/media/products/buzon-de-regalos.webp',
         alt: 'Buzón blanco con lazo negro y un cartel de deseos y regalos',
         width: 1086,
         height: 1448,
@@ -456,7 +456,7 @@ export const visualAssets: {
     ],
     'llaveros-destapadores': [
       {
-        src: '/media/products/llaveros-destapadores.jpeg',
+        src: '/media/products/llaveros-destapadores.webp',
         alt: 'Llaveros metálicos personalizados con forma de destapador',
         width: 1024,
         height: 1024,
@@ -466,7 +466,7 @@ export const visualAssets: {
     ],
     'pulseras-vip': [
       {
-        src: '/media/products/pulseras-vip.jpeg',
+        src: '/media/products/pulseras-vip.webp',
         alt: 'Pulseras blancas numeradas con una inicial impresa',
         width: 1024,
         height: 1536,
@@ -476,7 +476,7 @@ export const visualAssets: {
     ],
     'P-008': [
       {
-        src: '/media/products/capitan-de-mesa-personalizado.jpeg',
+        src: '/media/products/capitan-de-mesa-personalizado.webp',
         alt: 'Tarjetas con instrucciones de Capitán de mesa, una colocada sobre una botella',
         width: 1024,
         height: 1536,
@@ -486,7 +486,7 @@ export const visualAssets: {
     ],
     'P-007': [
       {
-        src: '/media/products/estrellitas-personalizadas-mariposas.jpeg',
+        src: '/media/products/estrellitas-personalizadas-mariposas.webp',
         alt: 'Estrellitas dispuestas en diagonal con tarjetas de mariposas azules',
         width: 1086,
         height: 1448,
@@ -494,7 +494,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/estrellitas-personalizadas.jpeg',
+        src: '/media/products/estrellitas-personalizadas.webp',
         alt: 'Estrellitas con tarjetas que agradecen por iluminar la noche',
         width: 1200,
         height: 1600,
@@ -502,7 +502,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/estrellitas-personalizadas-mariposas-detalle.jpeg',
+        src: '/media/products/estrellitas-personalizadas-mariposas-detalle.webp',
         alt: 'Una mano sostiene una estrellita con tarjeta de mariposas azules',
         width: 1086,
         height: 1448,
@@ -512,7 +512,7 @@ export const visualAssets: {
     ],
     'P-014': [
       {
-        src: '/media/products/save-the-date-botanico.jpeg',
+        src: '/media/products/save-the-date-botanico.webp',
         alt: 'Tarjeta Save the date en tono crema con una pequeña ilustración botánica',
         width: 1135,
         height: 1600,
@@ -520,7 +520,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/save-the-date-tipografia-azul.jpeg',
+        src: '/media/products/save-the-date-tipografia-azul.webp',
         alt: 'Diseño Save the date con números azules, mostrado en papel y en un teléfono',
         width: 1080,
         height: 1350,
@@ -528,7 +528,7 @@ export const visualAssets: {
         fit: 'contain',
       },
       {
-        src: '/media/products/save-the-date-tipografia-negra.jpeg',
+        src: '/media/products/save-the-date-tipografia-negra.webp',
         alt: 'Tarjeta Save the date blanca con la fecha en números negros grandes',
         width: 1135,
         height: 1600,
@@ -538,7 +538,7 @@ export const visualAssets: {
     ],
     'P-002': [
       {
-        src: '/media/products/kit-de-bano-personalizado.jpeg',
+        src: '/media/products/kit-de-bano-personalizado.webp',
         alt: 'Bandeja con artículos de baño y etiquetas personalizadas',
         width: 1080,
         height: 1350,
@@ -548,7 +548,7 @@ export const visualAssets: {
     ],
     'P-003': [
       {
-        src: '/media/products/vasos-personalizados-con-sorbete.jpeg',
+        src: '/media/products/vasos-personalizados-con-sorbete.webp',
         alt: 'Vasos blancos con sorbete, nombre y detalles dorados',
         width: 1086,
         height: 1448,
@@ -558,7 +558,7 @@ export const visualAssets: {
     ],
     'vasos-personalizados-con-strass': [
       {
-        src: '/media/products/vasos-personalizados-con-strass.jpeg',
+        src: '/media/products/vasos-personalizados-con-strass.webp',
         alt: 'Vaso con sorbete cubierto de strass plateado y personalizado con un nombre en rosa',
         width: 1024,
         height: 1536,
@@ -578,7 +578,7 @@ export const visualAssets: {
     ],
     'P-006': [
       {
-        src: '/media/products/diarios-personalizados-para-xv.jpeg',
+        src: '/media/products/diarios-personalizados-para-xv.webp',
         alt: 'Diarios impresos con diseño de periódico para una fiesta de quince',
         width: 1080,
         height: 1350,
@@ -598,7 +598,7 @@ export const visualAssets: {
     ],
     'P-010': [
       {
-        src: '/media/products/espejito-personalizado.jpeg',
+        src: '/media/products/espejito-personalizado.webp',
         alt: 'Espejito redondo rosa con mariposas sostenido en la mano',
         width: 1024,
         height: 1536,
@@ -628,7 +628,7 @@ export const visualAssets: {
     ],
     'P-013': [
       {
-        src: '/media/products/invitacion-digital-web.jpeg',
+        src: '/media/products/invitacion-digital-web.webp',
         alt: 'Invitación web de quince en un teléfono con mariposas y controles de música y desplazamiento',
         width: 1080,
         height: 1350,

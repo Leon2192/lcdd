@@ -203,7 +203,7 @@ describe('Catálogo y categorías', () => {
     })
     expect(strassLink.querySelector('img')).toHaveAttribute(
       'src',
-      '/media/products/vasos-personalizados-con-strass.jpeg',
+      '/media/products/vasos-personalizados-con-strass.webp',
     )
   })
 
@@ -647,7 +647,7 @@ describe('Fichas oficiales', () => {
     const product = getProduct('P-014')
     if (!product) throw new Error('Falta Save the date')
     const path = getProductPath(product)
-    const source = '/media/products/save-the-date-botanico.jpeg'
+    const source = '/media/products/save-the-date-botanico.webp'
     const router = visit('/catalogo?categoria=invitaciones')
     const card = within(screen.getByRole('main')).getByRole('link', {
       name: /Save the date/,
@@ -680,7 +680,7 @@ describe('Fichas oficiales', () => {
     const presentation = screen.getByRole('combobox', { name: /Presentación/ })
     expect(galleryImage()).toHaveAttribute(
       'src',
-      '/media/products/abanicos-de-madera.jpeg',
+      '/media/products/abanicos-de-madera.webp',
     )
     fireEvent.change(presentation, { target: { value: 'papel' } })
     expect(galleryImage()).toHaveAttribute(
@@ -710,7 +710,7 @@ describe('Fichas oficiales', () => {
     await user.click(last)
     expect(gallery.getByRole('img')).toHaveAttribute(
       'src',
-      '/media/products/save-the-date-tipografia-negra.jpeg',
+      '/media/products/save-the-date-tipografia-negra.webp',
     )
     expect(first).toHaveAttribute('aria-pressed', 'false')
     expect(last).toHaveAttribute('aria-pressed', 'true')
@@ -722,7 +722,7 @@ describe('Fichas oficiales', () => {
     )
     expect(single.getByRole('img')).toHaveAttribute(
       'src',
-      '/media/products/encendedores-personalizados.jpeg',
+      '/media/products/encendedores-personalizados.webp',
     )
     expect(single.queryByRole('group')).not.toBeInTheDocument()
     expect(single.queryByRole('status')).not.toBeInTheDocument()
@@ -731,15 +731,15 @@ describe('Fichas oficiales', () => {
     {
       slug: 'p-007-estrellitas',
       name: 'Estrellitas',
-      cover: 'estrellitas-personalizadas-mariposas.jpeg',
-      second: 'estrellitas-personalizadas.jpeg',
+      cover: 'estrellitas-personalizadas-mariposas.webp',
+      second: 'estrellitas-personalizadas.webp',
       count: 3,
     },
     {
       slug: 'invitaciones-impresas',
       name: 'Invitaciones impresas',
-      cover: 'invitaciones-impresas-sellos-azules.jpeg',
-      second: 'invitaciones-impresas-sobre-azul.jpeg',
+      cover: 'invitaciones-impresas-sellos-azules.webp',
+      second: 'invitaciones-impresas-sobre-azul.webp',
       count: 2,
     },
   ])(
@@ -801,7 +801,7 @@ describe('Fichas oficiales', () => {
     )
     expect(gallery.getByRole('img')).toHaveAttribute(
       'src',
-      '/media/products/album-digital-qr.jpeg',
+      '/media/products/album-digital-qr.webp',
     )
     expect(screen.getByText('Servicio digital')).toBeVisible()
     expect(
@@ -853,7 +853,7 @@ describe('Fichas oficiales', () => {
       }),
     ).toHaveAttribute(
       'src',
-      '/media/products/kit-antiresaca-pillow-blanco.jpeg',
+      '/media/products/kit-antiresaca-pillow-blanco.webp',
     )
   })
   it('agrega desde la ficha y permite revisar una selección real', async () => {
@@ -927,17 +927,17 @@ it('cotiza los tres kits como productos independientes y permite editar y quitar
     {
       name: 'Bolsa',
       id: 'P-001',
-      image: 'kit-antiresaca-bolsa-personalizado.jpeg',
+      image: 'kit-antiresaca-bolsa-personalizado.webp',
     },
     {
       name: 'Pillow',
       id: 'kit-antiresaca-pillow',
-      image: 'kit-antiresaca-pillow-blanco.jpeg',
+      image: 'kit-antiresaca-pillow-blanco.webp',
     },
     {
       name: 'Craft',
       id: 'kit-antiresaca-craft',
-      image: 'kit-antiresaca-craft.png',
+      image: 'kit-antiresaca-craft-recorte.webp',
     },
   ]
   for (const [index, { name }] of formats.entries()) {

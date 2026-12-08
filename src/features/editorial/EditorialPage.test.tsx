@@ -14,8 +14,8 @@ function visit(kind: 'inspiration' | 'about' | 'professionals') {
 }
 describe('Páginas editoriales V1.0', () => {
   it.each([
-    ['inspiration', 'conos-personalizados.jpeg'],
-    ['about', 'tarjetas-con-bombon.jpeg'],
+    ['inspiration', 'conos-personalizados.webp'],
+    ['about', 'tarjetas-con-bombon.webp'],
     ['professionals', 'numeros-de-mesa.webp'],
   ] as const)('muestra una foto de portada para %s', (kind, filename) => {
     visit(kind)
@@ -28,11 +28,11 @@ describe('Páginas editoriales V1.0', () => {
   it('conecta cada colección conceptual con los productos originales sin ofrecer combos', () => {
     visit('inspiration')
     const covers = new Map([
-      ['COL-001', 'kit-de-bano-personalizado.jpeg'],
-      ['COL-002', 'vasos-personalizados-con-sorbete.jpeg'],
+      ['COL-001', 'kit-de-bano-personalizado.webp'],
+      ['COL-002', 'vasos-personalizados-con-sorbete.webp'],
       ['COL-003', 'numeros-de-mesa.webp'],
-      ['COL-004', 'abanicos-de-madera.jpeg'],
-      ['COL-005', 'diarios-personalizados-para-xv.jpeg'],
+      ['COL-004', 'abanicos-de-madera.webp'],
+      ['COL-005', 'diarios-personalizados-para-xv.webp'],
     ])
     for (const collection of catalog.collections) {
       const section = screen.getByRole('region', { name: collection.name })

@@ -217,7 +217,7 @@ describe('Home LCDD', () => {
       Array.from(banners.querySelectorAll('img'), (image) =>
         image.getAttribute('src'),
       ),
-    ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
+    ).toEqual(['/media/home/banner1.webp', '/media/home/banner2.webp'])
     const featured = screen.getByRole('region', {
       name: 'Productos destacados',
     })
@@ -225,16 +225,16 @@ describe('Home LCDD', () => {
       within(featured).getByRole('img', {
         name: /Tarjeta de álbum digital con corazones rojos/,
       }),
-    ).toHaveAttribute('src', '/media/products/album-digital-qr.jpeg')
+    ).toHaveAttribute('src', '/media/products/album-digital-qr.webp')
     expect(
       within(featured).getByRole('img', { name: /Vasos blancos con sorbete/ }),
     ).toHaveAttribute(
       'src',
-      '/media/products/vasos-personalizados-con-sorbete.jpeg',
+      '/media/products/vasos-personalizados-con-sorbete.webp',
     )
     expect(
       within(featured).getByRole('img', { name: /Abanicos calados de madera/ }),
-    ).toHaveAttribute('src', '/media/products/abanicos-de-madera.jpeg')
+    ).toHaveAttribute('src', '/media/products/abanicos-de-madera.webp')
     expect(within(featured).queryByText('Sin imagen')).not.toBeInTheDocument()
   })
   it('lleva desde la acción principal al catálogo con el catálogo de Fase 04', async () => {
@@ -422,7 +422,7 @@ describe('Inicio comercial en mobile', () => {
       Array.from(banners.querySelectorAll('img'), (image) =>
         image.getAttribute('src'),
       ),
-    ).toEqual(['/media/home/banner1.png', '/media/home/banner2.png'])
+    ).toEqual(['/media/home/banner1.webp', '/media/home/banner2.webp'])
     const slider = within(
       screen.getByRole('region', { name: 'Banners comerciales' }),
     )
