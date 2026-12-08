@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "92822e5c868079277145b887b0cc819ec5da872fefcc41278cff45aa14479dbc";
+  "1ce5acf9f917b0a60a0477cf98d70fe87923967bb6e2a9986e3d2b5d50d81fa2";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -58,6 +58,12 @@ export const officialCatalog = {
       id: "CAT-08",
       slug: "decoracion-y-complementos",
       name: "Decoración y complementos",
+      status: "confirmed",
+    },
+    {
+      id: "CAT-09",
+      slug: "vasos-personalizados",
+      name: "Vasos personalizados",
       status: "confirmed",
     },
   ],
@@ -1552,8 +1558,8 @@ export const officialCatalog = {
     {
       id: "P-003",
       slug: "p-003-vasos-personalizados",
-      name: "Vasos personalizados",
-      categoryId: "CAT-05",
+      name: "Vasos personalizados con vinilo",
+      categoryId: "CAT-09",
       type: "physical",
       commercialId: "P-003",
       identityStatus: "confirmed",
@@ -1597,6 +1603,57 @@ export const officialCatalog = {
           context: "Celebración",
           detail: "Personalización",
           additional: "Variantes",
+        },
+      },
+      publicationReady: false,
+    },
+    {
+      id: "vasos-personalizados-con-strass",
+      slug: "vasos-personalizados-con-strass",
+      name: "Vasos personalizados con strass",
+      categoryId: "CAT-09",
+      type: "physical",
+      identityStatus: "confirmed",
+      description: {
+        value: "Consultanos por las opciones disponibles para tu evento.",
+        status: "confirmed",
+      },
+      characteristics: {
+        values: null,
+        fieldsToValidate: "",
+        status: "pending",
+      },
+      variants: {
+        options: null,
+        fieldsToValidate: "",
+        status: "pending",
+      },
+      personalization: {
+        options: null,
+        proposal: "",
+        status: "pending",
+      },
+      selection: {
+        mode: "quantity",
+        label: "Cantidad de unidades",
+        status: "confirmed",
+        minimumQuantity: 1,
+        minimumQuantityStatus: "confirmed",
+        maximumQuantity: 200,
+      },
+      relatedProducts: {
+        ids: ["P-003"],
+        status: "proposed",
+      },
+      images: {
+        primary: null,
+        gallery: [],
+        status: "pending",
+        plannedShots: {
+          primary: "",
+          context: "",
+          detail: "",
+          additional: "",
         },
       },
       publicationReady: false,

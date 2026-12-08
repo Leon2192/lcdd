@@ -14,7 +14,7 @@ const lines: OrderLine[] = [
   { productId: 'P-013', kind: 'service', quantity: null },
 ]
 
-it('permite cotizar los 54 productos y servicios del mapa oficial', () => {
+it('permite cotizar los 55 productos y servicios del mapa oficial', () => {
   const storage = {
     getItem: () => null,
     setItem: () => {},
@@ -33,8 +33,8 @@ it('permite cotizar los 54 productos y servicios del mapa oficial', () => {
   }
   const selection = store.getState().lines
   const message = generateQuotationMessage(selection, emptyQuotation)
-  expect(selection).toHaveLength(54)
-  expect(message.match(/^- /gm)).toHaveLength(54)
+  expect(selection).toHaveLength(55)
+  expect(message.match(/^- /gm)).toHaveLength(55)
   for (const product of catalog.products)
     expect(message).toContain(`- ${product.name} —`)
   expect(message.match(/— Servicio digital/g)).toHaveLength(4)
@@ -101,7 +101,7 @@ describe('Mensaje y WhatsApp', () => {
       comments: 'Diseño: corazón ♥\nGracias & saludos',
     })
     expect(message).toContain(
-      '- Vasos personalizados — Cantidad de unidades: 25',
+      '- Vasos personalizados con vinilo — Cantidad de unidades: 25',
     )
     expect(message).toContain('- Invitaciones digitales web — Servicio digital')
     expect(message).toContain('Nombre: María & José')

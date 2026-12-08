@@ -13,8 +13,8 @@ const target = new URL(
 const text = await readFile(source, 'utf8')
 const data = JSON.parse(text)
 assert.equal(data.schemaVersion, '2.0', 'Versión del modelo de catálogo')
-assert.equal(data.products.length, 54, 'Cantidad de productos autorizados')
-assert.equal(data.categories.length, 8, 'Cantidad de categorías autorizadas')
+assert.equal(data.products.length, 55, 'Cantidad de productos autorizados')
+assert.equal(data.categories.length, 9, 'Cantidad de categorías autorizadas')
 for (const list of [data.categories, data.products]) {
   for (const key of ['id', 'slug', 'name']) {
     assert.equal(
@@ -41,6 +41,7 @@ assert.deepEqual(
     'CAT-06',
     'CAT-07',
     'CAT-08',
+    'CAT-09',
   ],
 )
 assert.deepEqual(
@@ -57,10 +58,11 @@ assert.deepEqual(
     [6, 0],
     [5, 0],
     [6, 0],
-    [17, 0],
+    [16, 0],
     [8, 0],
     [4, 0],
     [3, 0],
+    [2, 0],
   ],
   'Distribución oficial de físicos y digitales',
 )
@@ -96,7 +98,7 @@ const identityMap = [
 ]
 assert.equal(
   createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
-  'cf9decb465146663270023e89aab3d3e5f3c6d693c65dcdcd75437d1b2e1df33',
+  '0da5aa3a9fee11ef2da428c2f3688bd5f9b43055f940bcf00122232a2e201f7f',
   'Las identidades del catálogo deben coincidir con el mapa vigente',
 )
 const approvedVariants = new Map([
@@ -202,7 +204,7 @@ if (process.argv.includes('--check')) {
     'Catálogo derivado desactualizado: ejecutar npm run catalog:sync y revisar cambios',
   )
   console.log(
-    'Catálogo sincronizado: ocho categorías, 50 productos físicos y cuatro servicios digitales.',
+    'Catálogo sincronizado: nueve categorías, 51 productos físicos y cuatro servicios digitales.',
   )
 } else {
   await writeFile(target, output)

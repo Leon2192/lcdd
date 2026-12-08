@@ -39,11 +39,11 @@ describe('Integridad oficial', () => {
   it('refleja el mapa oficial y conserva los estados de publicación', () => {
     expect(catalog).toEqual(operative)
     expect(original.products).toHaveLength(14)
-    expect(catalog.products).toHaveLength(54)
-    expect(catalog.categories).toHaveLength(8)
-    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(54)
+    expect(catalog.products).toHaveLength(55)
+    expect(catalog.categories).toHaveLength(9)
+    expect(new Set(catalog.products.map((product) => product.id)).size).toBe(55)
     expect(new Set(catalog.products.map((product) => product.slug)).size).toBe(
-      54,
+      55,
     )
     expect(
       catalog.products
@@ -52,7 +52,7 @@ describe('Integridad oficial', () => {
     ).toEqual(original.products.map(({ id }) => id).sort())
     expect(
       catalog.products.filter(({ type }) => type === 'physical'),
-    ).toHaveLength(50)
+    ).toHaveLength(51)
     expect(catalog.publicationReady).toBe(false)
     expect(catalog.products.every((product) => !product.publicationReady)).toBe(
       true,
@@ -130,6 +130,7 @@ describe('Integridad oficial', () => {
       'kit-antiresaca-craft',
       'libro-de-firmas',
       'anotadores',
+      'vasos-personalizados-con-strass',
     ])
     const gallerySizes = new Map([
       ['P-004', 2],
@@ -140,7 +141,7 @@ describe('Integridad oficial', () => {
     ])
     expect(
       catalog.categories.map((c) => getCategoryProducts(c.id).length),
-    ).toEqual([5, 6, 5, 6, 17, 8, 4, 3])
+    ).toEqual([5, 6, 5, 6, 16, 8, 4, 3, 2])
     for (const product of catalog.products) {
       expect(getRelatedProducts(product).map((related) => related.id)).toEqual(
         product.relatedProducts.ids,
@@ -178,6 +179,34 @@ describe('Integridad oficial', () => {
   })
 })
 describe('Catálogo y categorías', () => {
+  it('muestra los dos vasos en su categoría con la foto del vaso con strass', () => {
+    visit('/catalogo/categoria/vasos-personalizados')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Vasos personalizados' }),
+    ).toBeVisible()
+    const cards = screen.getAllByRole('article')
+    expect(
+      cards.map((card) => within(card).getByRole('heading').textContent),
+    ).toEqual([
+      'Vasos personalizados con vinilo',
+      'Vasos personalizados con strass',
+    ])
+    const vinylLink = screen.getByRole('link', {
+      name: /Vasos personalizados con vinilo/,
+    })
+    expect(vinylLink).toHaveAttribute(
+      'href',
+      '/catalogo/producto/p-003-vasos-personalizados',
+    )
+    const strassLink = screen.getByRole('link', {
+      name: /Vasos personalizados con strass/,
+    })
+    expect(strassLink.querySelector('img')).toHaveAttribute(
+      'src',
+      '/media/products/vasos-personalizados-con-strass.jpeg',
+    )
+  })
+
   it('comparte el enlace al catálogo completo aunque haya filtros activos', () => {
     const share = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { share })
@@ -195,7 +224,7 @@ describe('Catálogo y categorías', () => {
     expect(
       main.getByRole('heading', { name: 'Nuestro catálogo', level: 1 }),
     ).toBeVisible()
-    expect(main.getAllByRole('article')).toHaveLength(54)
+    expect(main.getAllByRole('article')).toHaveLength(55)
     expect(
       main.queryByRole('link', { name: 'Ver categoría' }),
     ).not.toBeInTheDocument()
@@ -207,7 +236,7 @@ describe('Catálogo y categorías', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const modal = main.getByRole('dialog', { name: 'Filtrar catálogo' })
     const filter = within(modal)
-    expect(filter.getAllByRole('checkbox')).toHaveLength(8)
+    expect(filter.getAllByRole('checkbox')).toHaveLength(9)
     fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
     fireEvent.keyDown(modal, { key: 'Escape' })
     expect(main.queryByRole('dialog')).not.toBeInTheDocument()
@@ -217,7 +246,7 @@ describe('Catálogo y categorías', () => {
     expect(filter.getByRole('checkbox', { name: 'Kits' })).not.toBeChecked()
     fireEvent.click(filter.getByRole('checkbox', { name: 'Kits' }))
     fireEvent.click(filter.getByRole('checkbox', { name: 'Ceremonia' }))
-    expect(main.getAllByRole('article')).toHaveLength(54)
+    expect(main.getAllByRole('article')).toHaveLength(55)
     expect(router.state.location.search).toBe('')
     fireEvent.click(
       within(modal).getByRole('button', { name: 'Aplicar filtros' }),
@@ -233,7 +262,7 @@ describe('Catálogo y categorías', () => {
     expect(main.getByRole('checkbox', { name: 'Kits' })).toBeChecked()
     expect(main.getByRole('checkbox', { name: 'Ceremonia' })).toBeChecked()
     fireEvent.click(main.getByRole('button', { name: 'Limpiar filtros' }))
-    expect(main.getAllByRole('article')).toHaveLength(54)
+    expect(main.getAllByRole('article')).toHaveLength(55)
     expect(router.state.location.search).toBe('')
   })
   it('presenta un estado vacío para filtros desconocidos', () => {
@@ -281,7 +310,7 @@ describe('Catálogo y categorías', () => {
       }
     },
   )
-  it('muestra los productos de la categoría abierta y enlaza las otras siete al final', () => {
+  it('muestra los productos de la categoría abierta y enlaza las otras ocho al final', () => {
     const router = visit('/')
     const categories = within(
       screen.getByRole('region', {
@@ -361,11 +390,11 @@ describe('Catálogo y categorías', () => {
   it('muestra el listado completo de souvenirs aunque llegue un parámetro de búsqueda anterior', () => {
     visit('/catalogo/categoria/souvenirs-personalizados?q=abanicos')
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(17)
+    expect(screen.getAllByRole('article')).toHaveLength(16)
   })
   it('ofrece Papelería completa como consulta personalizada sin agregar productos al pedido', () => {
     visit('/catalogo/categoria/papeleria-y-detalles-de-mesa')
-    expect(screen.getAllByRole('article')).toHaveLength(10)
+    expect(screen.getAllByRole('article')).toHaveLength(6)
     const link = screen.getByRole('link', {
       name: 'Consultar por Papelería completa',
     })
@@ -473,7 +502,12 @@ describe('Fichas oficiales', () => {
           product.categoryId === 'CAT-03' || product.id === 'buzones-de-regalos'
         const startsAtOne =
           smallRange ||
-          ['P-002', 'libro-de-firmas', 'fotolibro'].includes(product.id)
+          [
+            'P-002',
+            'libro-de-firmas',
+            'fotolibro',
+            'vasos-personalizados-con-strass',
+          ].includes(product.id)
         expect(options[1]).toHaveTextContent(startsAtOne ? /^1$/ : /^10$/)
         expect(options.at(-1)).toHaveTextContent(smallRange ? /^10$/ : /^200$/)
       } else {
@@ -837,7 +871,7 @@ describe('Fichas oficiales', () => {
     expect(screen.getByRole('heading', { name: 'Tu selección' })).toBeVisible()
     expect(
       screen.getByRole('combobox', {
-        name: 'Cantidad para Vasos personalizados',
+        name: 'Cantidad para Vasos personalizados con vinilo',
       }),
     ).toHaveValue('25')
     expect(

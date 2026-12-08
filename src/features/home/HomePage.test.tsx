@@ -149,13 +149,13 @@ describe('Home LCDD', () => {
       expect(svg).toHaveAttribute('focusable', 'false')
     }
   })
-  it('muestra las ocho categorías oficiales con iconos y enlaces accesibles', () => {
+  it('muestra las nueve categorías oficiales con iconos y enlaces accesibles', () => {
     renderHome()
     const section = screen.getByRole('region', {
       name: 'Encontrá el detalle ideal para tu evento',
     })
     const links = within(section).getAllByRole('link')
-    expect(links).toHaveLength(8)
+    expect(links).toHaveLength(9)
     const icons = new Set(
       links.map((link) => {
         const icon = link.querySelector('svg')
@@ -163,7 +163,7 @@ describe('Home LCDD', () => {
         return icon?.querySelector('path')?.getAttribute('d')
       }),
     )
-    expect(icons.size).toBe(8)
+    expect(icons.size).toBe(9)
     expect(within(section).queryByRole('img')).not.toBeInTheDocument()
     expect(within(section).queryByText('Sin imagen')).not.toBeInTheDocument()
     for (const category of officialCatalog.categories) {
@@ -399,7 +399,7 @@ describe('Inicio comercial en mobile', () => {
     const expected = [
       ['Capitán de mesa', 'p-008-capitan-de-mesa'],
       ['Diarios personalizados', 'p-006-diarios-personalizados'],
-      ['Vasos personalizados', 'p-003-vasos-personalizados'],
+      ['Vasos personalizados con vinilo', 'p-003-vasos-personalizados'],
       ['Difusores de auto', 'difusores-de-auto'],
       ['Álbum digital QR', 'album-digital-qr'],
       ['Save the date', 'p-014-save-the-date'],

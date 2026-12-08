@@ -264,7 +264,7 @@ describe('Rutas, metadatos y enlaces', () => {
     const router = visit('/nosotros')
     await act(() => router.navigate('/arma-tu-pedido'))
     const quantity = await screen.findByRole('combobox', {
-      name: 'Cantidad para Vasos personalizados',
+      name: 'Cantidad para Vasos personalizados con vinilo',
     })
     quantity.focus()
     act(() => {

@@ -11,6 +11,7 @@ const categoryIcons = {
   'CAT-06': 'candy',
   'CAT-07': 'package',
   'CAT-08': 'heart',
+  'CAT-09': 'glass',
 } as const
 
 export function CategoryIconGrid({ excludeId }: { excludeId?: string }) {

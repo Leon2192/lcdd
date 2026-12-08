@@ -216,16 +216,18 @@ describe('Formulario de evento en pausa y pistas de producto', () => {
     expect(within(rail).getAllByRole('article').length).toBeGreaterThan(0)
     await user.click(
       screen.getByRole('button', {
-        name: 'Aumentar cantidad para vasos personalizados',
+        name: 'Aumentar cantidad para vasos personalizados con vinilo',
       }),
     )
     expect(
       screen.getByRole('combobox', {
-        name: 'Cantidad para Vasos personalizados',
+        name: 'Cantidad para Vasos personalizados con vinilo',
       }),
     ).toHaveValue('21')
     expect(
-      screen.getByRole('button', { name: 'Quitar Vasos personalizados' }),
+      screen.getByRole('button', {
+        name: 'Quitar Vasos personalizados con vinilo',
+      }),
     ).toBeVisible()
   })
 })

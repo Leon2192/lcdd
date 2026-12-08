@@ -302,7 +302,7 @@ describe('Diálogos y navegación', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
-  it('preserva las siete identidades de categoría del catálogo oficial', () => {
+  it('preserva las nueve identidades de categoría del catálogo oficial', () => {
     expect(categories).toEqual(
       officialCatalog.categories.map(({ id, slug, name }) => ({
         id,
@@ -310,7 +310,7 @@ describe('Diálogos y navegación', () => {
         name,
       })),
     )
-    expect(officialCatalog.products).toHaveLength(54)
+    expect(officialCatalog.products).toHaveLength(55)
     expect(
       officialCatalog.products.find((product) => product.id === 'P-011')
         ?.selection.label,

@@ -186,7 +186,7 @@ describe('Recorrido de pedido y cotización', () => {
     expect(selection.getAllByRole('combobox')).toHaveLength(1)
     await user.click(
       screen.getByRole('button', {
-        name: 'Aumentar cantidad para vasos personalizados',
+        name: 'Aumentar cantidad para vasos personalizados con vinilo',
       }),
     )
     expect(selection.getByRole('combobox')).toHaveValue('21')
@@ -195,7 +195,9 @@ describe('Recorrido de pedido y cotización', () => {
     )
     expect(orderStore.getState().lines).toHaveLength(1)
     await user.click(
-      screen.getByRole('button', { name: 'Quitar Vasos personalizados' }),
+      screen.getByRole('button', {
+        name: 'Quitar Vasos personalizados con vinilo',
+      }),
     )
     expect(screen.getByText('Tu pedido está vacío')).toBeVisible()
   })
@@ -242,14 +244,16 @@ describe('Recorrido de pedido y cotización', () => {
     ).not.toHaveAttribute('open')
     await user.click(
       screen.getByRole('button', {
-        name: 'Aumentar cantidad para vasos personalizados',
+        name: 'Aumentar cantidad para vasos personalizados con vinilo',
       }),
     )
     const url = new URL(quote.getAttribute('href') ?? '')
     expect(url.origin).toBe('https://wa.me')
     expect(url.pathname).toBe('/5491135939460')
     const message = url.searchParams.get('text')
-    expect(message).toContain('Vasos personalizados — Cantidad de unidades: 21')
+    expect(message).toContain(
+      'Vasos personalizados con vinilo — Cantidad de unidades: 21',
+    )
     expect(message).toContain('Save the date — Servicio digital')
     expect(message).not.toContain('Datos del evento')
     const stored = localStorage.getItem(ORDER_STORAGE_KEY)

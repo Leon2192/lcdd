@@ -556,6 +556,16 @@ export const visualAssets: {
         fit: 'contain',
       },
     ],
+    'vasos-personalizados-con-strass': [
+      {
+        src: '/media/products/vasos-personalizados-con-strass.jpeg',
+        alt: 'Vaso con sorbete cubierto de strass plateado y personalizado con un nombre en rosa',
+        width: 1024,
+        height: 1536,
+        origin: 'lcdd-supplied',
+        fit: 'contain',
+      },
+    ],
     'P-005': [
       {
         src: '/media/products/lentes-personalizados.webp',

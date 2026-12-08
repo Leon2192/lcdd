@@ -53,6 +53,12 @@
       "slug": "decoracion-y-complementos",
       "name": "Decoración y complementos",
       "status": "confirmed"
+    },
+    {
+      "id": "CAT-09",
+      "slug": "vasos-personalizados",
+      "name": "Vasos personalizados",
+      "status": "confirmed"
     }
   ],
   "products": [
@@ -1529,8 +1535,8 @@
     {
       "id": "P-003",
       "slug": "p-003-vasos-personalizados",
-      "name": "Vasos personalizados",
-      "categoryId": "CAT-05",
+      "name": "Vasos personalizados con vinilo",
+      "categoryId": "CAT-09",
       "type": "physical",
       "commercialId": "P-003",
       "identityStatus": "confirmed",
@@ -1573,6 +1579,57 @@
           "context": "Celebración",
           "detail": "Personalización",
           "additional": "Variantes"
+        }
+      },
+      "publicationReady": false
+    },
+    {
+      "id": "vasos-personalizados-con-strass",
+      "slug": "vasos-personalizados-con-strass",
+      "name": "Vasos personalizados con strass",
+      "categoryId": "CAT-09",
+      "type": "physical",
+      "identityStatus": "confirmed",
+      "description": {
+        "value": "Consultanos por las opciones disponibles para tu evento.",
+        "status": "confirmed"
+      },
+      "characteristics": {
+        "values": null,
+        "fieldsToValidate": "",
+        "status": "pending"
+      },
+      "variants": {
+        "options": null,
+        "fieldsToValidate": "",
+        "status": "pending"
+      },
+      "personalization": {
+        "options": null,
+        "proposal": "",
+        "status": "pending"
+      },
+      "selection": {
+        "mode": "quantity",
+        "label": "Cantidad de unidades",
+        "status": "confirmed",
+        "minimumQuantity": 1,
+        "minimumQuantityStatus": "confirmed",
+        "maximumQuantity": 200
+      },
+      "relatedProducts": {
+        "ids": ["P-003"],
+        "status": "proposed"
+      },
+      "images": {
+        "primary": null,
+        "gallery": [],
+        "status": "pending",
+        "plannedShots": {
+          "primary": "",
+          "context": "",
+          "detail": "",
+          "additional": ""
         }
       },
       "publicationReady": false
