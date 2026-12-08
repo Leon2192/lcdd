@@ -18,6 +18,7 @@ import {
   retiredCategorySlug,
 } from '@/data/catalog/catalog'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
+import { CatalogShare } from './components/CatalogShare'
 import { CatalogMissing } from './components/CatalogShared'
 
 export function CategoryPage() {
@@ -62,8 +63,18 @@ export function CategoryPage() {
             <Icon name="previous" /> Volver al catálogo
           </Link>
         )}
-        <p className="eyebrow">Nuestro catálogo</p>
-        <h1>{category.name}</h1>
+        <div className="catalog-share-heading">
+          <div>
+            <p className="eyebrow">Nuestro catálogo</p>
+            <h1>{category.name}</h1>
+          </div>
+          <CatalogShare
+            key={category.id}
+            kind="category"
+            path={getCategoryPath(category.id)}
+            title={category.name}
+          />
+        </div>
       </header>
       <ProductGrid products={products} />
       {catalog.commercialGroupings

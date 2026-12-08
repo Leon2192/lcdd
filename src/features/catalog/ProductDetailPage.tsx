@@ -112,7 +112,7 @@ function ProductDetail({
           { label: name },
         ]}
       />
-      <header className="catalog-product-heading">
+      <header className="catalog-product-heading catalog-share-heading">
         <div>
           <p className="eyebrow">{category?.name}</p>
           <h1 data-product-focus>{name}</h1>

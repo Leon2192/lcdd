@@ -246,6 +246,30 @@ describe('Catálogo y categorías', () => {
       }),
     ).not.toBeInTheDocument()
   })
+  it.each(['share', 'clipboard'] as const)(
+    'comparte la URL pública de la categoría con %s',
+    async (method) => {
+      const share = vi.fn().mockResolvedValue(undefined)
+      const writeText = vi.fn().mockResolvedValue(undefined)
+      vi.stubGlobal(
+        'navigator',
+        method === 'share' ? { share } : { clipboard: { writeText } },
+      )
+      visit('/catalogo/categoria/kits-para-eventos?ref=ejemplo')
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Compartir categoría' }),
+      )
+
+      const url =
+        'https://www.lacasadeldetalle.com.ar/catalogo/categoria/kits-para-eventos'
+      if (method === 'share') {
+        expect(share).toHaveBeenCalledWith({ title: 'Kits', url })
+      } else {
+        expect(await screen.findByText('Enlace copiado.')).toBeVisible()
+        expect(writeText).toHaveBeenCalledWith(url)
+      }
+    },
+  )
   it('muestra los productos de la categoría abierta y enlaza las otras siete al final', () => {
     const router = visit('/')
     const categories = within(
