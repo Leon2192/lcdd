@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder'
 import { isDisplayImage } from '@/config/image-attribution'
 import { visualAssets } from '@/config/media'
@@ -21,7 +22,7 @@ export function HomeMedia({
   return (
     <div className={cn('home-media', className)}>
       {isDisplayImage(image) ? (
-        <img
+        <SiteImage
           src={image.src}
           alt={image.alt}
           width={image.width}

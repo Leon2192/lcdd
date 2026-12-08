@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { Icon } from '@/components/ui/Icon'
 import { isDisplayImage } from '@/config/image-attribution'
 import { visualAssets } from '@/config/media'
@@ -17,7 +18,7 @@ export function ProductImageFallback() {
 
   return (
     <div className="media-placeholder product-image-fallback">
-      <img
+      <SiteImage
         src={logo.src}
         alt=""
         width={logo.width}

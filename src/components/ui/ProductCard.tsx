@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { Link } from 'react-router'
 import type { CatalogImage } from '@/data/catalog/types'
 import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
@@ -13,7 +14,7 @@ export function ProductCard({ name, to, image, note }: ProductCardProps) {
     <article className="product-card">
       <Link to={to} className="card-link">
         {image ? (
-          <img
+          <SiteImage
             src={image.src}
             alt={image.alt}
             loading="lazy"

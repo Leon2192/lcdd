@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { IllustrativeNotice } from '@/components/ui/IllustrativeNotice'
 import { useState } from 'react'
 import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
@@ -15,7 +16,7 @@ export function ProductGallery({
     <section className="catalog-gallery" aria-label={`Galería de ${name}`}>
       {image ? (
         <div className="catalog-gallery-image">
-          <img
+          <SiteImage
             className="catalog-main-image"
             decoding="async"
             src={image.src}
@@ -49,7 +50,7 @@ export function ProductGallery({
                 aria-pressed={i === index}
                 onClick={() => setIndex(i)}
               >
-                <img
+                <SiteImage
                   src={item.src}
                   alt=""
                   width="56"

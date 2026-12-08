@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { Link } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { ProductImageFallback } from '@/components/ui/MediaPlaceholder'
@@ -18,7 +19,7 @@ export function OrderDock() {
     <aside className="order-dock" aria-label="Resumen rápido del carrito">
       <div className="order-dock-preview">
         {image ? (
-          <img
+          <SiteImage
             src={image.src}
             alt=""
             width={image.width}

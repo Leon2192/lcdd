@@ -345,17 +345,49 @@
   .card-link:hover {
     box-shadow: var(--lcdd-shadow-overlay);
   }
-  .card-link > img {
+  .site-image {
+    position: relative;
+    display: block;
+    min-width: 0;
+    border-radius: inherit;
+  }
+  .site-image > img {
+    display: block;
+    border-radius: inherit;
+  }
+  .site-image:not([data-image-status='ready']) > img {
+    opacity: 0;
+  }
+  .site-image[data-image-status='loading']::before,
+  .site-image-failure {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--lcdd-sand);
+    pointer-events: none;
+  }
+  .site-image[data-image-status='loading']::before {
+    content: '';
+  }
+  .site-image-failure {
+    display: grid;
+    place-items: center;
+    color: var(--lcdd-editorial);
+  }
+  .card-link > .site-image {
+    border-radius: var(--lcdd-radius-card) var(--lcdd-radius-card) 0 0;
+  }
+  .card-link > .site-image > img {
     display: block;
     width: 100%;
     object-fit: cover;
     aspect-ratio: 4 / 5;
     border-radius: var(--lcdd-radius-card) var(--lcdd-radius-card) 0 0;
   }
-  .category-card .card-link > img {
+  .category-card .card-link > .site-image > img {
     aspect-ratio: 4 / 3;
   }
-  :is(.product-card, .category-card) .card-link > img[data-fit='contain'] {
+  .card-link > .site-image > img[data-fit='contain'] {
     object-fit: contain;
     background: var(--lcdd-white);
   }
@@ -378,9 +410,11 @@
   .product-image-fallback {
     background: var(--lcdd-background);
   }
-  .product-image-fallback > img {
-    display: block;
+  .product-image-fallback > .site-image {
     width: min(72%, 15rem);
+  }
+  .product-image-fallback img {
+    width: 100%;
     height: auto;
   }
   .card-copy {

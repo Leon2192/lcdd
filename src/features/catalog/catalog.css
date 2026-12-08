@@ -100,10 +100,15 @@
   .catalog-grid > * {
     min-width: 0;
   }
-  .catalog-grid .card-link > :is(img, .media-placeholder) {
+  .catalog-grid .card-link > .media-placeholder,
+  .catalog-grid .card-link > .site-image > img {
     aspect-ratio: 1;
   }
-  .catalog-grid .product-card .card-link > img[data-fit='contain'] {
+  .catalog-grid
+    .product-card
+    .card-link
+    > .site-image
+    > img[data-fit='contain'] {
     object-fit: cover;
   }
   .catalog-grid .media-placeholder {

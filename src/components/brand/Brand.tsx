@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { isDisplayImage } from '@/config/image-attribution'
 import { visualAssets } from '@/config/media'
 import { Link } from 'react-router'
@@ -19,7 +20,7 @@ export function Brand({
       aria-label={`${siteConfig.name}, inicio`}
     >
       {showLogo && (
-        <img
+        <SiteImage
           className="brand-image"
           src={logo.src}
           alt={variant === 'stacked' ? '' : logo.alt}

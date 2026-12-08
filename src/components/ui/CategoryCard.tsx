@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { Link } from 'react-router'
 import type { CatalogImage } from '@/data/catalog/types'
 import { Icon } from '@/components/ui/Icon'
@@ -13,7 +14,7 @@ export function CategoryCard({ name, to, image }: CategoryCardProps) {
     <article className="category-card">
       <Link to={to} className="card-link">
         {image ? (
-          <img
+          <SiteImage
             src={image.src}
             alt={image.alt}
             loading="lazy"

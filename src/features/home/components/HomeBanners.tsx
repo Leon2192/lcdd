@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { Link } from 'react-router'
 import { CommercialSlider } from '@/features/home/components/CommercialSlider'
 import { visualAssets } from '@/config/media'
@@ -19,7 +20,7 @@ export function HomeBanners() {
           content: (
             <div className="home-banner">
               <h2 className="sr-only">{detailsTitle}</h2>
-              <img
+              <SiteImage
                 src={visualAssets.banners.details.src}
                 alt={visualAssets.banners.details.alt}
                 width={visualAssets.banners.details.width}
@@ -41,7 +42,7 @@ export function HomeBanners() {
           content: (
             <div className="home-banner">
               <h2 className="sr-only">{combosTitle}</h2>
-              <img
+              <SiteImage
                 src={visualAssets.banners.combos.src}
                 alt={visualAssets.banners.combos.alt}
                 width={visualAssets.banners.combos.width}

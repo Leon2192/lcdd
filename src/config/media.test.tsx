@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, it, expect } from 'vitest'
 import { visualAssets } from './media'
@@ -47,6 +47,30 @@ describe('Integración local de recursos aprobados', () => {
     expect(image).toHaveAttribute('height', '900')
     expect(image).toHaveAttribute('loading', 'eager')
     expect(image).toHaveAttribute('fetchpriority', 'high')
+  })
+  it('mantiene el texto alternativo accesible mientras la imagen carga y al mostrarla', () => {
+    render(<HomeMedia image={fixture} />)
+    const image = screen.getByRole('img', { name: fixture.alt })
+    expect(image.parentElement).toHaveAttribute('data-image-status', 'loading')
+    expect(screen.queryByText('Sin imagen')).toBeNull()
+    fireEvent.load(image)
+    expect(image.parentElement).toHaveAttribute('data-image-status', 'ready')
+    expect(image).toHaveAccessibleName(fixture.alt)
+  })
+  it('usa un respaldo visual al fallar y vuelve a esperar si cambia la imagen', () => {
+    const { rerender } = render(<HomeMedia image={fixture} />)
+    const image = screen.getByRole('img', { name: fixture.alt })
+    fireEvent.error(image)
+    expect(image.parentElement).toHaveAttribute('data-image-status', 'failed')
+    expect(image.nextElementSibling).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.queryByText('Sin imagen')).toBeNull()
+    rerender(
+      <HomeMedia image={{ ...fixture, src: '/media/otra-imagen.webp' }} />,
+    )
+    expect(screen.getByRole('img').parentElement).toHaveAttribute(
+      'data-image-status',
+      'loading',
+    )
   })
   it('usa el recurso local del logo y presenta las categorías de Inicio con iconos', () => {
     visualAssets.logo = fixture

@@ -41,6 +41,9 @@
     background: var(--lcdd-sand);
     border-radius: var(--lcdd-radius-card);
   }
+  .home-media > .site-image {
+    height: 100%;
+  }
   .home-media img {
     display: block;
     width: 100%;
@@ -532,7 +535,7 @@
     z-index: 1;
     pointer-events: auto;
   }
-  .home-banner > img {
+  .home-banner > .site-image > img {
     display: block;
     width: 100%;
     height: auto;

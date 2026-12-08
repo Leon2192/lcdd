@@ -1,3 +1,4 @@
+import { SiteImage } from '@/components/ui/SiteImage'
 import { useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
@@ -123,7 +124,7 @@ function OrderPageContent() {
                       <div className="order-item-media">
                         {image ? (
                           <>
-                            <img
+                            <SiteImage
                               src={image.src}
                               loading="lazy"
                               decoding="async"
