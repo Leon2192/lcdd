@@ -2,7 +2,7 @@
 // Fuente exclusiva: docs/catalog/PY01_catalogo_operativo_v2.0.json
 import type { Catalog } from "./types";
 export const catalogSourceSha256 =
-  "1ce5acf9f917b0a60a0477cf98d70fe87923967bb6e2a9986e3d2b5d50d81fa2";
+  "38c5fbe53d3d0a2dd8ef6afaee4f0adf5c551b1c6a6546bc07d20066c6dcc3ab";
 export const officialCatalog = {
   schemaVersion: "2.0",
   catalogVersion: "2.0",
@@ -2773,7 +2773,7 @@ export const officialCatalog = {
     {
       id: "kit-antiresaca-craft",
       slug: "kit-antiresaca-craft",
-      name: "Kit antiresaca Craft",
+      name: "Kit antiresaca Kraft",
       categoryId: "CAT-07",
       type: "physical",
       identityStatus: "confirmed",

@@ -64,7 +64,7 @@ describe('Integridad oficial', () => {
     ).toEqual([
       ['P-001', 'Kit antiresaca Bolsa'],
       ['kit-antiresaca-pillow', 'Kit antiresaca Pillow'],
-      ['kit-antiresaca-craft', 'Kit antiresaca Craft'],
+      ['kit-antiresaca-craft', 'Kit antiresaca Kraft'],
       ['P-002', 'Kits de baño'],
     ])
     for (const kit of getCategoryProducts('CAT-07'))
@@ -597,8 +597,8 @@ describe('Fichas oficiales', () => {
   it.each([
     ['/catalogo/producto/p-001-kit-antiresaca-bolsa', 'bolsa', 'Bolsa'],
     ['/catalogo/producto/p-015-kit-antiresaca-pillow', 'pillow', 'Pillow'],
-    ['/catalogo/producto/p-016-kit-antiresaca-craft', 'craft', 'Craft'],
-    ['/catalogo/producto/p-001-kits-antiresaca/craft', 'craft', 'Craft'],
+    ['/catalogo/producto/p-016-kit-antiresaca-craft', 'craft', 'Kraft'],
+    ['/catalogo/producto/p-001-kits-antiresaca/craft', 'craft', 'Kraft'],
     [
       '/catalogo/producto/p-001-kits-antiresaca?presentacion=pillow',
       'pillow',
@@ -935,7 +935,7 @@ it('cotiza los tres kits como productos independientes y permite editar y quitar
       image: 'kit-antiresaca-pillow-blanco.webp',
     },
     {
-      name: 'Craft',
+      name: 'Kraft',
       id: 'kit-antiresaca-craft',
       image: 'kit-antiresaca-craft-recorte.webp',
     },
@@ -1000,16 +1000,16 @@ it('cotiza los tres kits como productos independientes y permite editar y quitar
   for (const [label, quantity] of [
     ['Bolsa', 12],
     ['Pillow', 14],
-    ['Craft', 14],
+    ['Kraft', 14],
   ])
     expect(message).toContain(
       `Kit antiresaca ${label} — Cantidad de kits: ${quantity}`,
     )
   fireEvent.click(
-    screen.getByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
+    screen.getByRole('button', { name: 'Quitar Kit antiresaca Kraft' }),
   )
   expect(
-    screen.queryByRole('button', { name: 'Quitar Kit antiresaca Craft' }),
+    screen.queryByRole('button', { name: 'Quitar Kit antiresaca Kraft' }),
   ).not.toBeInTheDocument()
   expect(
     screen.getByRole('link', {

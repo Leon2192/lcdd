@@ -104,7 +104,7 @@ export function reconcileOrder(
         ? 'Recuperamos parte de tu pedido. Revisá tu selección antes de continuar.'
         : '',
       unresolvedKitQuantity !== undefined
-        ? `Tu kit antiresaca guardado tenía ${unresolvedKitQuantity} unidades sin formato elegido. Elegí Bolsa, Pillow o Craft y volvé a agregarlo al pedido.`
+        ? `Tu kit antiresaca guardado tenía ${unresolvedKitQuantity} unidades sin formato elegido. Elegí Bolsa, Pillow o Kraft y volvé a agregarlo al pedido.`
         : '',
       lines.length === parsed.data.lines.length &&
       (legacyOrder || parsed.data.catalogRevision !== revision)

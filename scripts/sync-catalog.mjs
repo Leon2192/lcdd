@@ -98,7 +98,7 @@ const identityMap = [
 ]
 assert.equal(
   createHash('sha256').update(JSON.stringify(identityMap)).digest('hex'),
-  '0da5aa3a9fee11ef2da428c2f3688bd5f9b43055f940bcf00122232a2e201f7f',
+  '821f9e25eedf355cf183583c5ef777b8091228351ed51a662144056912f20dc3',
   'Las identidades del catálogo deben coincidir con el mapa vigente',
 )
 const approvedVariants = new Map([
