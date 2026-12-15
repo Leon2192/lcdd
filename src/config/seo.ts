@@ -1,5 +1,11 @@
 import { siteConfig } from '@/config/site'
+import { categoryIntroductions } from '@/config/category-copy'
+import { navigation } from '@/config/navigation'
 import {
+  catalog,
+  getCategory,
+  getCategoryPath,
+  getProductPath,
   getProductVariant,
   resolveCategory,
   resolveProduct,
@@ -10,6 +16,67 @@ export type PageMetadata = {
   kind: 'page' | 'placeholder' | 'not-found' | 'error'
 }
 export const localRobots = 'noindex, nofollow, noarchive'
+export const seoOrigin = `https://www.${siteConfig.domain}`
+const catalogPath = '/catalogo'
+export const indexablePaths = [
+  ...navigation
+    .filter(({ path }) => path !== '/arma-tu-pedido')
+    .map(({ path }) => path),
+  ...catalog.categories.map(({ id }) => getCategoryPath(id)),
+  ...catalog.products.map(getProductPath),
+]
+const indexablePathSet = new Set(indexablePaths)
+
+export function getCanonicalUrl(pathname: string) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  return indexablePathSet.has(path) ? new URL(path, seoOrigin).href : undefined
+}
+
+export function getStructuredData(path: string) {
+  if (path === '/')
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: siteConfig.name,
+      url: seoOrigin,
+      logo: `${seoOrigin}/media/brand/lcdd-vista-previa.png`,
+      sameAs: [siteConfig.contact.instagram.url],
+    }
+  if (!path.startsWith(`${catalogPath}/`)) return
+  const slug = path.slice(path.lastIndexOf('/') + 1)
+  const product = path.startsWith(`${catalogPath}/producto/`)
+    ? resolveProduct(slug)
+    : undefined
+  const category = product
+    ? getCategory(product.categoryId)
+    : resolveCategory(slug)
+  if (!category) return
+
+  const items = [
+    { name: 'Inicio', path: '/' },
+    { name: 'Catálogo', path: catalogPath },
+    { name: category.name, path: getCategoryPath(category.id) },
+  ]
+  if (product) items.push({ name: product.name, path })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: new URL(path, seoOrigin).href,
+    })),
+  }
+}
+const productDescriptions: Readonly<Record<string, string>> = {
+  'album-qr':
+    'Reuní las fotos y videos de tus invitados en un Álbum digital QR personalizado para tu evento. El álbum está disponible hasta dos meses después.',
+  'P-003':
+    'Vasos personalizados con vinilo para eventos. Mirá el ejemplo de personalización y consultá por la cantidad que necesitás.',
+  'vasos-personalizados-con-strass':
+    'Vasos personalizados con strass para tu evento. Mirá de cerca el diseño con strass y elegí la cantidad para pedir una cotización.',
+}
 const page = (
   title: string,
   description: string,
@@ -29,7 +96,7 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
   if (pathname === '/catalogo')
     return page(
       'Catálogo',
-      'Explorá las categorías de productos y servicios de LCDD para preparar tu solicitud de cotización.',
+      'Explorá souvenirs personalizados, invitaciones, papelería y kits para eventos. Elegí tus favoritos y pedí una cotización por WhatsApp.',
     )
   if (pathname === '/arma-tu-pedido')
     return page(
@@ -68,7 +135,8 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
     return category
       ? page(
           category.name,
-          `Explorá ${category.name} en el catálogo de LCDD y consultá por los productos de esta categoría.`,
+          categoryIntroductions[category.id] ??
+            `Explorá ${category.name.toLowerCase()} para eventos en La Casa del Detalle y consultá por las opciones disponibles.`,
         )
       : page(
           'Categoría no encontrada',
@@ -87,10 +155,17 @@ export function getPageMetadata(rawPathname: string): PageMetadata {
       : undefined
     const name =
       product && (variant ? `${product.name} · ${variant.label}` : product.name)
+    const description = product
+      ? (productDescriptions[product.id] ??
+        (product.description.value?.startsWith('Consultanos por las opciones')
+          ? undefined
+          : product.description.value?.split(/\n/)[0]?.trim()))
+      : undefined
     return name && (!presentation || variant)
       ? page(
           name,
-          `Información de ${name} en el catálogo de LCDD para una consulta personalizada.`,
+          description ||
+            `Consultá por ${name.toLowerCase()} para tu evento. Explorá las opciones de La Casa del Detalle y cotizá por WhatsApp.`,
         )
       : page(
           'Producto no encontrado',

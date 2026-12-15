@@ -18,6 +18,7 @@ import {
   retiredCategorySlug,
 } from '@/data/catalog/catalog'
 import { getValidatedWhatsAppUrl } from '@/lib/whatsapp'
+import { categoryIntroductions } from '@/config/category-copy'
 import { CatalogShare } from './components/CatalogShare'
 import { CatalogMissing } from './components/CatalogShared'
 
@@ -33,7 +34,8 @@ export function CategoryPage() {
     return <Navigate to={getCategoryPath(category.id) + search} replace />
   const products = getCategoryProducts(category.id)
   // BrowserRouter inicia su historial en cero al entrar desde fuera del sitio.
-  const index = window.history.state?.idx
+  const index =
+    typeof window === 'undefined' ? undefined : window.history.state?.idx
   const canGoBack = typeof index === 'number' && index > 0
 
   return (
@@ -75,6 +77,11 @@ export function CategoryPage() {
             title={category.name}
           />
         </div>
+        {categoryIntroductions[category.id] && (
+          <p className="catalog-category-intro">
+            {categoryIntroductions[category.id]}
+          </p>
+        )}
       </header>
       <ProductGrid products={products} />
       {catalog.commercialGroupings

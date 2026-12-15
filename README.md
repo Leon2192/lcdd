@@ -50,6 +50,12 @@ Vite informa la dirección local de desarrollo. `npm run preview` sirve exclusiv
 
 Ejecutar `npm run check` para comprobar formato, lint, pruebas y build. El sandbox del agente rechaza sockets locales con `listen EPERM`. Fase 01 fue validada externamente; los cambios de Fase 06 y la validación completa requieren revisión manual en Chrome Windows. Chromium disponible no inicia por falta de libnspr4.so. Fase 06 no repitió intentos de servidor/Chromium; revisión externa de cambios según FINAL_QA_CHECKLIST.
 
+## SEO e indexación
+
+El build local y los previews mantienen `noindex` y el bloqueo de rastreo. El build de producción de Vercel genera HTML por página comercial, URL canónica, metadatos sociales, datos estructurados y `sitemap.xml` cuando la publicación se habilita explícitamente con `LCDD_SEO_INDEXABLE=true` en el entorno Production. Requiere `VERCEL_ENV=production`. El carrito, los errores y las rutas anteriores reciben el HTML de respaldo con `noindex`. El catálogo operativo alimenta el listado de categorías y fichas del sitemap.
+
+Para verificar el modo de publicación en local, ejecutar `VERCEL_ENV=production LCDD_SEO_INDEXABLE=true npm run build` y revisar `dist/`. Un build normal regenera la salida protegida. Esta prueba no publica ni registra el sitio en servicios externos.
+
 ## Google Analytics 4
 
 GA4 está pausado en la aplicación pública. Se retiró el control de medición del pie y el layout dejó de montar la integración. La etiqueta queda fuera del build público incluso con `VITE_GA4_ENABLED=true`. El código de la etiqueta oficial `gtag.js`, la medición mediante React Router, el ID `G-BYSWGEHJZ5` y sus pruebas se conservan en `src/features/analytics/`.

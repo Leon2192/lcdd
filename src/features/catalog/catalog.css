@@ -34,6 +34,9 @@
     padding-inline: 0.75rem;
     font-size: var(--lcdd-text-sm);
   }
+  .catalog-category-intro {
+    max-width: 42rem;
+  }
   .catalog-other-categories {
     margin-top: var(--lcdd-space-7);
     text-align: center;

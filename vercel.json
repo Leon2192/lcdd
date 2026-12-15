@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/((?!assets(?:/|$)|media(?:/|$)|licenses(?:/|$)|.*\\.[^/]+/?$).*)",
-      "destination": "/index.html"
+      "destination": "/spa-fallback"
     }
   ],
   "headers": [

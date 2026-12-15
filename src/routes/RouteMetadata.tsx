@@ -22,5 +22,7 @@ export function RouteMetadata() {
     })
     return () => cancelAnimationFrame(frame)
   }, [navigationType, pathname])
-  return <PageMetadata metadata={getPageMetadata(pathname)} />
+  return (
+    <PageMetadata metadata={getPageMetadata(pathname)} pathname={pathname} />
+  )
 }

@@ -11,7 +11,13 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import { routes } from './routes'
 import { catalog, getProductPath } from '@/data/catalog/catalog'
-import { getPageMetadata, localRobots } from '@/config/seo'
+import {
+  getCanonicalUrl,
+  getPageMetadata,
+  getStructuredData,
+  indexablePaths,
+  localRobots,
+} from '@/config/seo'
 import { siteConfig } from '@/config/site'
 import { orderStore } from '@/features/order/store'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
@@ -40,6 +46,31 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 describe('Rutas, metadatos y enlaces', () => {
+  it('limita las URLs canónicas al contenido comercial de referencia', () => {
+    const category = '/catalogo/categoria/kits-para-eventos'
+    expect(indexablePaths).toContain(category)
+    expect(getCanonicalUrl(category + '/')).toBe(
+      `https://www.lacasadeldetalle.com.ar${category}`,
+    )
+    for (const path of [
+      '/arma-tu-pedido',
+      '/cotizacion',
+      '/no-existe',
+      '/catalogo/producto/p-016-kit-antiresaca-craft',
+    ])
+      expect(getCanonicalUrl(path)).toBeUndefined()
+    expect(
+      getStructuredData('/catalogo/producto/kit-antiresaca-craft'),
+    ).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Inicio' },
+        { position: 2, name: 'Catálogo' },
+        { position: 3, name: 'Kits' },
+        { position: 4, name: 'Kit antiresaca Kraft' },
+      ],
+    })
+  })
   it.each(['/nosotros', '/'])(
     'mantiene header y footer mientras carga una sección desde %s',
     async (initialPath) => {
